@@ -1,0 +1,7 @@
+# Adds a cocotb 1.9 environment next to the image's cocotb 2.0, because most Tiny Tapeout testbenches
+# are written for cocotb 1.8 (LogicArray/int arithmetic and packed indexing changed in 2.0).
+# Use it by putting /opt/cocotb19/bin first on PATH for test runs.
+FROM eda-test/sky130-librelane:3.0.17
+RUN /opt/venv/bin/python3 -m venv /opt/cocotb19 \
+ && /opt/cocotb19/bin/pip install --no-cache-dir "cocotb==1.9.2" "pytest==8.3.4" \
+ && /opt/cocotb19/bin/cocotb-config --version

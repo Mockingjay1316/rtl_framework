@@ -1,0 +1,562 @@
+[
+{
+"variant": "orig",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.46 in-out, slew 132",
+"score": -0.9595186583531684
+},
+{
+"variant": "orig",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "setup -2.78 in-out, slew 44",
+"score": -3.2750496019905855
+},
+{
+"variant": "orig",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "setup -3.95 in-out, slew 44",
+"score": -4.4529580727593565
+},
+{
+"variant": "orig",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -5.16 in-out, slew 44",
+"score": -5.659718132129644
+},
+{
+"variant": "orig",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -6.35 in-out, slew 44",
+"score": -6.85010373369124
+},
+{
+"variant": "naive1",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "slew 132",
+"score": -0.5
+},
+{
+"variant": "naive1",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "setup -1.05 reg-out, slew 33",
+"score": -1.5534524661884344
+},
+{
+"variant": "naive1",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "setup -2.63 reg-out, slew 33",
+"score": -3.1261740192483813
+},
+{
+"variant": "naive1",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -4.24 reg-out, slew 33",
+"score": -4.738989723664371
+},
+{
+"variant": "naive1",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -5.85 reg-out, slew 33",
+"score": -6.346412408563417
+},
+{
+"variant": "naive2",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "slew 154",
+"score": -0.5
+},
+{
+"variant": "naive2",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.51 reg-reg, slew 121",
+"score": -1.0121219149260496
+},
+{
+"variant": "naive2",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.23 reg-reg, slew 44",
+"score": -0.7263025386693466
+},
+{
+"variant": "naive2",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -2.21 reg-reg, slew 44",
+"score": -2.7050051297856306
+},
+{
+"variant": "naive2",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -4.24 reg-reg, slew 44",
+"score": -4.738172599495138
+},
+{
+"variant": "ret1",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "slew 99",
+"score": -0.5
+},
+{
+"variant": "ret1",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "slew 99",
+"score": -0.5
+},
+{
+"variant": "ret1",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.13 in-reg, slew 99",
+"score": -0.626695990618171
+},
+{
+"variant": "ret1",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.30 in-reg,reg-out, slew 99",
+"score": -0.7957136841319926
+},
+{
+"variant": "ret1",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -1.68 reg-out,in-reg, slew 11",
+"score": -2.179632480641318
+},
+{
+"variant": "ret2",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "slew 162",
+"score": -0.5
+},
+{
+"variant": "ret2",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "slew 162",
+"score": -0.5
+},
+{
+"variant": "ret2",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "slew 162",
+"score": -0.5
+},
+{
+"variant": "ret2",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.23 in-reg, slew 151",
+"score": -0.7340012694290423
+},
+{
+"variant": "ret2",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.25 reg-out,in-reg, slew 44",
+"score": -0.751008554379669
+},
+{
+"variant": "ret3",
+"P": 20,
+"cfg": "def",
+"pass": false,
+"txt": "slew 115",
+"score": -0.5
+},
+{
+"variant": "ret3",
+"P": 12,
+"cfg": "def",
+"pass": false,
+"txt": "slew 115",
+"score": -0.5
+},
+{
+"variant": "ret3",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "slew 115",
+"score": -0.5
+},
+{
+"variant": "ret3",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.11 in-reg, slew 115",
+"score": -0.6108499989841459
+},
+{
+"variant": "ret3",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.19 in-reg, slew 64",
+"score": -0.6869575658315088
+},
+{
+"variant": "naive2",
+"P": 10,
+"cfg": "R4",
+"pass": false,
+"txt": "setup -0.56 reg-reg",
+"score": -0.5602212186052512
+},
+{
+"variant": "naive2",
+"P": 10,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.27 reg-reg, slew 3",
+"score": -0.7666746898786182
+},
+{
+"variant": "ret2",
+"P": 10,
+"cfg": "R4",
+"pass": false,
+"txt": "setup -0.57 in-reg",
+"score": -0.5738911730494686
+},
+{
+"variant": "ret2",
+"P": 10,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.26 in-reg",
+"score": -0.2576143815630142
+},
+{
+"variant": "ret1",
+"P": 10,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.24 in-reg",
+"score": -0.23562130691239308
+},
+{
+"variant": "ret2",
+"P": 8,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.28 in-reg",
+"score": -0.2785238785109555
+},
+{
+"variant": "ret3",
+"P": 8,
+"cfg": "R5",
+"pass": false,
+"txt": "timeout",
+"score": -99
+},
+{
+"variant": "naive2",
+"P": 12,
+"cfg": "R4",
+"pass": false,
+"txt": "setup -0.43 reg-reg",
+"score": -0.43257576522956803
+},
+{
+"variant": "ret2",
+"P": 10,
+"cfg": "R1",
+"pass": true,
+"txt": "PASS (+1.05)",
+"score": 10
+},
+{
+"variant": "ret2",
+"P": 10,
+"cfg": "R3",
+"pass": false,
+"txt": "setup -0.22 in-reg",
+"score": -0.22308466816376546
+},
+{
+"variant": "ret3",
+"P": 10,
+"cfg": "R1",
+"pass": false,
+"txt": "slew 28",
+"score": -0.5
+},
+{
+"variant": "ret3",
+"P": 10,
+"cfg": "R4",
+"pass": false,
+"txt": "setup -0.41 in-reg",
+"score": -0.41106319511759426
+},
+{
+"variant": "ret3",
+"P": 10,
+"cfg": "R5",
+"pass": false,
+"txt": "exit 1",
+"score": -99
+},
+{
+"variant": "ret2",
+"P": 12,
+"cfg": "R1",
+"pass": true,
+"txt": "PASS (+2.65)",
+"score": 10
+},
+{
+"variant": "ret2",
+"P": 12,
+"cfg": "R4",
+"pass": true,
+"txt": "PASS (+0.26)",
+"score": 10
+},
+{
+"variant": "naive2",
+"P": 10,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.22 reg-reg",
+"score": -0.22051783245823703
+},
+{
+"variant": "iret2",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "slew 159",
+"score": -0.5
+},
+{
+"variant": "iret2",
+"P": 10,
+"cfg": "R1",
+"pass": false,
+"txt": "slew 28",
+"score": -0.5
+},
+{
+"variant": "iret2",
+"P": 10,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.60 reg-reg",
+"score": -0.5986518117341473
+},
+{
+"variant": "iret2",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.21 reg-reg,reg-out, slew 121",
+"score": -0.7081490594356803
+},
+{
+"variant": "iret2",
+"P": 8,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.06 reg-out,reg-reg",
+"score": -0.05550715599821876
+},
+{
+"variant": "iret2",
+"P": 8,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.40 reg-reg",
+"score": -0.39714277435193784
+},
+{
+"variant": "iret2",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -1.47 reg-out,reg-reg, slew 33",
+"score": -1.972147778682363
+},
+{
+"variant": "iret2",
+"P": 6,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -1.50 reg-out,reg-reg",
+"score": -1.5001929012559843
+},
+{
+"variant": "iret2",
+"P": 6,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.42 reg-reg,reg-out",
+"score": -0.4216622725888481
+},
+{
+"variant": "iret3",
+"P": 10,
+"cfg": "def",
+"pass": false,
+"txt": "slew 163",
+"score": -0.5
+},
+{
+"variant": "iret3",
+"P": 10,
+"cfg": "R1",
+"pass": false,
+"txt": "slew 16",
+"score": -0.5
+},
+{
+"variant": "iret3",
+"P": 10,
+"cfg": "R5",
+"pass": true,
+"txt": "PASS (+0.43)",
+"score": 10
+},
+{
+"variant": "iret3",
+"P": 8,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.05 reg-reg, slew 163",
+"score": -0.5491855459172158
+},
+{
+"variant": "iret3",
+"P": 8,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.04 reg-out, slew 16",
+"score": -0.5364512874646158
+},
+{
+"variant": "iret3",
+"P": 8,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.18 reg-reg",
+"score": -0.18162361018114512
+},
+{
+"variant": "iret3",
+"P": 6,
+"cfg": "def",
+"pass": false,
+"txt": "setup -0.37 reg-reg,reg-out, slew 66",
+"score": -0.8688844889515597
+},
+{
+"variant": "iret3",
+"P": 6,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.29 reg-out,reg-reg",
+"score": -0.28779468511798173
+},
+{
+"variant": "iret3",
+"P": 6,
+"cfg": "R5",
+"pass": false,
+"txt": "setup -0.25 reg-reg,reg-out",
+"score": -0.2543534344028593
+},
+{
+"variant": "ret2",
+"P": 8,
+"cfg": "R1",
+"pass": true,
+"txt": "PASS (+0.11)",
+"score": 10
+},
+{
+"variant": "ret3",
+"P": 8,
+"cfg": "R1",
+"pass": false,
+"txt": "slew 28",
+"score": -0.5
+},
+{
+"variant": "naive2",
+"P": 8,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -2.23 reg-reg",
+"score": -2.234986481368958
+},
+{
+"variant": "naive3",
+"P": 8,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -2.25 reg-reg",
+"score": -2.2538886950316077
+},
+{
+"variant": "ret3",
+"P": 6,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.09 in-reg, slew 28",
+"score": -0.5940354487560451
+},
+{
+"variant": "iret3",
+"P": 6,
+"cfg": "R1",
+"pass": false,
+"txt": "setup -0.29 reg-out,reg-reg",
+"score": -0.28779468511798173
+}
+]

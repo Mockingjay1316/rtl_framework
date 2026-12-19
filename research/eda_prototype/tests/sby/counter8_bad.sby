@@ -1,0 +1,28 @@
+[tasks]
+yices
+z3
+bitwuzla
+boolector
+abc
+
+[options]
+mode bmc
+depth 20
+multiclock off
+
+[engines]
+yices: smtbmc yices
+z3: smtbmc z3
+bitwuzla: smtbmc bitwuzla
+boolector: smtbmc boolector
+abc: abc bmc3
+
+[script]
+read_verilog counter8.v
+read_verilog -formal counter8_fv_bad.sv
+prep -top counter8_fv
+async2sync
+
+[files]
+../counter8.v
+counter8_fv_bad.sv

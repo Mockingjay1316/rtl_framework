@@ -1,0 +1,32 @@
+{
+ "source": "research/task_gen/data/classify/variants_local.json [ttsky25a__tt_um_mikael__rand2]",
+ "design": "ttsky25a__tt_um_mikael",
+ "variant": "rand2",
+ "overrides": {
+  "PL_TARGET_DENSITY_PCT": 58,
+  "SYNTH_STRATEGY": "DELAY 4",
+  "DESIGN_REPAIR_MAX_SLEW_PCT": 49,
+  "DESIGN_REPAIR_MAX_CAP_PCT": 50,
+  "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 8,
+  "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 11,
+  "RUN_POST_GRT_DESIGN_REPAIR": false,
+  "RUN_POST_GRT_RESIZER_TIMING": true,
+  "PL_RESIZER_SETUP_SLACK_MARGIN": 0.032,
+  "PL_RESIZER_HOLD_SLACK_MARGIN": 0.001,
+  "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.009,
+  "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.008,
+  "MAX_FANOUT_CONSTRAINT": 11,
+  "EXTRA_EXCLUDED_CELLS": [
+   "sky130_fd_sc_hd__buf_1",
+   "sky130_fd_sc_hd__clkbuf_1",
+   "sky130_fd_sc_hd__clkdlybuf4s25_1",
+   "sky130_fd_sc_hd__clkdlybuf4s50_1"
+  ],
+  "RUN_HEURISTIC_DIODE_INSERTION": true,
+  "GRT_ANTENNA_REPAIR_ITERS": 7,
+  "CTS_SINK_CLUSTERING_SIZE": 22,
+  "CTS_SINK_CLUSTERING_MAX_DIAMETER": 69,
+  "GPL_CELL_PADDING": 0,
+  "DPL_CELL_PADDING": 1
+ }
+}

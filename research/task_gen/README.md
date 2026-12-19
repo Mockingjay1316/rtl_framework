@@ -1,0 +1,388 @@
+# Task generation: failure classes, composed tasks, pipelining tasks
+
+Status: 2026-12-19. Everything here runs inside the LibreLane 3.0.17 image (plus a derived image with cocotb 1.9.2
+for TT testbenches, `docker/Dockerfile.tb`). Raw results are in `data/`.
+
+This continues `../task_supply/SURVEY.md`. It covers three things:
+
+1. Sorting failing TinyTapeout designs by what it takes to fix them.
+2. Making new tasks by joining two designs through an async FIFO.
+3. Making pipelining tasks from designs that cannot meet a clock.
+
+## Summary
+
+<!--SUMMARY-->
+- **Classification** (26 failing TT designs, 368 flow runs, 26 slot-hours):
+  - **0** spec-infeasible, 0 marginal, **8** tool-limited (one recipe, R4, fixes all 8), **2** search-limited
+    and **16** unresolved.
+  - Random configs pass 8 of 63 runs, and only on designs a recipe or a lucky config already fixes.
+  - Two corrections to the method: LibreLane's synthesis-only STA is not an optimistic bound (it reported four
+    false "infeasible" designs; `bound_sta.py` replaces it), and a timing pass with unclocked registers is now a
+    fail.
+  - The unresolved designs split into concrete fix kinds: generated-clock SDC (5), DELAY synthesis plus slew
+    repair (3), diode-loaded slew nets (4) and a handful of nets for an ECO (4).
+- **Composition** (two TT blocks + async FIFO; the hidden reference is a two-clock STA):
+  - 9 round-robin pairs gave 7 that compose and pass RTL tests, and **7 of 7 valid instances** (the oracle passes
+    the reference and gate-level tests; the naive start fails).
+  - About 20 slot-minutes per instance, no human time. ~70 usable components give ~4,800 ordered pairs.
+  - In 5 of 7, a generic fix recipe makes the flow's own signoff pass while B's clock is undefined. The hidden
+    reference sees multi-ns hold failures, so the task rewards writing correct constraints rather than making
+    the flow say "pass".
+- **Pipelining** (relaxed latency, tighter clock):
+  - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
+    (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
+    oracle passes (+0.11 ns, latency-equivalent over 20k cycles).
+  - 2048_vga_game shows the bound telling the cases apart: retiming does not help there, and the original is
+    feasible with DELAY synthesis, so it is a flow task.
+  - Which designs qualify: `loop_check.py` (feedback vs feed-forward failing paths) and reset style (ABC moves
+    only flops without async reset: 148 of 291 designs are combinational or sync/no-reset).
+<!--/SUMMARY-->
+
+---
+
+## 1. Classifying failures
+
+### Method (`classify/`)
+
+For each design whose default TT flow fails signoff, `make_jobs.py` generates a fixed set of flow runs. None of
+them changes the spec: clock, die, I/O delays, slew/cap limits, corners and RTL are frozen (`SPEC_KEYS`). The
+runs are:
+
+| Runs | What they test |
+|---|---|
+| `n-2 n-1 n+1 n+2` | placement density ±1/±2 points (noise) |
+| `R1 R3 R4 R5` | the same fixed recipes for every design (see `make_jobs.py`) |
+| `rand0..rand2` | random configs from the allowed knob surface, seeded per design (the for-loop baseline) |
+| `bAREA0 bDELAY0 bDELAY2 bDELAY4` | synthesis-only runs feeding the zero-wire bound |
+
+`classify.py` puts each design in the first class that matches:
+
+| Class | Test | Meaning for a task |
+|---|---|---|
+| spec-infeasible | the zero-wire bound misses setup for every synthesis strategy | no flow config can do it; change the RTL or the spec |
+| marginal | a density-noise variant passes | a lucky seed; a poor task |
+| tool-limited | a fixed recipe passes | a recipe answers it; it is worth points only if the agent has to diagnose which recipe |
+| search-limited | a random config passes | a for-loop answers it; a poor task |
+| unresolved | none of the above | needs a design-specific fix; the closest run's signature says what kind |
+
+### Two corrections to the method found on the way
+
+**LibreLane's synthesis-only STA is not a lower bound.** The plan was to use `STAPrePNR` (no wires, ideal clock)
+as an optimistic bound. For josenbm it reports −69.6 ns, but the worst path is a 2,832-fanout reset net driven by
+one `and2_2` (27 ns of extrapolated delay). The real flow buffers that net and ends at −3.3 ns.
+
+`classify/bound_sta.py` builds a bound that is actually optimistic:
+
+- the same netlist and constraints, with wire RC at zero and ideal clocks;
+- the resizer is allowed to buffer and size it (`repair_design`, `repair_timing`), without 1× or delay cells;
+- async-reset recovery checks are ignored, because that is a buffer-tree problem with no logic depth.
+
+With the corrected bound, robot_controller goes from −9.65 to +2.42 ns and josenbm from −69.6 to +7.96 ns.
+raycast and fractal_generator only miss with AREA synthesis; DELAY synthesis gives +3.2 ns and +1.4 ns, so they
+are "change synthesis strategy" problems. Result: **none of the 26 failing designs is spec-infeasible at its own
+clock.** (A Tcl detail: `base.sdc` computes I/O delays with integer `expr` when `CLOCK_PERIOD` is an integer, so
+the script passes floats.)
+
+**A timing pass with unclocked registers is not a pass.** Recipe R4 "closes" vga_example_directional_toggle and
+llhtimlam_movingscreen, but both have registers on a divided clock that `base.sdc` never defines, so STA never
+times them. The classifier now treats unclocked register pins (from `check_setup`) as a failure. Those designs
+need a design-specific SDC with a generated clock. This is the same false pass the composed tasks below are
+built around.
+
+### Results
+
+<!--CLASSIFY-->
+The run: 26 TT designs whose default flow fails, 264 variant runs and 104 bound runs, 26.3 slot-hours
+(4-CPU slots: arm64 local plus the amd64 box). Per-design detail is in `data/classify/cls_final.{md,json,csv}`.
+To save time, `rand3`–`rand5` were dropped (`dropped_rand.txt`). Remaining runs for the five unclocked designs
+were also dropped, since no config in the surface can define their missing clocks.
+
+| Class | Designs | Which |
+|---|---|---|
+| spec-infeasible | **0** | – (all four earlier labels came from the broken bound) |
+| marginal | **0** | no density-noise variant passes anything |
+| tool-limited | **8** | axi4lite_top, sortaALUAriaMitra, stochastic_integrator, vga_clock, arfanghani_design1_top, dean_foulds_ai_accelerator, ternara_tau_seed, flex_mac |
+| search-limited | **2** | mikael, LH_TapeoutMultiplier (1 of 3 random configs each) |
+| unresolved | **16** | see below |
+
+Recipe pass counts:
+
+| Recipe | What it does | Passes |
+|---|---|---|
+| R4 | exclude 1× buffers, max fanout 6, no post-GRT resizer timing, no heuristic diodes | 8/25 |
+| R5 | R4 + DELAY 1 synthesis + resizer margins | 5/25 |
+| R3 | R1 + exclude 1× buffers, max fanout 6 | 4/25 |
+| R1 | repair margins, post-GRT repair, antenna iterations, heuristic diodes | 1/23 |
+
+R4 covers every tool-limited design.
+
+**For-loop baseline:** 8 of 63 random-config runs pass, spread over 6 designs. All 6 are already tool-limited or
+search-limited, so random search never solved an unresolved design.
+
+57 runs ended abnormally:
+
+| Ending | Runs |
+|---|---|
+| Hit the 30-minute cap | 18 |
+| Crashed (exit 1; e.g. OpenROAD repair after DELAY 1 synthesis) | 11 |
+| Aborted by a tool error (exit 2; mostly detailed placement out of room after resizing, or random densities above 100% utilization) | 28 |
+
+R5 alone fails to finish on 7 designs.
+
+**The 16 unresolved designs**, by what the closest run still lacks:
+
+| Group | Designs | What is missing | Task family |
+|---|---|---|---|
+| unclocked registers | nitelich_riscyjr (259 pins), robot_controller (688), rishabhrkaushik_fractal (68), vga_example (16), llhtimlam (8) | an SDC with generated clocks for divided clocks; the timing of these registers is otherwise unchecked | C (constraints) |
+| setup at fixed RTL, bound positive | josenbm (bound +7.96, post-route −3.3), raycast (+4.46 / −1.0), 2048_vga_game (+5.67 / −3.0) | DELAY-strategy synthesis plus slew repair that does not crash or overfill the die; the default AREA synthesis is the root cause | A (closure), needs an oracle search |
+| slew on diode-loaded nets | fp8_fpu, neuropong, saltworks_ndf_c32, gigeresk_mocarabe | the closest run (R1) leaves 22–93 slew nets, almost all carrying diodes inserted after the last slew repair (e.g. 93 of 93 in saltworks) | A or D (flow order / post-route ECO) |
+| a few slew nets left | delaychain (4 nets), tiny_hardware_auth (2 in the best run), polite_mini (1), dzoniss1 (44) | targeted resizing of named nets | D (post-route ECO) |
+
+What this means for task design:
+
+- **The tool-limited class is mostly one fix.** Starting configs that already include R4 remove 8 of 26 failures
+  at once. If the starting config is LibreLane's default, a single "exclude 1× buffers" answer is a constant
+  that scores on ~30% of slew-closure tasks, which the constant-answer screen should flag.
+- **Unclocked registers are the most valuable natural task.** The flow reports a pass while registers go
+  untimed, the evidence is one `check_setup` line, and the fix is design-specific.
+- **The three "setup at fixed RTL" designs** need an oracle search (DELAY synthesis × repair settings × density)
+  before they can be tasks. The bound already says one should exist.
+<!--/CLASSIFY-->
+
+---
+
+## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
+
+### What an instance is
+
+`compose.py A B` produces an integration macro:
+
+- `u_a` (block A, on `clk_a`), `u_b` (block B, on `clk_b`) and `u_fifo` (`rtl/cx_async_fifo.v`, a
+  Cummings-style FIFO with Gray pointers and two-flop synchronizers);
+- each block keeps its full TT pin set, prefixed `a_` / `b_`, and the FIFO's push side is in A's domain and its
+  pop side in B's.
+
+All module names and macros of each block are prefixed. String literals, such as include file names, are left
+alone.
+
+The agent receives the RTL, a starting `config.json` (LibreLane defaults: one clock on `clk_a`, `base.sdc`) and a
+one-paragraph spec, for example:
+
+> Block A (tt_um_cejmu) runs on `clk_a` at 83.33 ns. Block B (tt_um_tmkong_rgb_mixer) runs on `clk_b` at 20 ns.
+> The two clocks come from unrelated sources. Every `a_*` pin, … belongs to the `clk_a` domain; every `b_*`
+> pin, … belongs to the `clk_b` domain. Data crosses between the domains only through `u_fifo`. External logic
+> launches inputs and captures outputs with 20% of the owning clock's period.
+
+The rubric has three parts:
+
+1. The agent's own LibreLane signoff.
+2. **A hidden reference STA** (`common/ref_sta.py` with `ref/ref.sdc`): both clocks, asynchronous clock groups,
+   per-domain I/O delays, and TT's limits, uncertainty, derate and drive/load. It runs on the agent's final
+   netlist and SPEFs at all 9 corners.
+3. **Gate-level simulation** of each block's own TT cocotb testbench through the composite's pins, plus a FIFO
+   test with two clock ratios.
+
+The oracle is the reference SDC plus recipe R4, falling back to R5. It is generated, not written by hand.
+
+### Generator (`pilot.py`, `evaluate.py`)
+
+- **Stage 1** composes the pair and runs the three RTL test suites.
+- **Stage 2** runs four flows (base, base+R4, oracle, oracle+R4), then the reference STA and the gate-level tests
+  on each.
+- An instance is valid when the oracle passes all three rubric parts and the naive starts fail the reference.
+
+Candidate pool: 87 of the 300 scanned TT projects have a single clock on `clk`, no latches, a custom testbench
+and 150–1,300 cells. Under cocotb 1.9, 22 of 27 checked pass their own tests. (cocotb 2.0 broke about half of
+the TT tests, hence the derived image.)
+
+### Results (9 round-robin pairs)
+
+- **Stage 1:** 7 of 9 pairs compose and pass all RTL tests. Both failures involve one component
+  (`tt09__tt_um_gmejiamtz`), whose test reads internal signal names (`dut.uut.uo_out`).
+- **Stage 2:** all 7 give valid instances: 6 with oracle R4, 1 with R5.
+
+Each cell below is the agent's own signoff / the hidden reference STA:
+
+| Pair (A + B) | Clocks A/B (ns) | base | base + R4 | oracle |
+|---|---|---|---|---|
+| Electom_cla + Richard28277 | 20 / 20 | ✗ / ✗ (hold −0.44, slew 66) | **✓ / ✗ (hold −4.95)** | ✓ / ✓ [R4] |
+| Richard28277 + cejmu | 20 / 83.33 | ✗ / ✗ (hold −0.94, slew 172) | ✗ / ✗ (hold −1.93) | ✓ / ✓ [R4] |
+| cejmu + tmkong_rgb_mixer | 83.33 / 20 | ✗ / ✗ (hold −1.17, slew 230) | **✓ / ✗ (hold −3.10)** | ✓ / ✓ [R4] |
+| lfsr_stevej + lif_sfiguerr | 20 / 20 | ✗ / ✗ (hold −0.56, slew 33) | **✓ / ✗ (hold −0.97)** | ✓ / ✓ [R4] |
+| lif_sfiguerr + rebeccargb_styler | 20 / 20 | ✗ / ✗ (hold −0.28, slew 257) | **✓ / ✗ (setup −9.45, hold −3.72)** | ✓ / ✓ [R4] |
+| rebeccargb_styler + Electom_cla | 20 / 20 | ✗ / ✗ (setup −0.09, slew 202) | ✗ / ✗ (setup −1.07) | ✓ / ✓ [R5] |
+| tmkong_rgb_mixer + MichaelBell_rle_vga | 20 / 25 | ✗ / ✗ (hold −2.05, slew 269) | **✓ / ✗ (setup −0.84, hold −3.38)** | ✓ / ✓ [R4] |
+
+Gate-level tests pass for every run, including the failing ones. They are unit-delay, so they check the netlist,
+not its timing.
+
+**What the task measures.** In 5 of 7 pairs a generic fix recipe gets the flow's own signoff to pass while B's
+clock is still undefined. B then gets no clock tree, so the reference sees multi-ns hold failures, and B's
+setup paths were never optimized (−9.45 ns in one pair). The evidence is in the agent's own reports: for
+example, "124 unclocked register/latch pins" and "128 unconstrained endpoints" from `check_setup`. So the task
+rewards reading the reports and writing a correct two-clock SDC, and a "make the flow say pass" loop scores
+zero. A constant answer (one SDC template) does not transfer as-is: the port lists, clock names and periods
+differ per pair.
+
+**Cost.** Per instance, on one 4-CPU slot:
+
+| Step | Time |
+|---|---|
+| RTL tests | 1–3 min |
+| Four flows | 58–175 s each (mean 115 s) |
+| Reference STA | seconds |
+| Gate-level tests | ~2 min per run |
+
+That is about 20 slot-minutes, or about 10 if gate-level tests run on the oracle only (`--gl pass`). No human
+time is needed per instance.
+
+With ~70 usable components there are ~4,800 ordered pairs. Clock periods and ratios, FIFO depth and the die
+add more variants.
+
+**Gaps.**
+
+- The reference SDC cuts all cross-domain paths (`set_clock_groups -asynchronous`). An expert would also bound
+  Gray-pointer skew with `set_max_delay -datapath_only`. Adding that to `ref.sdc` makes a harder variant.
+- Testbenches that reach into the design hierarchy need a filter at stage 1.
+
+---
+
+## 3. Pipelining tasks (`pipeline/`)
+
+### Task contract
+
+The task: "close timing at clock P; the outputs may lag the original by up to L cycles". It is checked by:
+
+- the agent's signoff and the reference STA at P;
+- `latency_equiv.py`: an iverilog miter that feeds the original RTL all inputs (including `rst_n` and `ena`)
+  delayed by L cycles and compares every output after warm-up, over 20,000 random cycles. Wrong-L negative
+  controls fail with hundreds to thousands of mismatches.
+
+The spec is set after the oracle, from two checks:
+
+- the corrected bound (§1) proves the original RTL cannot meet P under any flow config;
+- a constructed oracle does meet it.
+
+### Oracle by construction (`make_oracle.py`)
+
+The wrapper adds L output register stages, then Yosys/ABC retimes them into the logic. ABC needs
+`abc -dff -script +strash;retime,-M,4;map`; the default `dretime` leaves the registers at the outputs. Sync-reset
+and enable flops are first legalized to plain DFF + logic so ABC can move them too. Async-reset flops stay fixed.
+
+Variants:
+
+- `--iret`: keeps one input stage fixed and retimes only the rest;
+- `--naive`: input + output registers, no retiming (the "just add flops" baseline).
+
+### Multiplier (LH_TapeoutMultiplier, combinational 8×8 Baugh-Wooley, TT clock 20 ns)
+
+Corrected bound, best over synthesis strategies (ns):
+
+| RTL | 20 ns | 12 ns | 10 ns | 8 ns |
+|---|---|---|---|---|
+| original | +3.44 | **−0.07** | **−1.27** | **−2.47** |
+| output register (L=1) | +7.03 | +0.63 | +0.01 | −1.13 |
+| input + output registers (L=2) | +11.11 | +3.11 | +1.11 | **+0.01** |
+| retimed, L=2 | +11.77 | +5.37 | +3.77 | +2.17 |
+
+<!--PIPE_LH-->
+Real flows, best result over the configs tried (default, R1, R3, R4, R5). Each cell gives the outcome, the
+config that produced it, and how many configs were tried:
+
+| RTL | 12 ns | 10 ns | 8 ns | 6 ns |
+|---|---|---|---|---|
+| original | setup −2.78 (in-out) [def; 1] | setup −3.95 [def; 1] | setup −5.16 [def; 1] | setup −6.35 [def; 1] |
+| in + out registers, L=2 | setup −0.43 (reg-reg) [R4; 2] | setup −0.22 [R1; 4] | **setup −2.23** [R1; 2] | setup −4.24 [def; 1] |
+| in + out registers, L=3 | – | – | **setup −2.25** [R1; 1] | – |
+| retimed, L=2 | PASS +2.65 [R1; 3] | PASS +1.05 [R1; 5] | **PASS +0.11** [R1; 3] | setup −0.25 [def; 1] |
+| input-fixed retimed, L=3 | – | PASS +0.43 [R5; 3] | setup −0.18 [R5; 3] | setup −0.25 [R5; 4] |
+
+**The task: LH_TapeoutMultiplier at 8 ns, latency ≤ 2.**
+
+- The original RTL cannot do it: the bound is −2.47 ns.
+- Registering the inputs and outputs is not enough: the bound is +0.01 ns before any wire, the real flow gives
+  −2.2 ns, and a third cycle of latency does not help, because the whole multiplier is still between two
+  registers.
+- The retimed L=2 oracle passes with R1 and is checked latency-equivalent over 20,000 cycles.
+
+So the agent has to split the array into balanced stages, then still close the layout (slew needs R1-style
+repair settings). The 10 ns / L ≤ 2 version is an easier rung: naive registers miss by only 0.22 ns there.
+
+Findings from building the oracle:
+
+- Retiming all stages from the pins (`ret*`) balances AIG depth but ignores I/O delays and input fanout trees,
+  so recipes that add buffers (R3–R5) push the input-to-register paths over budget. R1, which does not exclude
+  1× cells, works best.
+- Keeping the input stage fixed (`iret*`) helps at L=3.
+- R5 crashed (exit 1) on one variant and repair_timing ran past the 30-minute cap on another. Oracle generation
+  needs a small config ladder, not one recipe.
+<!--/PIPE_LH-->
+
+### A sequential design (2048_vga_game, 509 sync/no-reset flops, clock 20 ns)
+
+<!--PIPE_2048-->
+The default flow misses its 20 ns clock by −4.48 ns (reg-reg), and 110 of its 112 failing register pairs are
+feed-forward. `make_oracle.py` produces L=0, 1 and 2 versions that are latency-equivalent over 20,000 cycles;
+wrong-L controls fail with 159–204 mismatches. But the bound shows retiming does not help: the best over
+strategies is +5.67 ns for the original and +5.10 / +5.10 / +3.98 ns for the L=1 / L=2 / L=0 versions, and the
+L=0 flow gives −4.70 ns.
+
+The original is already feasible with DELAY synthesis (+5.67 ns). Its post-route loss comes from the flow: AREA
+synthesis plus 2,785 slew pins. So 2048 is a flow task ("change synthesis strategy, repair slew"), not a
+pipelining task. The bound tells the two apart before any layout is run.
+
+So the pipelining generator should take only designs where:
+
+1. the corrected bound of the original is negative at the target clock;
+2. the bound of the retimed version is positive;
+3. a real flow of the oracle passes.
+
+The flow check is the only expensive step.
+<!--/PIPE_2048-->
+
+### Which designs this applies to
+
+`loop_check.py` takes each failing reg-to-reg path from the post-route timing report. It checks whether both ends
+lie in the same strongly connected component of the gate-level netlist's register graph. If they do, the path is
+on a feedback loop (an FSM, an accumulator, a CPU datapath), and adding latency would change the behaviour;
+only retiming within the loop, or an algorithmic change, helps. If they don't, the path is feed-forward and can
+be pipelined.
+
+| Design | Failing reg-reg pairs | On a loop | Feed-forward | Verdict |
+|---|---|---|---|---|
+| nitelich_riscyjr (CPU) | 54 | 54 | 0 | not a pipelining task |
+| abhinavputhran_raycast | 37 | 21 | 16 | mixed |
+| robot_controller | 103 | 42 | 61 | mixed (also 427 in-reg paths) |
+| rishabhrkaushik_fractal | 242 | 23 | 219 | mostly pipelinable |
+| 2048_vga_game | 112 | 2 | 110 | pipelinable |
+| josenbm | 939 | 0 | 939 | pipelinable (but async-reset flops) |
+| mikael / LH_TapeoutMultiplier | – | – | – | I/O paths only (in-reg / in-out) |
+
+**Reset style** limits the automatic oracle, because ABC only moves flops without async reset. Of 291
+parseable designs among the 300 scanned:
+
+| Kind | Designs |
+|---|---|
+| Purely combinational | 19 |
+| Only sync-reset or reset-free flops (oracle applies directly) | 129 |
+| Some async-reset flops (those stay fixed; the oracle covers the logic between them and the outputs) | 143 |
+
+---
+
+## 4. Files
+
+| Path | What |
+|---|---|
+| `common/rubric.py` | metrics → pass/fail rubric; netlist parser; failure signature (path classes, slew/cap nets by driver class, `check_setup`) |
+| `common/ref_sta.py` | reference STA of a finished run against any SDC, all corners (matches LibreLane's numbers on the same SDC) |
+| `classify/make_jobs.py` | noise / recipe / random / bound variants per design; recipes R1–R5 |
+| `classify/bound_sta.py` | zero-wire, resizer-repaired setup bound |
+| `classify/classify.py` | class per design, closest run, hint |
+| `compose/compose.py` | A + B + async FIFO → instance (RTL, config, spec, reference SDC, oracle patch, tests) |
+| `compose/pilot.py`, `compose/evaluate.py` | stage 1 (compose + RTL tests) and stage 2 (flows → own / reference / gate-level) |
+| `compose/check_component.sh`, `compose/port_usage.py` | component screening |
+| `pipeline/make_oracle.py` | retimed / input-fixed / naive pipelined variants |
+| `pipeline/latency_equiv.py` | latency-L equivalence miter |
+| `pipeline/loop_check.py` | feedback-loop vs feed-forward failing paths |
+| `docker/Dockerfile.tb` | adds cocotb 1.9.2 + pytest to the LibreLane image |
+| `data/` | per-run results (JSON lines / CSV) behind every table here |

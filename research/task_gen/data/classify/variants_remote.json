@@ -1,0 +1,1550 @@
+{
+ "ttsky25a__tt_um_nitelich_riscyjr__n-2": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "n-2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__n-1": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "n-1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__n+1": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "n+1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__n+2": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "n+2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 62
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__R1": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "R1",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__R3": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "R3",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__R4": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "R4",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__R5": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "R5",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand0": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand0",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 50,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 23,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 32,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 39,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 11,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.19,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.191,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.227,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.048,
+   "MAX_FANOUT_CONSTRAINT": 5,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "CTS_SINK_CLUSTERING_SIZE": 30,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 73,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand1": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 52,
+   "SYNTH_STRATEGY": "AREA 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 33,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 33,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 22,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.096,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.174,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.028,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.184,
+   "MAX_FANOUT_CONSTRAINT": 5,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 4,
+   "CTS_SINK_CLUSTERING_SIZE": 10,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 46,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand2": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 71,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 24,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 18,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 26,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 13,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.107,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.144,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.299,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.114,
+   "MAX_FANOUT_CONSTRAINT": 9,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 9,
+   "CTS_SINK_CLUSTERING_SIZE": 10,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 35,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand3": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand3",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 47,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 30,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 6,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 7,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.058,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.262,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.183,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.033,
+   "MAX_FANOUT_CONSTRAINT": 7,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 23,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 35,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand4": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand4",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 55,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 33,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 42,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 36,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.041,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.159,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.247,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.073,
+   "MAX_FANOUT_CONSTRAINT": 9,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 21,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 56,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__rand5": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "rand5",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 65,
+   "SYNTH_STRATEGY": "DELAY 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 17,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 15,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 12,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 24,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.23,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.002,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.106,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.054,
+   "MAX_FANOUT_CONSTRAINT": 8,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 18,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 46,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__bAREA0": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "bAREA0",
+  "overrides": {
+   "SYNTH_STRATEGY": "AREA 0"
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__bDELAY0": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "bDELAY0",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 0"
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__bDELAY2": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "bDELAY2",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 2"
+  }
+ },
+ "ttsky25a__tt_um_nitelich_riscyjr__bDELAY4": {
+  "design": "ttsky25a__tt_um_nitelich_riscyjr",
+  "variant": "bDELAY4",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 4"
+  }
+ },
+ "ttsky26c__tt_um_neuropong__n-2": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "n-2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58
+  }
+ },
+ "ttsky26c__tt_um_neuropong__n-1": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "n-1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59
+  }
+ },
+ "ttsky26c__tt_um_neuropong__n+1": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "n+1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61
+  }
+ },
+ "ttsky26c__tt_um_neuropong__n+2": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "n+2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 62
+  }
+ },
+ "ttsky26c__tt_um_neuropong__R1": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "R1",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true
+  }
+ },
+ "ttsky26c__tt_um_neuropong__R3": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "R3",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_neuropong__R4": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "R4",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_neuropong__R5": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "R5",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand0": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand0",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 51,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 24,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 15,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 21,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 28,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.085,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.044,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.269,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.169,
+   "MAX_FANOUT_CONSTRAINT": 4,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 6,
+   "CTS_SINK_CLUSTERING_SIZE": 13,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 30,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand1": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58,
+   "SYNTH_STRATEGY": "DELAY 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 43,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 8,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 32,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.176,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.083,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.127,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.026,
+   "MAX_FANOUT_CONSTRAINT": 4,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 13,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 32,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand2": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 54,
+   "SYNTH_STRATEGY": "AREA 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 43,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 37,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 35,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 32,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.07,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.032,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.251,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.144,
+   "MAX_FANOUT_CONSTRAINT": 4,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 20,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 67,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand3": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand3",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 52,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 38,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 5,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 28,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.384,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.137,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.119,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.156,
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 9,
+   "CTS_SINK_CLUSTERING_SIZE": 25,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 36,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand4": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand4",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 67,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 49,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 38,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 35,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.081,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.192,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.063,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.16,
+   "MAX_FANOUT_CONSTRAINT": 11,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 28,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 76,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26c__tt_um_neuropong__rand5": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "rand5",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 75,
+   "SYNTH_STRATEGY": "AREA 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 22,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 19,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 10,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 34,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.328,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.064,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.252,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.149,
+   "MAX_FANOUT_CONSTRAINT": 12,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 4,
+   "CTS_SINK_CLUSTERING_SIZE": 20,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 35,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_neuropong__bAREA0": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "bAREA0",
+  "overrides": {
+   "SYNTH_STRATEGY": "AREA 0"
+  }
+ },
+ "ttsky26c__tt_um_neuropong__bDELAY0": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "bDELAY0",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 0"
+  }
+ },
+ "ttsky26c__tt_um_neuropong__bDELAY2": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "bDELAY2",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 2"
+  }
+ },
+ "ttsky26c__tt_um_neuropong__bDELAY4": {
+  "design": "ttsky26c__tt_um_neuropong",
+  "variant": "bDELAY4",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 4"
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__n-2": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "n-2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__n-1": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "n-1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__n+1": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "n+1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__n+2": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "n+2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 62
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__R1": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "R1",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__R3": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "R3",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__R4": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "R4",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__R5": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "R5",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand0": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand0",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 71,
+   "SYNTH_STRATEGY": "AREA 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 11,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 26,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 21,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 25,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.238,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.161,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.233,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.097,
+   "MAX_FANOUT_CONSTRAINT": 9,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 8,
+   "CTS_SINK_CLUSTERING_SIZE": 24,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 80,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand1": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 60,
+   "SYNTH_STRATEGY": "AREA 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 33,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 41,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 22,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 20,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.29,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.119,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.116,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.177,
+   "MAX_FANOUT_CONSTRAINT": 8,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 30,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 61,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand2": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 63,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 15,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 18,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 8,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.246,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.013,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.221,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.039,
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 8,
+   "CTS_SINK_CLUSTERING_SIZE": 25,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 42,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand3": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand3",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 74,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 45,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 19,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 9,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 26,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.379,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.188,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.252,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.096,
+   "MAX_FANOUT_CONSTRAINT": 8,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 8,
+   "CTS_SINK_CLUSTERING_SIZE": 14,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 38,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand4": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand4",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 48,
+   "SYNTH_STRATEGY": "AREA 1",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 32,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 41,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 34,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.384,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.291,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.15,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.057,
+   "MAX_FANOUT_CONSTRAINT": 4,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "CTS_SINK_CLUSTERING_SIZE": 11,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 37,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__rand5": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "rand5",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 55,
+   "SYNTH_STRATEGY": "DELAY 3",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 46,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 24,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 31,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.08,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.144,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.125,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.073,
+   "MAX_FANOUT_CONSTRAINT": 12,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 4,
+   "CTS_SINK_CLUSTERING_SIZE": 30,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 62,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__bAREA0": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "bAREA0",
+  "overrides": {
+   "SYNTH_STRATEGY": "AREA 0"
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__bDELAY0": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "bDELAY0",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 0"
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__bDELAY2": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "bDELAY2",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 2"
+  }
+ },
+ "ttsky26c__tt_um_2048_vga_game__bDELAY4": {
+  "design": "ttsky26c__tt_um_2048_vga_game",
+  "variant": "bDELAY4",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 4"
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__n-2": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "n-2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__n-1": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "n-1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__n+1": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "n+1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__n+2": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "n+2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 62
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__R1": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "R1",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__R3": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "R3",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__R4": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "R4",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__R5": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "R5",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand0": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand0",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 54,
+   "SYNTH_STRATEGY": "AREA 1",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 34,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 11,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 5,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 36,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.064,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.136,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.136,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.145,
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 17,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 38,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand1": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 73,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 31,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 18,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 29,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.323,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.079,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.017,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.059,
+   "MAX_FANOUT_CONSTRAINT": 9,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 8,
+   "CTS_SINK_CLUSTERING_SIZE": 16,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 67,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand2": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 31,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 17,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 17,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 16,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.127,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.274,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.283,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.017,
+   "MAX_FANOUT_CONSTRAINT": 8,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 9,
+   "CTS_SINK_CLUSTERING_SIZE": 30,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 51,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand3": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand3",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 67,
+   "SYNTH_STRATEGY": "DELAY 4",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 34,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 10,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 12,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 38,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.147,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.032,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.289,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.012,
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 5,
+   "CTS_SINK_CLUSTERING_SIZE": 22,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 30,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand4": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand4",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61,
+   "SYNTH_STRATEGY": "DELAY 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 42,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 17,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 17,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.02,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.168,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.089,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.199,
+   "MAX_FANOUT_CONSTRAINT": 11,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 10,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 71,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__rand5": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "rand5",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 45,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 11,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 11,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 26,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 34,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.281,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.036,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.227,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.138,
+   "MAX_FANOUT_CONSTRAINT": 5,
+   "EXTRA_EXCLUDED_CELLS": [],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 4,
+   "CTS_SINK_CLUSTERING_SIZE": 25,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 76,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__bAREA0": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "bAREA0",
+  "overrides": {
+   "SYNTH_STRATEGY": "AREA 0"
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__bDELAY0": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "bDELAY0",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 0"
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__bDELAY2": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "bDELAY2",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 2"
+  }
+ },
+ "ttsky26c__tt_um_saltworks_ndf_c32__bDELAY4": {
+  "design": "ttsky26c__tt_um_saltworks_ndf_c32",
+  "variant": "bDELAY4",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 4"
+  }
+ },
+ "ttsky26a__tt_um_josenbm__n-2": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "n-2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 58
+  }
+ },
+ "ttsky26a__tt_um_josenbm__n-1": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "n-1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59
+  }
+ },
+ "ttsky26a__tt_um_josenbm__n+1": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "n+1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 61
+  }
+ },
+ "ttsky26a__tt_um_josenbm__n+2": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "n+2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 62
+  }
+ },
+ "ttsky26a__tt_um_josenbm__R1": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "R1",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true
+  }
+ },
+ "ttsky26a__tt_um_josenbm__R3": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "R3",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26a__tt_um_josenbm__R4": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "R4",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6
+  }
+ },
+ "ttsky26a__tt_um_josenbm__R5": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "R5",
+  "overrides": {
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 40,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 10,
+   "DRT_ANTENNA_REPAIR_ITERS": 10,
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand0": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand0",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 47,
+   "SYNTH_STRATEGY": "AREA 3",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 36,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 36,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 5,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.252,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.172,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.093,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.064,
+   "MAX_FANOUT_CONSTRAINT": 8,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 9,
+   "CTS_SINK_CLUSTERING_SIZE": 12,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 30,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand1": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand1",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 47,
+   "SYNTH_STRATEGY": "AREA 3",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 48,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 27,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 28,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 40,
+   "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.303,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.219,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.072,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.106,
+   "MAX_FANOUT_CONSTRAINT": 5,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 3,
+   "CTS_SINK_CLUSTERING_SIZE": 24,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 61,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand2": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand2",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 50,
+   "SYNTH_STRATEGY": "DELAY 1",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 29,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 50,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 10,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 21,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.28,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.222,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.035,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.015,
+   "MAX_FANOUT_CONSTRAINT": 10,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 30,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 67,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 0
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand3": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand3",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 59,
+   "SYNTH_STRATEGY": "AREA 0",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 39,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 17,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 25,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 32,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": false,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.125,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.231,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.157,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.189,
+   "MAX_FANOUT_CONSTRAINT": 5,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 8,
+   "CTS_SINK_CLUSTERING_SIZE": 20,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 72,
+   "GPL_CELL_PADDING": 0,
+   "DPL_CELL_PADDING": 1
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand4": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand4",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 54,
+   "SYNTH_STRATEGY": "AREA 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 31,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 10,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 24,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 12,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.12,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.101,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.206,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.001,
+   "MAX_FANOUT_CONSTRAINT": 12,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1",
+    "sky130_fd_sc_hd__clkbuf_1",
+    "sky130_fd_sc_hd__clkdlybuf4s25_1",
+    "sky130_fd_sc_hd__clkdlybuf4s50_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": true,
+   "GRT_ANTENNA_REPAIR_ITERS": 9,
+   "CTS_SINK_CLUSTERING_SIZE": 12,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 54,
+   "GPL_CELL_PADDING": 2,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26a__tt_um_josenbm__rand5": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "rand5",
+  "overrides": {
+   "PL_TARGET_DENSITY_PCT": 64,
+   "SYNTH_STRATEGY": "DELAY 2",
+   "DESIGN_REPAIR_MAX_SLEW_PCT": 20,
+   "DESIGN_REPAIR_MAX_CAP_PCT": 50,
+   "GRT_DESIGN_REPAIR_MAX_SLEW_PCT": 39,
+   "GRT_DESIGN_REPAIR_MAX_CAP_PCT": 21,
+   "RUN_POST_GRT_DESIGN_REPAIR": false,
+   "RUN_POST_GRT_RESIZER_TIMING": true,
+   "PL_RESIZER_SETUP_SLACK_MARGIN": 0.352,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.221,
+   "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.104,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0,
+   "MAX_FANOUT_CONSTRAINT": 6,
+   "EXTRA_EXCLUDED_CELLS": [
+    "sky130_fd_sc_hd__buf_1"
+   ],
+   "RUN_HEURISTIC_DIODE_INSERTION": false,
+   "GRT_ANTENNA_REPAIR_ITERS": 7,
+   "CTS_SINK_CLUSTERING_SIZE": 29,
+   "CTS_SINK_CLUSTERING_MAX_DIAMETER": 35,
+   "GPL_CELL_PADDING": 1,
+   "DPL_CELL_PADDING": 2
+  }
+ },
+ "ttsky26a__tt_um_josenbm__bAREA0": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "bAREA0",
+  "overrides": {
+   "SYNTH_STRATEGY": "AREA 0"
+  }
+ },
+ "ttsky26a__tt_um_josenbm__bDELAY0": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "bDELAY0",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 0"
+  }
+ },
+ "ttsky26a__tt_um_josenbm__bDELAY2": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "bDELAY2",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 2"
+  }
+ },
+ "ttsky26a__tt_um_josenbm__bDELAY4": {
+  "design": "ttsky26a__tt_um_josenbm",
+  "variant": "bDELAY4",
+  "overrides": {
+   "SYNTH_STRATEGY": "DELAY 4"
+  }
+ }
+}

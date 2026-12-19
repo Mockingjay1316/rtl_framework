@@ -1,0 +1,1 @@
+picorv32 from YosysHQ/picorv32@ef203c2b0a3fb793280f5114941416c425c5b461, default parameters

@@ -1,0 +1,23 @@
+[tasks]
+prove
+bmc
+
+[options]
+prove: mode prove
+bmc: mode bmc
+depth 20
+multiclock off
+
+[engines]
+prove: abc pdr
+bmc: abc bmc3
+
+[script]
+read_verilog counter8.v
+read_verilog -formal counter8_fv.sv
+prep -top counter8_fv
+async2sync
+
+[files]
+../counter8.v
+counter8_fv.sv
