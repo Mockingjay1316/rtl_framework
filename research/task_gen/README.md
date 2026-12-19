@@ -30,7 +30,7 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
     the flow say "pass".
   - Second round (62 seeded pairs): 38 valid instances (33 with an R4 oracle, 5 rescued by R5), all validated
     as Harbor tasks. In 33 of the 38 the generic fix passes the flow's own signoff and fails the reference.
-  - Third round (65 pairs): 37 valid with R4 (v2a 14, v2b 13, v2c 10); v2a and v2c (24) are validated so far. A fourth
+  - Third round (65 pairs): 37 valid with R4 (v2a 14, v2b 13, v2c 10), all validated as Harbor tasks. A fourth
     round of 63 pairs is running.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
