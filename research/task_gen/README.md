@@ -180,6 +180,27 @@ The cells nearly fill the 1×1 tile, so the cell padding and density changes in 
 These designs are area-limited in their tile rather than tool-limited. They become closure tasks only with a
 larger die, and that changes the spec. Records: `data/classify/wide_search.tsv`.
 
+### Follow-up: recipes outside the ladder (`data/classify/clos4/`, 2026-12-19)
+
+The 11 unresolved designs whose constraints are complete ran the recipes added later: R6, R7, SD0/SD4, and
+R1/R4/R7 under DELAY 0 or DELAY 4 synthesis.
+
+**tiny_hardware_authentication_engine passes with D4R4 and D4R7** (reference setup +8.11 ns, no slew). Its slew
+violations are nets driven by cells that AREA 0 synthesis chose. Neither change alone removes them:
+- R4 leaves 6 violations and SD4 leaves 108;
+- D4R1 leaves 34, because R1's heuristic diodes load the nets again.
+
+It became `closure-tiny_hardware_authentication_engine`; controls SD4, R4, R5 and D4R1 all fail, and it
+validates. The other designs are still running. fp8_fpu was cut short: its R6 run left 207 slew violations,
+and R7 did not converge in routing.
+
+### Classification round 2 (running)
+
+The 300 designs prepared for the clock scan do not overlap the 39 classified above. TT's own metrics mark 211
+of them dirty: slew 200, setup 50, cap 43, antenna 32. All 211 run the default flow at their TT clock
+(`pipe_search.py flows --recipes def`, half on each machine). Designs that fail signoff then get R1, R4 and D4R4.
+Any design where one of these passes gets the remaining controls and the density-noise runs.
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is

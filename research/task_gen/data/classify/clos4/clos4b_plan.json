@@ -1,0 +1,20 @@
+{
+ "ttsky26a__tt_um_josenbm": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "note": "TT clock; unresolved in the failure classification"
+ },
+ "ttsky26b__tt_um_abhinavputhran_raycast": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "note": "TT clock; unresolved in the failure classification"
+ },
+ "ttsky26c__tt_um_2048_vga_game": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "note": "TT clock; unresolved in the failure classification"
+ }
+}

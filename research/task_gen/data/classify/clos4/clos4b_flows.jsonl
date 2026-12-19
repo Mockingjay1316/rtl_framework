@@ -1,0 +1,2 @@
+{"job": "ttsky26a__tt_um_josenbm__orig__P20__SD4", "exit": 0, "wall_s": 4564.5, "setup": 2.6640681525966063, "hold": 0.06913392276555676, "setup_vio": 0, "hold_vio": 0, "slew": 4106, "cap": 20, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 4, "pass": false}
+{"job": "ttsky26a__tt_um_josenbm__orig__P20__D4R1", "exit": 1, "wall_s": 229.1, "pass": false, "error": "[Errno 2] No such file or directory: '/home/mockingjay/rtlbench/clos4b/flows/work/ttsky26a__tt_um_josenbm__orig__P20__D4"}

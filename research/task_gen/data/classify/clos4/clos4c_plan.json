@@ -1,0 +1,8 @@
+{
+ "ttsky25b__tt_um_tiny_hardware_authentication_engine": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "note": "TT clock; unresolved in the failure classification"
+ }
+}
