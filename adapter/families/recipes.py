@@ -22,7 +22,12 @@ R7 = {**R3, "RUN_HEURISTIC_DIODE_INSERTION": False}
 # SD0 / SD4: synthesis strategy only. Not in the classification ladder.
 SD0 = {"SYNTH_STRATEGY": "DELAY 0"}
 SD4 = {"SYNTH_STRATEGY": "DELAY 4"}
-RECIPES = {"R1": R1, "R3": R3, "R4": R4, "R5": R5, "R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4, "none": {}}
+# D0R1 ... D4R7: R1 / R4 / R7 with SYNTH_STRATEGY "DELAY 0" or "DELAY 4". Not in the classification ladder.
+D0R1, D4R1 = {**R1, **SD0}, {**R1, **SD4}
+D0R4, D4R4 = {**R4, **SD0}, {**R4, **SD4}
+D0R7, D4R7 = {**R7, **SD0}, {**R7, **SD4}
+RECIPES = {"R1": R1, "R3": R3, "R4": R4, "R5": R5, "R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4,
+           "D0R1": D0R1, "D4R1": D4R1, "D0R4": D0R4, "D4R4": D4R4, "D0R7": D0R7, "D4R7": D4R7, "none": {}}
 DOC = {
     "R1": "repair margins 40%, post-GRT design repair and resizer timing, 10 antenna repair iterations, heuristic diodes",
     "R3": "R1 + exclude 1x buffers (buf_1, clkbuf_1, clkdlybuf4s25_1/50_1) + MAX_FANOUT_CONSTRAINT 6",
@@ -32,6 +37,12 @@ DOC = {
     "R7": "R3 without heuristic diodes (R4 with post-GRT resizer timing on)",
     "SD0": "SYNTH_STRATEGY \"DELAY 0\" (delay-oriented synthesis), nothing else",
     "SD4": "SYNTH_STRATEGY \"DELAY 4\" (delay-oriented synthesis), nothing else",
+    "D0R1": "R1 with SYNTH_STRATEGY \"DELAY 0\"",
+    "D4R1": "R1 with SYNTH_STRATEGY \"DELAY 4\"",
+    "D0R4": "R4 with SYNTH_STRATEGY \"DELAY 0\"",
+    "D4R4": "R4 with SYNTH_STRATEGY \"DELAY 4\"",
+    "D0R7": "R7 with SYNTH_STRATEGY \"DELAY 0\"",
+    "D4R7": "R7 with SYNTH_STRATEGY \"DELAY 4\"",
     "none": "no flow change: the starting config as given",
 }
 

@@ -43,7 +43,13 @@ R7 = {**R3, "RUN_HEURISTIC_DIODE_INSERTION": False}
 # infeasible by the zero-wire bound while DELAY synthesis is not.
 SD0 = {"SYNTH_STRATEGY": "DELAY 0"}
 SD4 = {"SYNTH_STRATEGY": "DELAY 4"}
-EXTRA_RECIPES = {"R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4}
+# D0R1 ... D4R7: a repair recipe with delay-oriented synthesis, for the same designs when DELAY synthesis has the
+# setup room but leaves slew/cap violations
+D0R1, D4R1 = {**R1, **SD0}, {**R1, **SD4}
+D0R4, D4R4 = {**R4, **SD0}, {**R4, **SD4}
+D0R7, D4R7 = {**R7, **SD0}, {**R7, **SD4}
+EXTRA_RECIPES = {"R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4, "D0R1": D0R1, "D4R1": D4R1, "D0R4": D0R4,
+                 "D4R4": D4R4, "D0R7": D0R7, "D4R7": D4R7}
 BOUND = {"bAREA0": "AREA 0", "bDELAY0": "DELAY 0", "bDELAY2": "DELAY 2", "bDELAY4": "DELAY 4"}
 
 
