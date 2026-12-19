@@ -613,8 +613,26 @@ in 55 of 68 designs.
   has ≥ 1 ns of room. 6 designs qualify: chaotic_rng @16, jjy_spi_watchdog @8, leongamboa @12, malex1269 @15,
   mayamelon_top @11.5 and sai222777 @6 ns.
 
-**Flows (running, `clos2`).** Controls are the starting config, R1 and R4, which all keep AREA 0 synthesis.
-Oracle candidates are SD0 / SD4 (synthesis strategy only) and R5.
+**Flows: one task from 6 designs.**
+- **Round 1 (`clos2`):** each of the 6 designs ran the starting config, R1, R4 and R5, plus SD0 and SD4, which
+  change only the synthesis strategy.
+- **Round 2 (`clos3`):** the 4 designs that came closest ran DELAY 0 / DELAY 4 variants of R1, R4 and R7.
+
+| Design @ P | best AREA 0 synthesis | best DELAY synthesis | outcome |
+|---|---|---|---|
+| jjy_spi_watchdog @ 8 ns | R1 −0.14 | SD4 +1.41 with 11 slew; **D4R4 / D4R7 +0.96, clean** | **task** |
+| sai222777 @ 6 ns | def −0.57 | D4R1 −0.11 with 44 slew; SD4 −0.27 | no |
+| leongamboa @ 12 ns | R1 −1.12 | D4R7 −0.37; SD0 −0.38 | no |
+| mayamelon_top @ 11.5 ns | def −0.99 | D4R1 −0.36 with 46 slew; others fail routing | no |
+| chaotic_rng @ 16 ns | def −0.87 | DELAY synthesis overflows the tile (103%) | no |
+| malex1269_rana_dorada @ 15 ns | every flow fails detailed placement | | no |
+
+**The task, `closure-jjy_spi_watchdog-8ns`.** At 8 ns the AREA 0 bound is −0.63 ns, so no placement or routing
+change can save the starting synthesis. DELAY 4 synthesis has the setup room, but it needs a recipe whose
+last step is slew/cap repair. Controls: SD4, R4, R5 and D4R1, each fails one way. Oracle: D4R4.
+
+**Why the yield is low.** A DELAY bound of +1.2 to +2.75 ns was not enough room for most designs: the real
+flows lost 1.5–3 ns to wires and repair. Only jjy_spi_watchdog, a small design (3.2k cells), kept a margin.
 
 ### Which designs this applies to
 

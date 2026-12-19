@@ -4,7 +4,7 @@
 # Each line of $SEL (select.py --tsv output) with status VALID becomes one task; the oracle recipe is the one
 # the passing oracle variant used (oracle -> none, oracle_R4 -> R4, oracle_R5 -> R5). SRC = where the research outputs are.
 #
-# Invocations behind datasets/sky130-pd (each selection file is in research/task_gen/data/compose/v1/):
+# Invocations behind datasets/sky130-pd (second round: each selection file is in research/task_gen/data/compose/v1/):
 #   adapter/build_batch3.sh $SRC/compose/remote_v1/select_a.tsv       # chunk A: 7 tasks
 #   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_c.tsv          # chunk C: 6 tasks
 #   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b.tsv      # chunk B: 6 tasks (before its R5 pass)
@@ -14,6 +14,9 @@
 #       regenerated after compose.py learned to drop test outputs the component does not track (3 frame dumps)
 #   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b_r5.tsv   # chunk B: 1 task rescued by R5
 #   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_c_r5.tsv       # chunk C: 3 tasks rescued by R5
+#   adapter/build_batch3.sh $SRC/compose/cx_v1d/select_d.tsv          # chunk D: 10 tasks
+# Third round (records in research/task_gen/data/compose/v2/):
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2a/select_v2a.tsv  # chunk v2a: 14 tasks
 # Re-running a selection regenerates its tasks with new hidden seeds, so already validated tasks are not re-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -25,8 +28,10 @@ for SEL in "$@"; do
   tail -n +2 "$SEL" | while IFS=$'\t' read -r name status oracle wall ref_setup trap base_r4 a b pa pb; do
     [ "$status" = VALID ] || continue
     case "$oracle" in oracle) rec=none ;; oracle_R4) rec=R4 ;; oracle_R5) rec=R5 ;; *) continue ;; esac
+    # the component columns come from select.py --stage1; without them licenses and the test-output filter are lost
+    [ -d "$C/comp/$a" ] && [ -d "$C/comp/$b" ] || { echo "$name: no component dirs ('$a', '$b'): run select.py with --stage1" >&2; exit 1; }
     python3 adapter/generate.py compose --instance "$INST/$name" --comp-a "$C/comp/$a" --comp-b "$C/comp/$b" \
       --oracle "$rec" --controls R4 --oracle-flow-sec "$wall" --out "$OUT" \
-      --data-note "search records \`research/task_gen/data/compose/v1/\` (pairs, stage 1 and 2, selection \`$(basename "$SEL")\`)"
+      --data-note "search records \`research/task_gen/data/compose/${DATA:-v1}/\` (pairs, stage 1 and 2, selection \`$(basename "$SEL")\`)"
   done
 done

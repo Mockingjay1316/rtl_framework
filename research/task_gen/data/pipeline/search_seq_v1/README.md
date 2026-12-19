@@ -17,4 +17,6 @@ Made by `research/task_gen/pipeline/pipe_search.py`, in the work dir `pipe3`. Se
 | `plan_pick6_all.json` | the pick after round 6 |
 | `period_map_all.json` | every clock bounded per design, for the AREA 0 bounds of the originals |
 | `closure_cands.json`, `clos1_plan.json`, `clos1_flows.jsonl` | first closure attempt: each design's feasibility edge on the grid (no task) |
-| `tighten_map.json`, `tighten_plan.json` | closure at a tightened clock: clocks bounded per design, and the 6 picked (`pipeline/tighten.py`) |
+| `tighten_map.json`, `tighten_plan.json`, `tighten_plan.log` | closure at a tightened clock: clocks bounded per design, and the 6 picked (`pipeline/tighten.py`) |
+| `clos2_*` | real flows of the 6 picks: starting config, R1, R4, R5, SD0, SD4 (`pipe_search.py flows --recipes def,R1,R4,SD0,SD4,R5`) |
+| `clos3_*` | the 4 picks that came closest, with R1/R4/R7 under DELAY 0 / DELAY 4 synthesis (`clos3_run.sh`) |

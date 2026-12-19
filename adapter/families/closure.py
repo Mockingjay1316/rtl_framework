@@ -14,7 +14,8 @@ def build(a):
     url, sha = tt.git_origin(a.design)
     tt_period = float(cfg["CLOCK_PERIOD"])
     if a.period:  # a tightened clock (the clock-tightening search), not the TT project's own
-        cfg["CLOCK_PERIOD"] = a.period
+        cfg["CLOCK_PERIOD"] = int(a.period) if a.period == int(a.period) else a.period
+        files["config.json"] = json.dumps(cfg, indent=1) + "\n"  # the starting config the agent and grader get
     period = float(cfg["CLOCK_PERIOD"])
     ref = sdc.base_sdc(cfg, f"{name} ({top})")
     if a.oracle_overrides:  # a config found by random search (search-limited designs)

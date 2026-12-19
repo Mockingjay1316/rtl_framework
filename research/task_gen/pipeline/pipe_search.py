@@ -145,6 +145,8 @@ def step_bound(a):
 def bounds(work):
     """{design: {variant: {P: best ws over strategies}}}"""
     b = {}
+    if not os.path.exists(os.path.join(work, "bound.jsonl")):  # a flows-only work dir (bounds measured elsewhere)
+        return b
     for l in open(os.path.join(work, "bound.jsonl")):
         r = json.loads(l)
         if r.get("ws") is None:

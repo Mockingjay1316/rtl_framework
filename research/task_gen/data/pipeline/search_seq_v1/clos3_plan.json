@@ -1,0 +1,46 @@
+{
+ "jjy_spi_watchdog": {
+  "period": 8.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.9956,
+  "oracle_bound": 1.9956,
+  "area0_bound": -0.6347,
+  "delay_recipe": "SD4",
+  "naive2_bound": null,
+  "naive_fails_bound": null
+ },
+ "sai222777": {
+  "period": 6.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.2086,
+  "oracle_bound": 1.2086,
+  "area0_bound": -0.5954,
+  "delay_recipe": "SD4",
+  "naive2_bound": null,
+  "naive_fails_bound": null
+ },
+ "mayamelon_top": {
+  "period": 11.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.5485,
+  "oracle_bound": 1.5485,
+  "area0_bound": -0.5863,
+  "delay_recipe": "SD0",
+  "naive2_bound": null,
+  "naive_fails_bound": null
+ },
+ "leongamboa_opensilicon_submissionchapterlogo": {
+  "period": 12.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 2.749,
+  "oracle_bound": 2.749,
+  "area0_bound": -0.5013,
+  "delay_recipe": "SD0",
+  "naive2_bound": null,
+  "naive_fails_bound": null
+ }
+}

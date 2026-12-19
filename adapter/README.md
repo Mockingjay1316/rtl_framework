@@ -38,8 +38,9 @@ adapter/
 ├── build_pilot.sh       # the exact generator calls behind datasets/sky130-pd-pilot
 ├── build_batch1.sh      # ... and behind datasets/sky130-pd (batch 1: closure + compose)
 ├── build_batch2.sh      # ... batch 2: pipelining tasks from research/task_gen/pipeline/pipe_search.py
-├── build_batch3.sh      # ... batch 3: composite tasks from the second pairing round (compose/select.py output)
-└── build_batch4.sh      # ... batch 4: pipelining tasks from sequential designs
+├── build_batch3.sh      # ... batch 3: composite tasks from the later pairing rounds (compose/select.py output)
+├── build_batch4.sh      # ... batch 4: pipelining tasks from sequential designs
+└── build_batch5.sh      # ... batch 5: closure at a tightened clock (pipeline/tighten.py)
 ```
 
 ## One task directory
