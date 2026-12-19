@@ -41,9 +41,17 @@ def row(task_dir):
     }
 
 
+def validated(task_dir):
+    vp = os.path.join(task_dir, "validation.json")
+    return os.path.exists(vp) and json.load(open(vp)).get("all_as_expected") is True
+
+
 def main():
-    for ds in sys.argv[1:]:
-        tasks = sorted(d for d in os.listdir(ds) if os.path.exists(os.path.join(ds, d, "task.toml")))
+    # --validated-only: leave out task dirs without a passing validation.json (generated, not yet validated)
+    only = "--validated-only" in sys.argv
+    for ds in [x for x in sys.argv[1:] if x != "--validated-only"]:
+        tasks = sorted(d for d in os.listdir(ds) if os.path.exists(os.path.join(ds, d, "task.toml"))
+                       and (not only or validated(os.path.join(ds, d))))
         rows = [row(os.path.join(ds, d)) for d in tasks]
         fam = {}
         for r in rows:

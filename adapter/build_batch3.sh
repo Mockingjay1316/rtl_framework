@@ -15,8 +15,11 @@
 #   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b_r5.tsv   # chunk B: 1 task rescued by R5
 #   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_c_r5.tsv       # chunk C: 3 tasks rescued by R5
 #   adapter/build_batch3.sh $SRC/compose/cx_v1d/select_d.tsv          # chunk D: 10 tasks
+#   adapter/build_batch3.sh $SRC/compose/cx_v1d/select_d_r5.tsv       # chunk D: 1 task rescued by R5
 # Third round (records in research/task_gen/data/compose/v2/):
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2a/select_v2a.tsv  # chunk v2a: 14 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/remote_v2c/select_v2c.tsv  # chunk v2c (amd64): 10 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2b/select_v2b.tsv  # chunk v2b: 13 tasks
 # Re-running a selection regenerates its tasks with new hidden seeds, so already validated tasks are not re-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."

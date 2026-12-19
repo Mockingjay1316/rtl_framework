@@ -28,9 +28,10 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - In 5 of 7, a generic fix recipe makes the flow's own signoff pass while B's clock is undefined. The hidden
     reference sees multi-ns hold failures, so the task rewards writing correct constraints rather than making
     the flow say "pass".
-  - Second round (62 seeded pairs, in progress): chunks A–C (41 pairs) give 27 valid instances (23 with an R4
-    oracle, 4 rescued by R5), all validated as Harbor tasks. In 24 of the 27 the generic fix passes the flow's
-    own signoff and fails the reference. A third round of 65 new pairs is running.
+  - Second round (62 seeded pairs): 38 valid instances (33 with an R4 oracle, 5 rescued by R5), all validated
+    as Harbor tasks. In 33 of the 38 the generic fix passes the flow's own signoff and fails the reference.
+  - Third round (65 pairs): 37 valid with R4 (v2a 14, v2b 13, v2c 10); v2a's 14 are validated so far. A fourth
+    round of 63 pairs is running.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
     (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
@@ -362,9 +363,16 @@ Of the other 3:
 - jadonk_boris_minsky + d_monteiro and samuelm_pwm_generator + rvce_uart_crc_cmd: their oracle flows exit with
   an error under both R4 and R5.
 
-**Round 2 so far: 27 valid instances from 41 pairs, all validated as Harbor tasks.** Chunks A–C: 20 with R4,
-plus 4 R5 rescues. Chunk D's 19 pairs are in their flows. In 24 of the 27 the generic fix (R4) passes the
-flow's own signoff and fails the reference.
+**Chunk D (pairs 49–62, local): 15 of 19 reached stage 2, giving 10 valid with R4 and 1 more with R5.**
+- R5 rescued ieee_pwd + Sumedh350_dot4: reference setup +1.85 ns, against −0.75 ns with R4.
+- chickenwhisperer_bb5 + preethi8a_adder passes signoff and the reference with R4 but fails its gate-level tests
+  (see below).
+- poket_animal + rtfce: R4 sent OpenROAD's post-placement repair into a memory runaway, 110 GB on the 121 GB
+  machine. This chunk had started before `run_ladder.sh` had `MEM`. That flow was killed, and a watchdog
+  (`watchdog_v1d.sh`) killed the pair's oracle_R4 at 12 GB. Every later chunk runs with an 8 GB cap.
+
+**Round 2 total: 38 valid instances from 62 pairs, all validated as Harbor tasks.** 33 have an R4 oracle and 5
+are R5 rescues. In 33 of the 38 the generic fix (R4) passes the flow's own signoff and fails the reference.
 
 ### Third round (65 pairs, `data/compose/v2/`)
 
@@ -378,6 +386,18 @@ once, minus:
 The draw uses seed 20261220 and round-robin offset 3 (A_i is paired with A_{i+3}), and skips every pair already
 drawn in either order. That gives 65 pairs under 40,000 µm², run in three chunks: v2a and v2b local, v2c on
 amd64.
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R5 tried |
+|---|---|---|---|---|
+| v2a | 22 | 21 | 14 (13 trap the generic fix) | 3, none rescued |
+| v2b | 22 | 20 | 13 | 3 (running) |
+| v2c (amd64) | 21 | 18 | 10 | 1 (running) |
+
+**preethi8a_adder fails at gate level.** All three pairs with preethi8a_adder pass signoff and the reference
+with R4, but fail the gate-level run of its cocotb tests (chunk D, v2a ×2). The component should be dropped
+from later pools.
+
+**Fourth round (v3, 63 pairs)**: seed 20261221, offset 7, three local chunks of 21 (running).
 
 **Gaps.**
 
