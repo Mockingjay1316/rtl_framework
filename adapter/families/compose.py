@@ -122,7 +122,7 @@ constraints scores 0.""",
   `workspace/licenses/`). Repositories and commits: `research/task_supply/data/tt_sky130_projects_full.csv`.
 - Composed with `research/task_gen/compose/compose.py` (prefixes each block's ports `a_*` / `b_*`, adds
   `cx_async_fifo.v` and `cx_top.v`, rewires each block's own testbench to the macro, writes `ref/ref.sdc` from the
-  per-pin domain map); pilot results `research/task_gen/data/compose/stage2.jsonl`.
+  per-pin domain map); {a.data_note}.
 - Testbench change: the gate-level power pins are tied through wires (`gl_power_wires` in compose.py), because
   iverilog will not connect a constant to the powered netlist's inout `VPWR`/`VGND`.""",
         "tree_notes": """- `environment/workspace/` is the agent's `/work` at the start (no `constraints.sdc` yet); `tests/hidden/design/` is

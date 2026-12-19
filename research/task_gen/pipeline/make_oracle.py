@@ -11,6 +11,15 @@ needs real pipelining at the chosen clock.
 all L stages balances AIG depth from the pins, which ignores the I/O delays and the fanout trees the flow
 later builds on the inputs; a fixed input stage gives those trees a full clock period.
 
+The design is elaborated on its own (hierarchy, proc, flatten) before its top is renamed and wrapped. Without
+that, Yosys asserts ("modules_.count(module->name) == 0") on designs with parameterized submodules. The step
+was added on 2026-12-19. Designs that are flat already give byte-identical output. LH_TapeoutMultiplier
+(pilot task) has submodules, and its shipped ret2 pipe.v came from this script at commit dbf7e61: the same
+logic, with different internal net numbers.
+
+ABC retiming uses mode 4 (min-delay). If ABC aborts there (seen on some sequential designs), mode 6 (Pan's
+optimum-delay retiming) is used instead. The mode used is written to <out>/retime.json.
+
 usage (inside the EDA image): make_oracle.py <TT design dir> <out dir> <L> [--naive | --iret]
 Writes <out>/src/pipe.v (flattened, retimed or naive) and <out>/config.json (same TT config, new sources).
 """
@@ -87,24 +96,34 @@ def main():
         open(wrap, "w").write(WRAP.format(top=top, inner=top + "_core",
                                           ui="ui_r" if naive else "ui_in", uio="uio_r" if naive else "uio_in",
                                           regs=pipe_regs(L, naive)))
-    # ABC delay-aware retiming (retime -M 4); the default dretime leaves registers at the outputs
-    # sync reset / enable flops -> plain DFF + logic, so ABC can move them too (async-reset flops stay fixed)
+    # ABC delay-aware retiming. Mode 4 (min-delay) is tried first; on some sequential designs ABC aborts in it
+    # (return code 134), and mode 6 (Pan's optimum-delay retiming) is tried next. The default dretime would leave
+    # the registers at the outputs. Sync-reset/enable flops become plain DFF + logic first, so ABC can move
+    # them too (async-reset flops stay fixed).
     legal = "dfflegalize -cell $_DFF_P_ x -cell $_DFF_PN0_ x -cell $_DFF_PN1_ x -cell $_DFF_PP0_ x -cell $_DFF_PP1_ x;"
-    retime = "" if naive else f"techmap; opt -fast; {legal} abc -dff -script +strash;retime,-M,4;map; opt_clean;"
-    if iret:  # retime inside u_pipe only, then flatten the fixed input stage in
-        retime = (f"techmap; opt -fast; {legal} abc -dff -script +strash;retime,-M,4;map; opt_clean; "
-                  f"setattr -mod -unset keep_hierarchy {top}_inreg; flatten; opt_clean;")
-    script = (f"read_verilog -sv -DSYNTHESIS {' '.join(files)}; rename {top} {top}_core; "
-              f"read_verilog -sv {wrap}; hierarchy -top {top}; proc; flatten; opt; {retime} "
-              f"opt_clean -purge; rename -enumerate; write_verilog -noattr {out}/src/pipe.v; stat")
-    p = subprocess.run(["yosys", "-q", "-p", script], capture_output=True, text=True)
+    # elaborate the design on its own first (parameterized submodules are derived here, once), then rename
+    incs = " ".join(f"-I{os.path.join(d, x.replace('dir::', ''))}" for x in cfg.get("VERILOG_INCLUDE_DIRS") or [])
+    modes = [None] if naive else os.environ.get("RETIME_M", "4,6").split(",")
+    for m in modes:
+        retime = "" if naive else f"techmap; opt -fast; {legal} abc -dff -script +strash;retime,-M,{m};map; opt_clean;"
+        if iret:  # retime inside u_pipe only, then flatten the fixed input stage in
+            retime += f" setattr -mod -unset keep_hierarchy {top}_inreg; flatten; opt_clean;"
+        script = (f"read_verilog -sv -DSYNTHESIS {incs} {' '.join(files)}; hierarchy -check -top {top}; proc; flatten; "
+                  f"rename {top} {top}_core; "
+                  f"read_verilog -sv {wrap}; hierarchy -top {top}; proc; flatten; opt; {retime} "
+                  f"opt_clean -purge; rename -enumerate; write_verilog -noattr {out}/src/pipe.v; stat")
+        p = subprocess.run(["yosys", "-q", "-p", script], capture_output=True, text=True)
+        if p.returncode == 0:
+            break
     if p.returncode:
         print(json.dumps({"ok": False, "err": p.stderr[-800:]})); return 1
+    json.dump({"retime_mode": None if naive else int(m)}, open(os.path.join(out, "retime.json"), "w"))
     src = open(f"{out}/src/pipe.v").read()
     n_ff = len(re.findall(r"always\s*@\s*\(\s*posedge", src))
     cfg["VERILOG_FILES"] = ["dir::src/pipe.v"]
     json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
-    print(json.dumps({"ok": True, "L": L, "naive": naive, "iret": iret, "always_blocks": n_ff}))
+    print(json.dumps({"ok": True, "L": L, "naive": naive, "iret": iret, "always_blocks": n_ff,
+                      "retime_mode": None if naive else int(m)}))
     return 0
 
 

@@ -28,6 +28,8 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - In 5 of 7, a generic fix recipe makes the flow's own signoff pass while B's clock is undefined. The hidden
     reference sees multi-ns hold failures, so the task rewards writing correct constraints rather than making
     the flow say "pass".
+  - Second round (62 seeded pairs, in progress): the first 12 pairs give 7 valid instances, all validated as
+    Harbor tasks; in 6 of the 7 the generic fix passes the flow's own signoff and fails the reference.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
     (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
@@ -36,6 +38,10 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
     feasible with DELAY synthesis, so it is a flow task.
   - Which designs qualify: `loop_check.py` (feedback vs feed-forward failing paths) and reset style (ABC moves
     only flops without async reset: 148 of 291 designs are combinational or sync/no-reset).
+  - The search over 16 combinational designs gave 8 tasks (6 in a first flow round, 2 more with R3/R5). A search
+    over 68 sequential designs is in progress: its bound grid picked 9 designs. One was dropped because the
+    random-stimulus check is vacuous there (outputs never depend on inputs), and two because the pipelined RTL
+    does not fit the tile.
 <!--/SUMMARY-->
 
 ---
@@ -274,6 +280,34 @@ time is needed per instance.
 With ~70 usable components there are ~4,800 ordered pairs. Clock periods and ratios, FIFO depth and the die
 add more variants.
 
+### Second round (62 seeded round-robin pairs, `data/compose/v1/`)
+
+The second round uses the 73 components that pass their own tests (cocotb 1.9 or 2.x, picked per test
+directory). Pairs come from a seeded round-robin (seed 20261219) over the 62 components not used in round 1,
+keeping only pairs under 40,000 µm². That gives 62 pairs, run in four chunks of 12–19 (`pairs_v1{a,b,c,d}.tsv`,
+one pipeline per chunk: `remote_compose.sh` / `local_compose.sh`). `compose/select.py` picks instances from the
+stage-2 records. An instance is valid when an oracle variant passes its own signoff, the reference STA and the
+gate-level tests, and both naive starts fail the reference STA.
+
+**Chunk A (pairs 1–12, amd64): 7 valid, 5 without an oracle.**
+
+| Pair (A + B) | base + R4 (own / reference) | oracle |
+|---|---|---|
+| Lukasseirl + nityashah1811_snn_mnist | **✓ / ✗ (hold −2.52)** | R4 |
+| alu_7bits + rsa_simple | **✓ / ✗ (hold −2.33)** | R4 |
+| bennett_miller_alu + dpmu | **✓ / ✗ (setup −0.30, hold −0.01)** | R4 |
+| dpmu + Richard28277 | **✓ / ✗ (hold −0.07)** | R4 |
+| htfab_checkers + Lukasseirl | **✓ / ✗ (hold −1.72)** | R4 |
+| nityashah1811_snn_mnist + alu_7bits | ✗ / ✗ (setup −0.06, hold −0.95) | R4 |
+| tinymppt + bennett_miller_alu | **✓ / ✗ (hold −1.94)** | R4 |
+
+In 6 of the 7, the R4 trap passes the flow's own signoff and fails the reference. All 7 validate through Harbor
+(`datasets/sky130-pd/compose-*`, built by `adapter/build_batch3.sh`).
+
+The other 5 pairs miss setup even with the reference SDC: pyamnihc_dummy_counter pairs by −0.24 and −0.30 ns,
+siameee_alu pairs by −1.2 and −2.0 ns. customalu + htfab_checkers has 304 slew violations, and its R4 flow
+fails. An R5 pass on these 5 is in progress (`remote_r5.sh`).
+
 **Gaps.**
 
 - The reference SDC cuts all cross-domain paths (`set_clock_groups -asynchronous`). An expert would also bound
@@ -314,6 +348,16 @@ Variants:
 
 - `--iret`: keeps one input stage fixed and retimes only the rest;
 - `--naive`: input + output registers, no retiming (the "just add flops" baseline).
+
+Two fixes were needed for sequential designs (2026-12-19):
+
+- **Parameterized submodules.** Yosys asserted (`modules_.count(module->name) == 0`) when the top was renamed
+  before elaboration. The design is now elaborated on its own (`hierarchy`, `proc`, `flatten`) and then renamed.
+  Flat designs give byte-identical output. LH_TapeoutMultiplier gives the same logic with different internal
+  net numbers.
+- **ABC abort.** ABC aborts (return code 134) in min-delay retiming (`retime -M 4`) on 44 variants of the
+  sequential designs. On abort, `make_oracle.py` uses mode 6 (Pan's optimum-delay retiming) and records the mode
+  in `retime.json`. Every shipped oracle still comes out of mode 4.
 
 ### Multiplier (LH_TapeoutMultiplier, combinational 8×8 Baugh-Wooley, TT clock 20 ns)
 
@@ -403,8 +447,11 @@ Outcomes:
   `onchip_adder_nm`, `prathiba_finite_sbox`, `spacewar`.
 - **Dropped:** `snpu`; its variants fail Yosys checks (544 errors, from a combinational loop in its RNG).
 - **Picked but no variant passed a real flow:** `alu_bns` (8 ns; best ret3/R1 +0.40 ns but 20 slew
-  violations, R4 −0.28 ns), `kb2ghz_xalu` (4 ns, best −0.04), `secd_8_array_mult` (4 ns, best −0.00).
-- **Passed:** 8 designs. Five of them are the same tt09 class assignment (a 4-bit array multiplier by
+  violations; R3, R4 and R5 all at −0.13 to −0.35 ns).
+- **Passed only in a second flow round** (R3 and R5 on ret2 / ret3 / iret3): `kb2ghz_xalu` (4 ns, ret3 + R3,
+  +0.02 ns; ret2 + R5 −0.00) and `secd_8_array_mult` (4 ns, ret2 + R5, +0.04 ns; ret3 + R5 and iret3 + R5 pass
+  too). Both became tasks.
+- **Passed in the first round:** 8 designs. Five of them are the same tt09 class assignment (a 4-bit array multiplier by
   different students), so only two of those became tasks.
 
 | Task | P | L | Original bound | Naive control (real flow) | Oracle (real flow) |
@@ -415,8 +462,10 @@ Outcomes:
 | `ieee_perceptron` | 4 ns | 3 | −0.39 | −0.21 (R1) | ret3 + R1, +0.03 (ret2 misses by ≤ 0.02) |
 | `vedic_4x4` | 4 ns | 3 | −0.77 | −0.44 (R1) | ret3, starting config, +0.08 |
 | `vedic_mult` | 4 ns | 3 | −0.80 | −0.58 (R1) | ret3 + R1, +0.07 |
+| `kb2ghz_xalu` | 4 ns | 3 | −0.87 | −0.54 (R1), −0.76 (R4) | ret3 + R3, +0.02 |
+| `secd_8_array_mult` | 4 ns | 2 | −0.85 | −0.85 (R1), −0.95 (R4) | ret2 + R5, +0.04 |
 
-All six validate through Harbor (`datasets/sky130-pd/pipeline-*`). Real flows lose 0.3–1.0 ns against the bound,
+All eight validate through Harbor (`datasets/sky130-pd/pipeline-*`). Real flows lose 0.3–1.0 ns against the bound,
 and naive registering lands at −0.1 to −0.6 ns. Several oracles pass by less than 0.1 ns, so these tasks
 demonstrate feasibility, not a comfortable margin. Records: `data/pipeline/search_v1/`.
 
@@ -460,6 +509,7 @@ parseable designs among the 300 scanned:
 | `classify/classify.py` | class per design, closest run, hint |
 | `compose/compose.py` | A + B + async FIFO → instance (RTL, config, spec, reference SDC, oracle patch, tests) |
 | `compose/pilot.py`, `compose/evaluate.py` | stage 1 (compose + RTL tests) and stage 2 (flows → own / reference / gate-level) |
+| `compose/select.py` | valid instances from stage-2 records (oracle passes everything, both naive starts fail the reference) |
 | `compose/check_component.sh`, `compose/port_usage.py` | component screening |
 | `pipeline/make_oracle.py` | retimed / input-fixed / naive pipelined variants |
 | `pipeline/latency_equiv.py` | latency-L equivalence miter |

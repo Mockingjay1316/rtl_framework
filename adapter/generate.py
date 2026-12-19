@@ -57,6 +57,8 @@ def main():
     m.add_argument("--instance", required=True); m.add_argument("--comp-a", required=True)
     m.add_argument("--comp-b", required=True); m.add_argument("--oracle", required=True)
     m.add_argument("--controls", nargs="*", default=[])
+    m.add_argument("--data-note", default="pilot results `research/task_gen/data/compose/stage2.jsonl`",
+                   help="where this instance's search records are (README provenance)")
     a = ap.parse_args()
     a.cmd = "adapter/generate.py " + " ".join(shlex.quote(rel(x)) if os.path.exists(x) else shlex.quote(x)
                                               for x in sys.argv[1:])

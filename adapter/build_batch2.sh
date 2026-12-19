@@ -44,3 +44,15 @@ g --design $P/ttsky26c__tt_um_vedic_mult --period 4 --max-latency 3 \
   --control "naive2=$V/vedic_mult/naive2/src/pipe.v:R1" \
   --bound-note "$(bnote 4 −0.80)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.58 ns with the same recipe" \
   --slack-note "The oracle's setup slack is small (+0.07 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 43.5
+# Added 2026-12-19, after a second flow round on the three near-miss designs (recipes R3 and R5 on ret2 / ret3 /
+# iret3; same search directory, results appended to flows.jsonl).
+g --design $P/tt08__tt_um_kb2ghz_xalu --period 4 --max-latency 3 \
+  --oracle-rtl $V/kb2ghz_xalu/ret3/src/pipe.v --oracle-recipe R3 \
+  --control "naive2=$V/kb2ghz_xalu/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.87)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.54 ns with recipe R1 and 0.76 ns with R4, and the retimed 2-stage version misses by 0.00 ns or more with R5, so the third stage is needed" \
+  --slack-note "The oracle's slack is small (setup +0.02 ns, hold +0.03 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 55.1
+g --design $P/tt09__tt_um_secd_8_array_mult --period 4 --max-latency 2 \
+  --oracle-rtl $V/secd_8_array_mult/ret2/src/pipe.v --oracle-recipe R5 \
+  --control "naive2=$V/secd_8_array_mult/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.85)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.85 ns with recipe R1 and 0.95 ns with R4; the same retimed RTL misses by 0.17 ns with default settings and 0.18 ns with R1" \
+  --slack-note "The oracle's slack is small (setup +0.04 ns, hold +0.04 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 41.8

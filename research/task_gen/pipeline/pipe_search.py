@@ -89,8 +89,9 @@ def step_bound(a):
     src, out = os.path.join(work, "bsrc"), os.path.join(work, "bound")
     os.makedirs(src, exist_ok=True)
     periods = [float(p) for p in a.periods.split(",")]
+    pmap = json.load(open(a.period_map)) if a.period_map else {}  # design -> [periods], overrides --periods
     variants = a.variants.split(",")
-    designs = a.only.split(",") if a.only else sorted(os.listdir(os.path.join(work, "var")))
+    designs = a.only.split(",") if a.only else sorted(pmap or os.listdir(os.path.join(work, "var")))
     done = {json.loads(l)["job"] for l in open(os.path.join(work, "bound.jsonl"))} if os.path.exists(
         os.path.join(work, "bound.jsonl")) else set()
     jobs = []
@@ -99,8 +100,10 @@ def step_bound(a):
             vd = os.path.join(work, "var", s, v)
             if not os.path.exists(os.path.join(vd, "config.json")):
                 continue
-            for p in periods:
+            for p in pmap.get(s, periods):
                 for tag, strat in STRATS.items():
+                    if a.strategies and tag not in a.strategies.split(","):
+                        continue
                     j = f"{s}__{v}__P{pstr(p)}__{tag}"
                     if j in done:
                         continue
@@ -264,6 +267,8 @@ def main():
     p = sub.add_parser("bound"); p.add_argument("work"); p.add_argument("--periods", default="10,8,6")
     p.add_argument("--variants", default=",".join(VARIANTS)); p.add_argument("--slots", required=True)
     p.add_argument("--only", default="")
+    p.add_argument("--period-map", help="JSON {design: [periods]} (per-design clock grid)")
+    p.add_argument("--strategies", default="", help="subset of " + ",".join(STRATS) + " (default: all)")
     p = sub.add_parser("pick"); p.add_argument("work")
     p.add_argument("--infeasible", type=float, default=0.3, help="orig bound must be below -this (ns)")
     p.add_argument("--margin", type=float, default=1.0, help="oracle variant bound must be at least this (ns)")

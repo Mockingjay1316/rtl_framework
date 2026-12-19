@@ -1,0 +1,13 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Lukasseirl_nityashah181	VALID	oracle_R4	165.8	5.233	True	setup 2.2199 hold -2.5202 slew 0	ttsky25b__tt_um_Lukasseirl	ttsky26e__tt_um_nityashah1811_snn_mnist	1000000.0	20.0
+cx_alu_7bits_rsa_simple	VALID	oracle_R4	141.9	8.7581	True	setup 1.7428 hold -2.3298 slew 0	ttsky26b__tt_um_alu_7bits	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_bennett_mill_dpmu	VALID	oracle_R4	99.9	3.4133	True	setup -0.3038 hold -0.0142 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	ttcad25a__tt_um_dpmu	20.0	20.0
+cx_customalu_htfab_checke	no-oracle		707.2	None	False	setup None hold None slew None	ttsky25a__tt_um_customalu	ttcad25a__tt_um_htfab_checkers	20.0	20.0
+cx_dpmu_Richard28277	VALID	oracle_R4	90.0	3.576	True	setup 3.5724 hold -0.0719 slew 0	ttcad25a__tt_um_dpmu	ttsky25a__tt_um_Richard28277	20.0	20.0
+cx_htfab_checke_Lukasseirl	VALID	oracle_R4	133.5	5.4551	True	setup 2.4881 hold -1.7224 slew 0	ttcad25a__tt_um_htfab_checkers	ttsky25b__tt_um_Lukasseirl	20.0	1000000.0
+cx_nityashah181_alu_7bits	VALID	oracle_R4	167.1	5.6658	False	setup -0.0608 hold -0.9452 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky26b__tt_um_alu_7bits	20.0	20.0
+cx_pyamnihc_dum_tinymppt	no-oracle		120.9	-0.3025	False	setup -0.5896 hold -0.882 slew 0	ttcad25a__tt_um_pyamnihc_dummy_counter	ttsky26e__tt_um_tinymppt	20.0	20.0
+cx_rsa_simple_pyamnihc_dum	no-oracle		131.7	-0.2416	False	setup -1.8219 hold -2.2429 slew 7	ttsky26c__tt_um_rsa_simple	ttcad25a__tt_um_pyamnihc_dummy_counter	20.0	20.0
+cx_rtfce_siameee_alu	no-oracle		157.6	-1.1868	False	setup -14.9592 hold -3.925 slew 7	ttsky26c__tt_um_rtfce	ttsky26d__tt_um_siameee_alu	20.0	20.0
+cx_siameee_alu_customalu	no-oracle		156.5	-1.954	False	setup -2.1333 hold -3.7285 slew 0	ttsky26d__tt_um_siameee_alu	ttsky25a__tt_um_customalu	20.0	20.0
+cx_tinymppt_bennett_mill	VALID	oracle_R4	104.2	3.1877	True	setup 5.097 hold -1.9389 slew 0	ttsky26e__tt_um_tinymppt	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	20.0	20.0
