@@ -32,6 +32,18 @@ R5 = {**R4, "SYNTH_STRATEGY": "DELAY 1", "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
       "RUN_POST_GRT_RESIZER_TIMING": True, "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
       "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0}
 RECIPES = {"R1": R1, "R3": R3, "R4": R4, "R5": R5}
+# R6 (added 2026-12-19 for the pipelining search, not part of the classification ladder): R1 without heuristic
+# diodes. Diodes on high-fanout nets left slew violations, and R4, which drops them, also turns off post-GRT
+# resizer timing.
+R6 = {**R1, "RUN_HEURISTIC_DIODE_INSERTION": False}
+# R7: R3 without heuristic diodes (= R4 with post-GRT resizer timing on). R6 left a slew violation on a net that
+# a 1x fanout buffer drives; R3 excludes 1x buffers.
+R7 = {**R3, "RUN_HEURISTIC_DIODE_INSERTION": False}
+# SD0 / SD4: synthesis strategy only (DELAY 0 / DELAY 4), for designs whose starting config (AREA 0 synthesis) is
+# infeasible by the zero-wire bound while DELAY synthesis is not.
+SD0 = {"SYNTH_STRATEGY": "DELAY 0"}
+SD4 = {"SYNTH_STRATEGY": "DELAY 4"}
+EXTRA_RECIPES = {"R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4}
 BOUND = {"bAREA0": "AREA 0", "bDELAY0": "DELAY 0", "bDELAY2": "DELAY 2", "bDELAY4": "DELAY 4"}
 
 

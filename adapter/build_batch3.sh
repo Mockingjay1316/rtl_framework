@@ -3,6 +3,18 @@
 # pairs drawn by a seeded round-robin over the component pool; instances selected by compose/select.py).
 # Each line of $SEL (select.py --tsv output) with status VALID becomes one task; the oracle recipe is the one
 # the passing oracle variant used (oracle -> none, oracle_R4 -> R4, oracle_R5 -> R5). SRC = where the research outputs are.
+#
+# Invocations behind datasets/sky130-pd (each selection file is in research/task_gen/data/compose/v1/):
+#   adapter/build_batch3.sh $SRC/compose/remote_v1/select_a.tsv       # chunk A: 7 tasks
+#   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_c.tsv          # chunk C: 6 tasks
+#   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b.tsv      # chunk B: 6 tasks (before its R5 pass)
+#   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b_rvce.tsv # chunk B: rvce_uart_crc_cmd + chiuhanhui
+#       regenerated after compose.py learned to drop committed virtualenvs (test/venv, 168 MB)
+#   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b_cfib.tsv # chunk B: the two cfib_demo pairs,
+#       regenerated after compose.py learned to drop test outputs the component does not track (3 frame dumps)
+#   adapter/build_batch3.sh $SRC/compose/remote_v1b/select_b_r5.tsv   # chunk B: 1 task rescued by R5
+#   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_c_r5.tsv       # chunk C: 3 tasks rescued by R5
+# Re-running a selection regenerates its tasks with new hidden seeds, so already validated tasks are not re-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC=${SRC:-/tmp/claude-1000/s/593711279443/scratchpad}

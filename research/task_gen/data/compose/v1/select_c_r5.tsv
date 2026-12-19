@@ -1,0 +1,4 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_olaf8_factory_test	VALID	oracle_R5	106.7	2.966	False	setup -1.1823 hold -0.5657 slew 0	ttsky26c__tt_um_olaf8	ttsky26b__tt_um_factory_test	20.0	20.0
+cx_so_reire_log_olaf8	VALID	oracle_R5	117.8	3.8723	True	setup -12.0617 hold -2.7658 slew 0	ttsky26d__tt_um_so_reire_logic_lock	ttsky26c__tt_um_olaf8	20.0	20.0
+cx_strasti_jeffadickson	VALID	oracle_R5	130.2	5.4902	True	setup 4.0396 hold -2.9087 slew 0	ttsky26a__tt_um_strasti	ttsky26d__tt_um_jeffadickson_tinytmr	20.0	25.0

@@ -1,0 +1,197 @@
+{
+ "andre_dpe": [
+  6.5,
+  7.0,
+  7.5
+ ],
+ "chaotic_rng": [
+  12.5,
+  13.5,
+  14.5,
+  16.0
+ ],
+ "cmos_inverter": [
+  9.5,
+  10.0,
+  10.5,
+  11.0
+ ],
+ "cordic_ieee": [
+  10.5,
+  11.0,
+  11.5,
+  12.0
+ ],
+ "evaristocaribeiro_notredamefootballasic": [
+  10.0,
+  10.5,
+  11.0,
+  11.5
+ ],
+ "fg_top_dominik_brandstetter": [
+  9.5,
+  10.0
+ ],
+ "haydenevans_top": [
+  11.0,
+  11.5,
+  12.5,
+  13.0
+ ],
+ "htfab_checkers": [
+  10.5,
+  11.0
+ ],
+ "int4_matrix_multiplier": [
+  9.0,
+  9.5,
+  10.0,
+  10.5
+ ],
+ "jadonk_boris_minsky": [
+  12.5,
+  13.5,
+  15.0,
+  16.0
+ ],
+ "jjy_spi_watchdog": [
+  7.5,
+  8.0
+ ],
+ "johnzzhang_prism": [
+  9.5,
+  10.0,
+  11.0,
+  11.5
+ ],
+ "jonahsaunders_slsvga": [
+  16.0,
+  16.5
+ ],
+ "leongamboa_opensilicon_submissionchapterlogo": [
+  8.0,
+  9.0,
+  11.0,
+  12.0
+ ],
+ "log_afpm": [
+  6.5,
+  7.0
+ ],
+ "madech_8bit_processor_vga": [
+  8.0,
+  8.5,
+  9.0,
+  9.5
+ ],
+ "magnetofield_ieee": [
+  9.5,
+  10.0,
+  10.5,
+  11.0
+ ],
+ "malex1269_rana_dorada": [
+  13.5,
+  14.0,
+  15.0,
+  15.5
+ ],
+ "mastensg_ttsky26a_demo": [
+  6.5,
+  7.0,
+  7.5
+ ],
+ "mayamelon_top": [
+  10.0,
+  10.5,
+  12.0,
+  12.5
+ ],
+ "mpriede_moonlight_sonata_player_vga": [
+  10.0,
+  10.5,
+  11.5,
+  12.0
+ ],
+ "nityashah1811_snn_mnist": [
+  7.5,
+  8.0,
+  8.5,
+  9.0
+ ],
+ "parakeet": [
+  16.5,
+  17.0
+ ],
+ "rebeccargb_intercal_alu": [
+  18.0,
+  18.5
+ ],
+ "rejunity_vga_logo": [
+  8.5,
+  9.0
+ ],
+ "resfuzzy": [
+  8.0,
+  8.5,
+  9.0
+ ],
+ "rvce_cordic": [
+  11.0,
+  11.5,
+  12.0,
+  12.5
+ ],
+ "sai222777": [
+  5.0,
+  5.5,
+  7.0,
+  7.5
+ ],
+ "sidisnotacoder_shadowstack": [
+  8.0,
+  8.5,
+  9.0,
+  9.5
+ ],
+ "smunigan_ipv4_filter": [
+  9.5,
+  10.0,
+  10.5
+ ],
+ "sumedh350_dot4": [
+  12.5,
+  13.0,
+  14.0,
+  14.5
+ ],
+ "topadi": [
+  10.5,
+  11.0,
+  11.5,
+  12.0
+ ],
+ "urish_simon": [
+  7.0,
+  7.5
+ ],
+ "vga_ascii": [
+  13.0,
+  13.5,
+  14.5,
+  15.0
+ ],
+ "vga_nancoo": [
+  9.5,
+  10.0,
+  10.5
+ ],
+ "whynot": [
+  10.5,
+  11.0
+ ],
+ "willwhang": [
+  7.5,
+  8.0
+ ]
+}

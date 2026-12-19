@@ -1,0 +1,3 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_cfib_demo_mcap_rx_uart	VALID	oracle_R4	129.6	6.3179	True	setup 2.2372 hold -1.4021 slew 0	ttcad25a__tt_um_cfib_demo	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_d_monteiro_cfib_demo	VALID	oracle_R4	125.4	5.4702	True	setup -1.4768 hold -1.5832 slew 0	ttsky26a__tt_um_d_monteiro	ttcad25a__tt_um_cfib_demo	20.0	20.0

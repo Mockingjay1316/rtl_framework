@@ -3,7 +3,7 @@
 never constrained. The agent writes the constraints from the written specification (and may tune the flow);
 the grader re-times the layout with a hidden two-clock reference SDC and runs both blocks' and the FIFO's
 cocotb tests on the final netlist. Oracle: the reference SDC as the flow's SDC + a recipe."""
-import json, os
+import json, os, subprocess
 from . import recipes, texts
 from .common import CORES
 
@@ -16,14 +16,24 @@ def build(a):
     cfg = json.load(open(os.path.join(inst, "config.json")))
     top = cfg["DESIGN_NAME"]
     files = {"config.json": json.dumps(cfg, indent=1) + "\n"}
+    # test/a and test/b are copies of each component's test/. Files there that the component's checkout does
+    # not track are outputs of earlier test runs (cfib_demo: three 2.4 MB frame dumps); they are left out.
+    stale = set()
+    for side, comp in (("a", a.comp_a), ("b", a.comp_b)):
+        if os.path.isdir(os.path.join(comp, ".git")):
+            out = subprocess.run(["git", "-C", comp, "ls-files", "--others", "test"], capture_output=True,
+                                 text=True, check=True).stdout.split()
+            stale |= {os.path.join("test", side, os.path.relpath(f, "test")) for f in out}
     for sub in ("src", "test"):
         for root, dirs, fs in os.walk(os.path.join(inst, sub)):
-            dirs[:] = [d for d in dirs if d not in ("__pycache__", "sim_build")]
+            # build outputs, and virtualenvs some TT repos commit under test/ (rvce_uart_crc_cmd: 2,186 files)
+            dirs[:] = [d for d in dirs if d not in ("__pycache__", "sim_build", "venv", ".venv", ".git")]
             for f in fs:
                 if f in SKIP or f.endswith((".vcd", ".fst", ".pyc")):
                     continue
                 p = os.path.join(root, f)
-                files[os.path.relpath(p, inst)] = ("copy", p)
+                if os.path.relpath(p, inst) not in stale:
+                    files[os.path.relpath(p, inst)] = ("copy", p)
     for side, comp in (("a", a.comp_a), ("b", a.comp_b)):
         lic = os.path.join(comp, "LICENSE")
         if os.path.exists(lic):

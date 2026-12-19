@@ -1,0 +1,158 @@
+{
+ "ag2048_tiny_calculator": {
+  "period": 12.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.597,
+  "oracle_bound": 0.597,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   10.0,
+   -0.135
+  ]
+ },
+ "chaotic_rng": {
+  "period": 15.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.23,
+  "oracle_bound": 1.23,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   12.0,
+   -0.21
+  ]
+ },
+ "chickenwhisperer_bb5": {
+  "period": 10.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.354,
+  "oracle_bound": 0.354,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   8.0,
+   -0.211
+  ]
+ },
+ "jjy_spi_watchdog": {
+  "period": 7.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.996,
+  "oracle_bound": 0.996,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   5.0,
+   -0.696
+  ]
+ },
+ "leongamboa_opensilicon_submissionchapterlogo": {
+  "period": 10.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.149,
+  "oracle_bound": 1.149,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   7.5,
+   -0.432
+  ]
+ },
+ "levenshtein": {
+  "period": 9.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.726,
+  "oracle_bound": 0.726,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   7.0,
+   -0.229
+  ]
+ },
+ "lmdp0411_motor_ctrl": {
+  "period": 8.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.54,
+  "oracle_bound": 0.54,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   6.5,
+   -0.227
+  ]
+ },
+ "meriac_play_tune": {
+  "period": 8.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.626,
+  "oracle_bound": 0.626,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   7.0,
+   -0.113
+  ]
+ },
+ "mpriede_moonlight_sonata_player_vga": {
+  "period": 12.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.912,
+  "oracle_bound": 1.912,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   9.5,
+   -0.261
+  ]
+ },
+ "nguyenhuuhenry_vga_project": {
+  "period": 9.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.405,
+  "oracle_bound": 0.405,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   7.0,
+   -0.033
+  ]
+ },
+ "nityashah1811_snn_mnist": {
+  "period": 9.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 1.957,
+  "oracle_bound": 1.957,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   7.0,
+   -0.181
+  ]
+ },
+ "so_reire_logic_lock": {
+  "period": 6.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "orig_bound": 0.95,
+  "oracle_bound": 0.95,
+  "naive2_bound": null,
+  "naive_fails_bound": null,
+  "tighter": [
+   4.5,
+   -0.058
+  ]
+ }
+}

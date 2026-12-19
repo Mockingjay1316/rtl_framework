@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TASK_GEN = os.path.dirname(HERE)
 LADDER = os.path.join(os.path.dirname(TASK_GEN), "task_supply", "run_ladder.sh")
 sys.path.insert(0, os.path.join(TASK_GEN, "classify"))
-from make_jobs import RECIPES  # noqa: E402
+from make_jobs import EXTRA_RECIPES, RECIPES  # noqa: E402
 
 IMG = os.environ.get("EDA_IMAGE", "rtlbench/sky130-eda:3.0.17-r1")
 VARIANTS = {"orig": None, "naive2": ("2", "--naive"), "ret2": ("2",), "ret3": ("3",), "iret3": ("3", "--iret")}
@@ -190,7 +190,7 @@ def step_flows(a):
     if os.path.exists(os.path.join(out, "results.tsv")):
         done = {l.split("\t")[0] for l in open(os.path.join(out, "results.tsv"))}
     jobs = []
-    recipes = {"def": {}, **RECIPES}
+    recipes = {"def": {}, **RECIPES, **EXTRA_RECIPES}
     for s, pl in sorted(plan.items()):
         if a.only and s not in a.only.split(","):
             continue

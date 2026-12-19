@@ -15,12 +15,23 @@ R4 = {**R3, "RUN_POST_GRT_RESIZER_TIMING": False, "RUN_HEURISTIC_DIODE_INSERTION
 R5 = {**R4, "SYNTH_STRATEGY": "DELAY 1", "PL_RESIZER_SETUP_SLACK_MARGIN": 0.2,
       "RUN_POST_GRT_RESIZER_TIMING": True, "GRT_RESIZER_SETUP_SLACK_MARGIN": 0.1,
       "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.0}
-RECIPES = {"R1": R1, "R3": R3, "R4": R4, "R5": R5, "none": {}}
+# R6: R1 without heuristic diodes (keeps post-GRT resizer timing, unlike R4). Not in the classification ladder.
+R6 = {**R1, "RUN_HEURISTIC_DIODE_INSERTION": False}
+# R7: R3 without heuristic diodes (= R4 with post-GRT resizer timing on). Not in the classification ladder.
+R7 = {**R3, "RUN_HEURISTIC_DIODE_INSERTION": False}
+# SD0 / SD4: synthesis strategy only. Not in the classification ladder.
+SD0 = {"SYNTH_STRATEGY": "DELAY 0"}
+SD4 = {"SYNTH_STRATEGY": "DELAY 4"}
+RECIPES = {"R1": R1, "R3": R3, "R4": R4, "R5": R5, "R6": R6, "R7": R7, "SD0": SD0, "SD4": SD4, "none": {}}
 DOC = {
     "R1": "repair margins 40%, post-GRT design repair and resizer timing, 10 antenna repair iterations, heuristic diodes",
     "R3": "R1 + exclude 1x buffers (buf_1, clkbuf_1, clkdlybuf4s25_1/50_1) + MAX_FANOUT_CONSTRAINT 6",
     "R4": "R3 without post-GRT resizer timing and without heuristic diodes (nothing adds load after the last slew/cap repair)",
     "R5": "R4 + SYNTH_STRATEGY \"DELAY 1\", setup slack margins 0.2/0.1 ns, post-GRT resizer timing on, no extra hold margin",
+    "R6": "R1 without heuristic diodes (post-GRT resizer timing stays on)",
+    "R7": "R3 without heuristic diodes (R4 with post-GRT resizer timing on)",
+    "SD0": "SYNTH_STRATEGY \"DELAY 0\" (delay-oriented synthesis), nothing else",
+    "SD4": "SYNTH_STRATEGY \"DELAY 4\" (delay-oriented synthesis), nothing else",
     "none": "no flow change: the starting config as given",
 }
 

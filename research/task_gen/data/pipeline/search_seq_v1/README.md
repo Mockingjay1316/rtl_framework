@@ -13,5 +13,8 @@ Made by `research/task_gen/pipeline/pipe_search.py`, in the work dir `pipe3`. Se
 | `equiv.jsonl` | latency check of each picked variant against the original (`equiv`) |
 | `dropped.tsv` | picked designs that were dropped, and why |
 | `flows.jsonl`, `report.md` | real flows (variant × recipe at the picked clock) and the summary table |
-| `round3.sh` | the commands of round 3 |
-| `closure_cands.json` | designs right at their feasibility edge (closure candidates at a tightened clock) |
+| `round3.sh`, `round6.sh`, `period_map_r3.json`, `period_map_r6.json` | later rounds (looser clocks, L = 3 variants) |
+| `plan_pick6_all.json` | the pick after round 6 |
+| `period_map_all.json` | every clock bounded per design, for the AREA 0 bounds of the originals |
+| `closure_cands.json`, `clos1_plan.json`, `clos1_flows.jsonl` | first closure attempt: each design's feasibility edge on the grid (no task) |
+| `tighten_map.json`, `tighten_plan.json` | closure at a tightened clock: clocks bounded per design, and the 6 picked (`pipeline/tighten.py`) |

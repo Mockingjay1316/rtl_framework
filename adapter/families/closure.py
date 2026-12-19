@@ -12,6 +12,9 @@ def build(a):
     short = top.replace("tt_um_", "").lower()
     name = a.name or f"closure-{short}"
     url, sha = tt.git_origin(a.design)
+    tt_period = float(cfg["CLOCK_PERIOD"])
+    if a.period:  # a tightened clock (the clock-tightening search), not the TT project's own
+        cfg["CLOCK_PERIOD"] = a.period
     period = float(cfg["CLOCK_PERIOD"])
     ref = sdc.base_sdc(cfg, f"{name} ({top})")
     if a.oracle_overrides:  # a config found by random search (search-limited designs)
@@ -98,16 +101,14 @@ The grader copies your `config.json` into a fresh copy of the design, runs the f
         "tools_doc": "`flow [TAG]`, `check [TAG]` (rules + the run's reports + reference STA), `gltest [TAG]` (gate-level equivalence of the run's netlist).",
         "objective": f"""The agent gets a Tiny Tapeout tile, `{top}` ("{tt.title(a.design)}"), whose RTL, constraints and tile
 are fixed, and a LibreLane configuration with which {fail_note}. It must find flow settings that make the layout
-pass every signoff check. This is the "{a.cls}" class of the failure classification
-(`research/task_gen/README.md` §1): the design is feasible at its clock, and {"a known recipe fixes it" if a.cls == "tool-limited" else "no fixed recipe fixes it but a configuration found by random search does"}, so the
+pass every signoff check. {a.origin_note or ('This is the "' + a.cls + '" class of the failure classification' + chr(10) + '(`research/task_gen/README.md` §1): the design is feasible at its clock, and ' + ("a known recipe fixes it" if a.cls == "tool-limited" else "no fixed recipe fixes it but a configuration found by random search does") + ', so the')}
 task tests whether the agent can read the flow's reports, identify the failing check and the flow step that
 causes it, and pick the right knobs, rather than whether it can change the design.""",
         "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` (Apache-2.0, `LICENSE` and
   `info.yaml` are kept in the workspace). Prepared with `research/task_supply/prep_tt_projects.py`, which writes the
   LibreLane config TT's own hardening uses (project `src/config.json` + tile die area, pin DEF template, power
   pins, `RT_MAX_LAYER met4`).
-- Classification: `research/task_gen/data/classify/cls_final.csv` (class *{a.cls}*; recipes that pass:
-  {a.passing_recipes or "none"}).
+{a.provenance_note or ("- Classification: `research/task_gen/data/classify/cls_final.csv` (class *" + a.cls + "*; recipes that pass:" + chr(10) + "  " + (a.passing_recipes or "none") + ").")}
 - Reference SDC: `families/sdc.py` writes LibreLane 3.0.17's `base.sdc` with this design's values.""",
         "tree_notes": """- `environment/workspace/` is the agent's `/work` at the start; `tests/hidden/design/` is an identical pristine copy
   the grader rebuilds from. `environment/tools/` becomes `/opt/task` (helper commands, grader library, public
@@ -126,8 +127,7 @@ causes it, and pick the right knobs, rather than whether it can change the desig
    original drives 0/1 (`grader/latency.py`, latency 0; bits the original leaves X are don't-care, and their
    count is reported as `gl_ref_x_bits`).""",
         "oracle_doc": f"""The oracle is {oracle_doc} applied to the starting config:
-`solution/oracle/config.json`. It was found by the failure classification, which ran the default config, four
-density perturbations, recipes R1/R3/R4/R5 and random configs on this design. Controls show that the task is not
+`solution/oracle/config.json`. {a.oracle_note or ("It was found by the failure classification, which ran the default config, four" + chr(10) + "density perturbations, recipes R1/R3/R4/R5 and random configs on this design.")} Controls show that the task is not
 solved by any change: the starting config and the listed recipes fail.""",
         "oracle_what": f"starting config + {oracle_label}",
         "limitations": """- The gate-level check is random simulation (4,000 cycles, one hidden seed), not formal equivalence.

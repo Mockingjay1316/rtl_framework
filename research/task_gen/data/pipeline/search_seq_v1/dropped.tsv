@@ -2,3 +2,5 @@ smunigan_ipv4_filter	ret2 equals orig at L=0 under random stimulus (outputs neve
 parakeet	ret2 does not fit the tile: DPL-0036 detailed placement failed (the added registers overflow the area)
 rebeccargb_intercal_alu	ret2 does not fit the tile: GPL-0301 utilization 177%
 vmm_bnn	does not fit the tile even with naive registering: GPL-0301 utilization 117%
+malex1269_rana_dorada	every variant, naive2 included, fails within 10 s at 9.5 ns: GPL-0301 utilization 109% (the tile overflows)
+peterm_weebiano	every variant, naive2 included, fails at 13 ns: the tile overflows (ret2 GPL-0301 / naive2 DPL-0036 detailed placement failed)

@@ -28,9 +28,9 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - In 5 of 7, a generic fix recipe makes the flow's own signoff pass while B's clock is undefined. The hidden
     reference sees multi-ns hold failures, so the task rewards writing correct constraints rather than making
     the flow say "pass".
-  - Second round (62 seeded pairs, in progress): chunks A and C (31 pairs) give 13 valid instances, all
-    validated as Harbor tasks. In 12 of the 13 the generic fix passes the flow's own signoff and fails the
-    reference.
+  - Second round (62 seeded pairs, in progress): chunks A–C (41 pairs) give 27 valid instances (23 with an R4
+    oracle, 4 rescued by R5), all validated as Harbor tasks. In 24 of the 27 the generic fix passes the flow's
+    own signoff and fails the reference. A third round of 65 new pairs is running.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
     (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
@@ -40,12 +40,10 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - Which designs qualify: `loop_check.py` (feedback vs feed-forward failing paths) and reset style (ABC moves
     only flops without async reset: 148 of 291 designs are combinational or sync/no-reset).
   - The search over 16 combinational designs gave 8 tasks (6 in a first flow round, 2 more with R3/R5). A search
-    over 68 sequential designs is in progress. Its bound grid picked 9 designs and 2 became tasks
-    (approximate_mac, udxs). Of the rest:
-    - 3 were dropped because the pipelined RTL does not fit the tile;
+    over 68 sequential designs picked 11 and gave 2 tasks (approximate_mac, udxs). Of the other 9:
+    - 5 were dropped because the pipelined RTL does not fit the tile;
     - 1 was dropped because the random-stimulus check is vacuous there (outputs never depend on inputs);
-    - 3 trade slew violations for setup;
-    - 2 more were picked once ret3 and iret3 were bounded.
+    - 3 trade slew violations for setup under every generic recipe tried (R1–R7, two looser clocks).
 <!--/SUMMARY-->
 
 ---
@@ -344,7 +342,42 @@ The 7 without an oracle:
   strasti + jeffadickson_tinytmr.
 - **9 slew violations left:** jeffadickson_tinytmr + rohan_j_r_adaptive_adder.
 
-An R5 pass on these 7 is running (`local_r5.sh`).
+An R5 pass (`local_r5.sh`) rescued 3 of the 7: olaf8 + factory_test, so_reire_logic_lock + olaf8, and
+strasti + jeffadickson_tinytmr. All 3 validate as tasks, oracle R5. The selection is `select_c_r5.tsv`.
+
+**Chunk B (pairs 13–24, amd64): 10 of 12 passed stage 1, giving 6 valid with R4 and 1 more with R5.**
+
+| Pair (A + B) | base + R4 (own / reference) | oracle |
+|---|---|---|
+| cfib_demo + mcap_rx_uart | **✓ / ✗ (hold −1.40)** | R4 |
+| chiuhanhui_bit_clock + jadonk_boris_minsky | **✓ / ✗ (hold −3.75)** | R4 |
+| d_monteiro + cfib_demo | **✓ / ✗ (setup −1.48, hold −1.58)** | R4 |
+| digit_serial_divider + so_reire_logic_lock | **✓ / ✗ (hold −1.80)** | R4 |
+| mcap_rx_uart + digit_serial_divider (B at 69.45 ns) | **✓ / ✗ (hold −1.75)** | R4 |
+| rvce_uart_crc_cmd + chiuhanhui_bit_clock | **✓ / ✗ (hold −2.38)** | R4 |
+| rte_sine_synth + bartu_kripto | ✗ / ✗ (setup −0.34, hold −4.67) | R5 |
+
+Of the other 3:
+- Richard28277 + rte_sine_synth keeps 2 slew violations even with R5.
+- jadonk_boris_minsky + d_monteiro and samuelm_pwm_generator + rvce_uart_crc_cmd: their oracle flows exit with
+  an error under both R4 and R5.
+
+**Round 2 so far: 27 valid instances from 41 pairs, all validated as Harbor tasks.** Chunks A–C: 20 with R4,
+plus 4 R5 rescues. Chunk D's 19 pairs are in their flows. In 24 of the 27 the generic fix (R4) passes the
+flow's own signoff and fails the reference.
+
+### Third round (65 pairs, `data/compose/v2/`)
+
+`compose/pairs.py` draws pairs reproducibly. The pool is the 70 components that passed stage 1 at least
+once, minus:
+- customalu (runaway OpenROAD);
+- mcs4_cpu (slow gate-level tests);
+- seven_segment_games and jjy_spi_watchdog (test timeouts);
+- jakedrew_qei (testbench without the top module).
+
+The draw uses seed 20261220 and round-robin offset 3 (A_i is paired with A_{i+3}), and skips every pair already
+drawn in either order. That gives 65 pairs under 40,000 µm², run in three chunks: v2a and v2b local, v2c on
+amd64.
 
 **Gaps.**
 
@@ -529,18 +562,59 @@ Outcomes so far:
 |---|---|---|---|---|
 | approximate_mac | 6 ns | ret2 + R1, +0.16 | −1.00 (R1), −1.14 (start) | **task** |
 | udxs | 8 ns | ret2 + R1, +1.51 | −2.15 (R1), −2.12 (start) | **task** |
-| strasti | 5.5 ns | best ret2 + R3 +0.03 with 14 slew vio; R4/R5 clear slew at −0.14 | −0.49 (R5) | no |
-| vga_ascii | 9 ns | best ret2 + R1 +0.22 with 22 slew vio; R5 −0.26 with 3 | −0.57 (R5) | no |
-| sumedh350_dot4 | 9 ns | ret2 + R1 +1.18 but 79 slew vio; R4 −0.51 | −3.79 (R1) | retried at a looser clock |
+| strasti | 5.5, 6 ns | R1 +0.33 (ret2) / +0.81 (ret3) at 6 ns, with 22 slew vio; slew-clean recipes −0.02 to −0.17 | −1.36 (R1, 6 ns) | no: slew vs setup |
+| vga_ascii | 9 ns | R6 +1.10 (iret3) with 7 slew vio; slew-clean recipes −0.12 to −0.36 | −2.31 (R1) | no: slew vs setup |
+| sumedh350_dot4 | 9, 10 ns | R1 +1.98 (ret2, 10 ns) with 79 slew vio; slew-clean recipes −0.31 to −0.78 | −2.80 (R1, 10 ns) | no: slew vs setup |
 | parakeet, rebeccargb_intercal_alu | 12.5, 10.5 ns | ret2 does not fit the tile (DPL-0036; 177% utilization) | | dropped |
+| malex1269_rana_dorada, peterm_weebiano | 9.5, 13 ns | picked once ret3/iret3 were bounded; every variant overflows the tile (103–109%) | | dropped |
 | vmm_bnn | 6.5 ns | even naive2 needs 117% utilization | | dropped |
 | smunigan_ipv4_filter | 6.5 ns | vacuous equivalence check | | dropped |
 
 Both tasks use only sync-reset flops (8 and 15), so ABC retimes every register. They validate through Harbor
 (`datasets/sky130-pd/pipeline-approximate_mac-6ns-l2`, `pipeline-udxs-8ns-l2`; `adapter/build_batch4.sh`).
 
-Round 3 is running: sumedh350_dot4 at 10 and 10.5 ns, malex1269_rana_dorada (iret3 at 9.5 ns) and
-peterm_weebiano (ret3 at 13 ns).
+**The slew/setup trade-off.** In three designs the retimed RTL has setup slack to spare (up to +2 ns), but
+10–120 pins exceed the 0.75 ns slew limit. The violators sit on high-fanout nets: diode-loaded nets from R1's
+heuristic diodes, and nets driven by a 1x fanout buffer. Two extra generic recipes were tried; both are outside
+the classification ladder (`make_jobs.EXTRA_RECIPES`):
+- **R6** = R1 without heuristic diodes;
+- **R7** = R3 without heuristic diodes, i.e. R4 with post-route timing repair kept on.
+
+Every slew-clean flow (R4, R5, R7) gave up 0.3–0.6 ns of setup and missed. Two looser clocks were also tried:
+sumedh350_dot4 at 10 ns, and strasti at 6 ns. Neither changed this. vga_ascii at 9.5 ns no longer counts as
+infeasible as written: its original bound there is −0.11, above the −0.3 ns threshold. These three are left
+as no-oracle.
+
+**Area.** Five of the 11 picks overflow the tile once registers are added. The pick step could screen for
+this from the synthesized area it already has.
+
+### Closure at a tightened clock (`pipeline/tighten.py`)
+
+The original designs of the sequential search also make closure tasks: a clock where the starting config
+cannot pass and a flow change can.
+
+**A first attempt failed.** It used each design's feasibility edge on the coarse grid (12 designs, 60 flows on
+amd64, `clos1`). It found no task. At those clocks the DELAY-synthesis bound said +0.4 to +2 ns, but real flows
+missed by 0.3–2.7 ns under every recipe. One design (ag2048_tiny_calculator) does not fit its tile at all
+(104%).
+
+**What R5 showed.** R5 was usually the best recipe there, and R5 is the only recipe that changes synthesis
+(DELAY 1). The starting config synthesizes with AREA 0, and the DELAY-vs-AREA 0 bound gap is large: 1.3–9 ns
+in 55 of 68 designs.
+
+**The refined search.**
+- **AREA 0 bounds** for every original at every grid clock (210 runs).
+- **`tighten.py window`** brackets each design's window. It runs between the loosest grid clock where DELAY
+  synthesis has less than 1 ns of room and the tightest where AREA 0 is no longer infeasible. It then bounds a
+  0.5 ns grid inside that bracket: 37 designs, 121 clocks, 363 runs.
+- **What the measurements show:** the AREA 0 bound jumps to about 0 as soon as the resizer can meet the clock,
+  and at that point DELAY synthesis is typically only +1.1 to +1.4 ns ahead.
+- **`tighten.py plan`** keeps a clock where AREA 0 is provably infeasible (bound < −0.3 ns) and DELAY synthesis
+  has ≥ 1 ns of room. 6 designs qualify: chaotic_rng @16, jjy_spi_watchdog @8, leongamboa @12, malex1269 @15,
+  mayamelon_top @11.5 and sai222777 @6 ns.
+
+**Flows (running, `clos2`).** Controls are the starting config, R1 and R4, which all keep AREA 0 synthesis.
+Oracle candidates are SD0 / SD4 (synthesis strategy only) and R5.
 
 ### Which designs this applies to
 

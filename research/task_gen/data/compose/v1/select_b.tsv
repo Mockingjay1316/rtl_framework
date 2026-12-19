@@ -1,0 +1,11 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Richard28277_rte_sine_syn	no-oracle		90.5	6.6041	True	setup 4.4537 hold -3.5113 slew 0	ttsky25a__tt_um_Richard28277	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_cfib_demo_mcap_rx_uart	VALID	oracle_R4	129.6	6.3179	True	setup 2.2372 hold -1.4021 slew 0	ttcad25a__tt_um_cfib_demo	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_chiuhanhui_b_jadonk_boris	VALID	oracle_R4	167.1	8.3235	True	setup 1.8217 hold -3.7539 slew 0	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky26d__tt_um_jadonk_boris_minsky	20.0	40.0
+cx_d_monteiro_cfib_demo	VALID	oracle_R4	125.4	5.4702	True	setup -1.4768 hold -1.5832 slew 0	ttsky26a__tt_um_d_monteiro	ttcad25a__tt_um_cfib_demo	20.0	20.0
+cx_digit_serial_so_reire_log	VALID	oracle_R4	100.7	7.5919	True	setup 4.9066 hold -1.8049 slew 0	ttsky26b__tt_um_digit_serial_divider	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_jadonk_boris_d_monteiro	no-oracle		148.4	5.6283	True	setup -3.6109 hold -2.0314 slew 0	ttsky26d__tt_um_jadonk_boris_minsky	ttsky26a__tt_um_d_monteiro	40.0	20.0
+cx_mcap_rx_uart_digit_serial	VALID	oracle_R4	135.7	6.885	True	setup 3.9164 hold -1.7538 slew 0	ttsky26e__tt_um_mcap_rx_uart	ttsky26b__tt_um_digit_serial_divider	69.45	20.0
+cx_rte_sine_syn_bartu_kripto	VALID	oracle_R5	128.6	3.7113	False	setup -0.3405 hold -4.6738 slew 0	ttcad25a__tt_um_rte_sine_synth	ttsky26b__tt_um_bartu_kripto	20.0	20.0
+cx_rvce_uart_cr_chiuhanhui_b	VALID	oracle_R4	135.8	7.6796	True	setup 0.1574 hold -2.3806 slew 0	ttsky26e__tt_um_rvce_uart_crc_cmd	ttsky26d__tt_um_chiuhanhui_bit_clock	20.0	20.0
+cx_samuelm_pwm_rvce_uart_cr	no-oracle		193.7	-12.029	False	setup -12.6778 hold -2.7183 slew 0	ttcad25a__tt_um_samuelm_pwm_generator	ttsky26e__tt_um_rvce_uart_crc_cmd	20.0	20.0

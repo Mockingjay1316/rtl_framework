@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_rte_sine_syn_bartu_kripto	VALID	oracle_R5	128.6	3.7113	False	setup -0.3405 hold -4.6738 slew 0	ttcad25a__tt_um_rte_sine_synth	ttsky26b__tt_um_bartu_kripto	20.0	20.0

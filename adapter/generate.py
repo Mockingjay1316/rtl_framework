@@ -37,6 +37,10 @@ def main():
     c.add_argument("--fail-note", default="")
     c.add_argument("--oracle-overrides", help="JSON file with the oracle's config overrides (instead of a recipe)")
     c.add_argument("--cls", default="tool-limited", help="classification class of the design")
+    c.add_argument("--period", type=float, help="tightened clock period (ns) for the starting config")
+    c.add_argument("--origin-note", help="replaces the classification sentence of the objective (ends with ', so the')")
+    c.add_argument("--provenance-note", help="replaces the classification line of the provenance")
+    c.add_argument("--oracle-note", help="replaces how the oracle was found")
     p = sub.choices["pipeline"]
     p.add_argument("--design", required=True); p.add_argument("--period", type=float, required=True)
     p.add_argument("--max-latency", type=int, required=True); p.add_argument("--oracle-rtl", required=True)
