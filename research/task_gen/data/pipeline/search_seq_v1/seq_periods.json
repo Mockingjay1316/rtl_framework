@@ -1,0 +1,342 @@
+{
+"onchip_trafficlight": [
+4.0,
+5.5,
+6.5
+],
+"lujji_ulogic_analyzer": [
+7.0,
+9.0,
+11.5
+],
+"rowles_fedmodel": [
+4.5,
+6.0,
+8.0
+],
+"chickenwhisperer_bb5": [
+8.0,
+10.5,
+13.0
+],
+"approximate_mac": [
+6.0,
+8.0,
+10.0
+],
+"udxs": [
+8.0,
+11.0,
+13.5
+],
+"strasti": [
+5.5,
+7.0,
+9.0
+],
+"so_reire_logic_lock": [
+4.5,
+6.0,
+7.0
+],
+"phaneeswar2006_prog": [
+5.0,
+6.5,
+8.5
+],
+"resfuzzy": [
+5.5,
+7.5,
+9.5
+],
+"rohan_j_r_adaptive_adder": [
+4.5,
+6.0,
+7.5
+],
+"htfab_checkers": [
+6.0,
+8.0,
+10.0
+],
+"meriac_play_tune": [
+5.0,
+7.0,
+8.5
+],
+"chiuhanhui_bit_clock": [
+5.0,
+7.0,
+8.5
+],
+"willwhang": [
+4.0,
+5.5,
+7.0
+],
+"vga_ascii": [
+9.0,
+12.5,
+15.5
+],
+"jjy_spi_watchdog": [
+5.0,
+7.0,
+8.5
+],
+"smunigan_ipv4_filter": [
+6.5,
+9.0,
+11.0
+],
+"z2a_rgb_mixer": [
+4.5,
+6.0,
+7.5
+],
+"nicklausthompson_skyking": [
+5.5,
+7.5,
+9.0
+],
+"leongamboa_opensilicon_submissionchapterlogo": [
+7.5,
+10.0,
+12.5
+],
+"sumedh350_dot4": [
+9.0,
+12.0,
+15.0
+],
+"mastensg_ttsky26a_demo": [
+6.0,
+8.0,
+10.0
+],
+"mcap_rx_uart": [
+11.5,
+15.0,
+19.0
+],
+"nguyenhuuhenry_vga_project": [
+5.5,
+7.0,
+9.0
+],
+"haydenevans_top": [
+8.0,
+10.5,
+13.5
+],
+"rejunity_vga_logo": [
+5.0,
+6.5,
+8.0
+],
+"vga_nancoo": [
+6.5,
+9.0,
+11.0
+],
+"sai222777": [
+4.5,
+6.0,
+8.0
+],
+"topadi": [
+7.5,
+10.0,
+12.5
+],
+"samuelm_pwm_generator": [
+13.5,
+18.0,
+22.5
+],
+"jadonk_boris_minsky": [
+12.0,
+16.5,
+20.5
+],
+"arminkardovic_montenegro_securekey": [
+13.0,
+17.5,
+22.0
+],
+"rebeccargb_hardware_utf8": [
+6.0,
+8.0,
+10.0
+],
+"mayamelon_top": [
+7.0,
+9.5,
+11.5
+],
+"ross_systolic": [
+6.0,
+7.5,
+9.5
+],
+"nityashah1811_snn_mnist": [
+7.0,
+9.5,
+12.0
+],
+"michaelbell_rle_vga": [
+9.0,
+12.0,
+15.0
+],
+"howardlee_tinyscope32": [
+8.0,
+10.5,
+13.0
+],
+"rvce_uart_crc_cmd": [
+5.5,
+7.5,
+9.5
+],
+"rvce_cordic": [
+8.0,
+10.5,
+13.0
+],
+"log_afpm": [
+4.0,
+5.0,
+6.0
+],
+"parakeet": [
+9.5,
+12.5,
+16.0
+],
+"vmm_bnn": [
+6.5,
+8.5,
+10.5
+],
+"fg_top_dominik_brandstetter": [
+5.5,
+7.0,
+9.0
+],
+"cmos_inverter": [
+9.0,
+11.5,
+14.5
+],
+"sidisnotacoder_shadowstack": [
+7.5,
+10.0,
+12.5
+],
+"int4_matrix_multiplier": [
+6.5,
+8.5,
+11.0
+],
+"andre_dpe": [
+6.0,
+8.0,
+9.5
+],
+"chaotic_rng": [
+9.0,
+12.0,
+15.0
+],
+"johnzzhang_prism": [
+9.0,
+12.0,
+15.0
+],
+"cordic_ieee": [
+7.5,
+10.0,
+12.5
+],
+"madech_8bit_processor_vga": [
+7.5,
+10.0,
+12.5
+],
+"radmac": [
+8.5,
+11.5,
+14.5
+],
+"lmdp0411_motor_ctrl": [
+6.5,
+8.5,
+10.5
+],
+"breakout": [
+7.5,
+10.0,
+12.5
+],
+"magnetofield_ieee": [
+7.0,
+9.0,
+11.5
+],
+"mpriede_moonlight_sonata_player_vga": [
+9.5,
+12.5,
+16.0
+],
+"urish_simon": [
+4.0,
+5.0,
+6.5
+],
+"peterm_weebiano": [
+9.5,
+13.0,
+16.0
+],
+"jonahsaunders_slsvga": [
+9.5,
+12.5,
+15.5
+],
+"levenshtein": [
+5.5,
+7.0,
+9.0
+],
+"malex1269_rana_dorada": [
+9.5,
+13.0,
+16.0
+],
+"evaristocaribeiro_notredamefootballasic": [
+7.0,
+9.5,
+12.0
+],
+"alephnansea_decentvgachipieeeiesipsph": [
+10.5,
+13.5,
+17.0
+],
+"whynot": [
+6.0,
+8.0,
+10.0
+],
+"ag2048_tiny_calculator": [
+7.5,
+10.0,
+12.5
+],
+"rebeccargb_intercal_alu": [
+10.5,
+14.0,
+17.5
+]
+}

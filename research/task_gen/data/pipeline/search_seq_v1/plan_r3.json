@@ -1,0 +1,20 @@
+{
+ "malex1269_rana_dorada": {
+  "period": 9.5,
+  "oracle_variant": "iret3",
+  "L": 3,
+  "orig_bound": -1.544,
+  "oracle_bound": 1.1027,
+  "naive2_bound": 0.0234,
+  "naive_fails_bound": true
+ },
+ "peterm_weebiano": {
+  "period": 13.0,
+  "oracle_variant": "ret3",
+  "L": 3,
+  "orig_bound": -0.9097,
+  "oracle_bound": 1.8359,
+  "naive2_bound": 0.2897,
+  "naive_fails_bound": true
+ }
+}

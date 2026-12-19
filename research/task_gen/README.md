@@ -28,8 +28,9 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - In 5 of 7, a generic fix recipe makes the flow's own signoff pass while B's clock is undefined. The hidden
     reference sees multi-ns hold failures, so the task rewards writing correct constraints rather than making
     the flow say "pass".
-  - Second round (62 seeded pairs, in progress): the first 12 pairs give 7 valid instances, all validated as
-    Harbor tasks; in 6 of the 7 the generic fix passes the flow's own signoff and fails the reference.
+  - Second round (62 seeded pairs, in progress): chunks A and C (31 pairs) give 13 valid instances, all
+    validated as Harbor tasks. In 12 of the 13 the generic fix passes the flow's own signoff and fails the
+    reference.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
     (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
@@ -39,9 +40,12 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - Which designs qualify: `loop_check.py` (feedback vs feed-forward failing paths) and reset style (ABC moves
     only flops without async reset: 148 of 291 designs are combinational or sync/no-reset).
   - The search over 16 combinational designs gave 8 tasks (6 in a first flow round, 2 more with R3/R5). A search
-    over 68 sequential designs is in progress: its bound grid picked 9 designs. One was dropped because the
-    random-stimulus check is vacuous there (outputs never depend on inputs), and two because the pipelined RTL
-    does not fit the tile.
+    over 68 sequential designs is in progress. Its bound grid picked 9 designs and 2 became tasks
+    (approximate_mac, udxs). Of the rest:
+    - 3 were dropped because the pipelined RTL does not fit the tile;
+    - 1 was dropped because the random-stimulus check is vacuous there (outputs never depend on inputs);
+    - 3 trade slew violations for setup;
+    - 2 more were picked once ret3 and iret3 were bounded.
 <!--/SUMMARY-->
 
 ---
@@ -306,7 +310,41 @@ In 6 of the 7, the R4 trap passes the flow's own signoff and fails the reference
 
 The other 5 pairs miss setup even with the reference SDC: pyamnihc_dummy_counter pairs by −0.24 and −0.30 ns,
 siameee_alu pairs by −1.2 and −2.0 ns. customalu + htfab_checkers has 304 slew violations, and its R4 flow
-fails. An R5 pass on these 5 is in progress (`remote_r5.sh`).
+fails.
+
+An R5 pass (`remote_r5.sh`) rescued none of the 5:
+- **pyamnihc_dummy_counter + tinymppt** came closest: setup +0.25 ns, but 3 slew violations.
+- **The other two** missed setup by −0.78 and −0.84 ns.
+- **Both customalu pairs** made OpenROAD grow without bound. One process reached 23 GB and the kernel killed
+  it; that starved the 23 GB WSL2 VM until it stopped answering ssh. The second was stopped by hand.
+
+`run_ladder.sh` now takes `MEM=8g` (docker `--memory`), so such a run is killed alone (exit 137).
+
+**Chunk C (pairs 25–43, arm64): 13 of 19 passed stage 1, giving 6 valid and 7 without an R4 oracle.** Stage 1
+failures:
+- seven_segment_games and jjy_spi_watchdog: their tests time out;
+- jakedrew_qei: its testbench does not instantiate the top module by name.
+
+| Pair (A + B) | base + R4 (own / reference) | oracle |
+|---|---|---|
+| approximate_mac + rebeccargb_styler | **✓ / ✗ (setup −7.49, hold −0.78)** | R4 |
+| crissag53_cpu4 + willwhang | **✓ / ✗ (hold −3.25)** | R4 |
+| rohan_j_r_adaptive_adder + configurable_pwm | **✓ / ✗ (hold −0.96)** | R4 |
+| rowles_fedmodel + keszocze_ssmcl | **✓ / ✗ (hold −1.99)** | R4 |
+| tc503_countdown_timer + rowles_fedmodel | **✓ / ✗ (hold −0.84)** | R4 |
+| willwhang + approximate_mac | **✓ / ✗ (hold −0.01)** | R4 |
+
+All 6 validate through Harbor. In every one, the generic fix passes the flow's own signoff and fails the
+reference.
+
+The 7 without an oracle:
+- **Miss setup with the reference SDC and R4** (−0.38 to −1.22 ns): 8bitalu + phaneeswar2006_prog,
+  configurable_pwm + 8bitalu, olaf8 + factory_test, so_reire_logic_lock + olaf8.
+- **R4 flow exits on a hold check** (−0.05 and −0.15 ns): factory_test + tc503_countdown_timer,
+  strasti + jeffadickson_tinytmr.
+- **9 slew violations left:** jeffadickson_tinytmr + rohan_j_r_adaptive_adder.
+
+An R5 pass on these 7 is running (`local_r5.sh`).
 
 **Gaps.**
 
@@ -468,6 +506,41 @@ Outcomes:
 All eight validate through Harbor (`datasets/sky130-pd/pipeline-*`). Real flows lose 0.3–1.0 ns against the bound,
 and naive registering lands at −0.1 to −0.6 ns. Several oracles pass by less than 0.1 ns, so these tasks
 demonstrate feasibility, not a comfortable margin. Records: `data/pipeline/search_v1/`.
+
+### Search over sequential designs (`pipe_search.py`, `data/pipeline/search_seq_v1/`)
+
+**Candidates.** 70 sequential designs from the scan: ≤ 2,000 cells, clock ≤ 100 ns, critical path ≥ 6 ns, and
+not used in another task. 68 prepare cleanly once the two `make_oracle.py` fixes above are in.
+
+**Clock grid.** Three periods per design, at 0.45, 0.6 and 0.75 × its estimated critical path (rounded to
+0.5 ns, at least 4 ns; `seq_periods.json`). Two synthesis strategies, DELAY 0 and DELAY 4. AREA 0 is dropped:
+over the combinational search it moved the best bound by 0.009 ns on average and by 0.29 ns at most.
+- **Round 1** bounded orig, ret2 and naive2: 1,224 synthesis runs.
+- **Round 2** bounded ret3 and iret3 for the 19 designs where ret2 helped but fell short: 228 runs.
+
+**Equivalence screen.** A new step, `pipe_search.py equiv`, runs the grader's miter with two 20k-cycle random
+runs, one of them with resets every 1,000 cycles. It finds the smallest passing L. A variant that already
+passes at L = 0 is vacuous: under random stimulus its outputs never depend on its inputs. That is how
+smunigan_ipv4_filter was dropped. Every other pick is equivalent at exactly its latency (`equiv.jsonl`).
+
+Outcomes so far:
+
+| Design | P | Oracle (real flow) | Naive control (real flow) | Result |
+|---|---|---|---|---|
+| approximate_mac | 6 ns | ret2 + R1, +0.16 | −1.00 (R1), −1.14 (start) | **task** |
+| udxs | 8 ns | ret2 + R1, +1.51 | −2.15 (R1), −2.12 (start) | **task** |
+| strasti | 5.5 ns | best ret2 + R3 +0.03 with 14 slew vio; R4/R5 clear slew at −0.14 | −0.49 (R5) | no |
+| vga_ascii | 9 ns | best ret2 + R1 +0.22 with 22 slew vio; R5 −0.26 with 3 | −0.57 (R5) | no |
+| sumedh350_dot4 | 9 ns | ret2 + R1 +1.18 but 79 slew vio; R4 −0.51 | −3.79 (R1) | retried at a looser clock |
+| parakeet, rebeccargb_intercal_alu | 12.5, 10.5 ns | ret2 does not fit the tile (DPL-0036; 177% utilization) | | dropped |
+| vmm_bnn | 6.5 ns | even naive2 needs 117% utilization | | dropped |
+| smunigan_ipv4_filter | 6.5 ns | vacuous equivalence check | | dropped |
+
+Both tasks use only sync-reset flops (8 and 15), so ABC retimes every register. They validate through Harbor
+(`datasets/sky130-pd/pipeline-approximate_mac-6ns-l2`, `pipeline-udxs-8ns-l2`; `adapter/build_batch4.sh`).
+
+Round 3 is running: sumedh350_dot4 at 10 and 10.5 ns, malex1269_rana_dorada (iret3 at 9.5 ns) and
+peterm_weebiano (ret3 at 13 ns).
 
 ### Which designs this applies to
 

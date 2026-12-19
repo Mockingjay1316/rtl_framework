@@ -1,0 +1,4 @@
+smunigan_ipv4_filter	ret2 equals orig at L=0 under random stimulus (outputs never depend on inputs): vacuous check
+parakeet	ret2 does not fit the tile: DPL-0036 detailed placement failed (the added registers overflow the area)
+rebeccargb_intercal_alu	ret2 does not fit the tile: GPL-0301 utilization 177%
+vmm_bnn	does not fit the tile even with naive registering: GPL-0301 utilization 117%

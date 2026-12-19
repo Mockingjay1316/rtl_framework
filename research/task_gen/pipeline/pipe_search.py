@@ -8,6 +8,10 @@ Runs on the host and drives Docker (the EDA image). Steps, each resumable:
   bound  synthesis + zero-wire bound (classify/bound_sta.py) for variants x periods x synthesis strategies
   pick   per design: the clock P where the original's best bound is negative, and a retimed variant's is
          positive (with margin); prefers a P where naive registering also fails ("needs real pipelining")
+  equiv  latency check of a variant against the original (adapter/grader/latency.py, the grader's miter): the
+         smallest L <= the variant's latency that passes two 20k-cycle random runs (one with resets every
+         1000 cycles). A variant that passes at an L below its latency means the outputs do not depend on the
+         inputs under random stimulus, so the check is vacuous and the design is dropped. Writes equiv.jsonl.
   flows  real LibreLane flows at the picked P: candidate oracles x recipe ladder, plus naive2 controls
   report one table (markdown) of bounds and flow outcomes
 
@@ -207,6 +211,52 @@ def step_flows(a):
     collect(work)
 
 
+EQ_SCRIPT = """import json, sys, tempfile
+sys.path.insert(0, "/grader")
+import latency
+ref, cand, L = sys.argv[1], sys.argv[2], int(sys.argv[3])
+rc = json.load(open(ref + "/config.json")); cc = json.load(open(cand + "/config.json"))
+runs = [{"cycles": 20000, "seed": 11, "reset_every": 0}, {"cycles": 20000, "seed": 12, "reset_every": 1000}]
+with tempfile.TemporaryDirectory() as t:
+    r = latency.check_rtl(ref, rc, cand, cc, L, runs, t)
+last = r.get("tried", [{}])[-1].get("runs", [])
+print(json.dumps({"ok": r["ok"], "L": r.get("L"), "error": r.get("error", "")[:300],
+                  "runs": [{k: x.get(k) for k in ("ok", "mismatches", "ref_x_bits", "checked_bits")} for x in last]}))
+"""
+
+
+def step_equiv(a):
+    import concurrent.futures as cf
+    work = os.path.abspath(a.work)
+    plan = json.load(open(os.path.join(work, a.plan)))
+    grader = os.path.join(os.path.dirname(TASK_GEN), "..", "adapter", "grader")
+    grader = os.path.realpath(grader)
+    script = os.path.join(work, "equiv_check.py")
+    open(script, "w").write(EQ_SCRIPT)
+    jobs = [(s, v) for s in sorted(plan) for v in a.variants.split(",")
+            if os.path.exists(os.path.join(work, "var", s, v, "config.json"))]
+    slots = a.slots.split()
+
+    def one(i, s, v):
+        L = LATENCY[v]
+        p = docker(["python3", script, os.path.join(work, "var", s, "orig"), os.path.join(work, "var", s, v), str(L)],
+                   [f"{work}:{work}", f"{grader}:/grader:ro"], cpus=slots[i % len(slots)])
+        try:
+            r = json.loads(p.stdout.strip().splitlines()[-1])
+        except Exception:
+            r = {"ok": False, "error": (p.stderr or p.stdout)[-300:]}
+        r.update({"design": s, "variant": v, "latency": L, "vacuous": bool(r.get("ok") and r.get("L") is not None and r["L"] < L)})
+        return r
+
+    with cf.ThreadPoolExecutor(len(slots)) as ex:
+        res = list(ex.map(lambda x: one(*x), [(i, s, v) for i, (s, v) in enumerate(jobs)]))
+    with open(os.path.join(work, "equiv.jsonl"), "a") as f:
+        for r in res:
+            f.write(json.dumps(r) + "\n")
+            print(r["design"], r["variant"], "ok" if r.get("ok") else "FAIL", "L=%s" % r.get("L"),
+                  "VACUOUS" if r["vacuous"] else "", r.get("error", "")[:80])
+
+
 def summarize(run):
     m = json.load(open(os.path.join(run, "final", "metrics.json")))
     g = lambda k: m.get(k)
@@ -276,9 +326,12 @@ def main():
     p = sub.add_parser("flows"); p.add_argument("work"); p.add_argument("--slots", required=True)
     p.add_argument("--recipes", default="R1,R4,R5,def"); p.add_argument("--control-recipes", default="R1,R4")
     p.add_argument("--also", default=""); p.add_argument("--only", default="")
+    p = sub.add_parser("equiv"); p.add_argument("work"); p.add_argument("--slots", required=True)
+    p.add_argument("--variants", default="ret2"); p.add_argument("--plan", default="plan.json")
     p = sub.add_parser("report"); p.add_argument("work")
     a = ap.parse_args()
-    {"prep": step_prep, "bound": step_bound, "pick": step_pick, "flows": step_flows, "report": step_report}[a.step](a)
+    {"prep": step_prep, "bound": step_bound, "pick": step_pick, "equiv": step_equiv, "flows": step_flows,
+     "report": step_report}[a.step](a)
 
 
 if __name__ == "__main__":

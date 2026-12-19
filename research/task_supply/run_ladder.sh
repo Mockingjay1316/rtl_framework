@@ -8,6 +8,8 @@
 # Optional env LL_EXTRA: extra librelane arguments, e.g. LL_EXTRA="--to OpenROAD.STAPrePNR".
 # Optional env PRUNE=1: after each run delete heavy intermediates (odb/def/gds/mag/spef/sdf/lib outside
 # final/, and final gds/mag/lib/sdf/spice), keeping reports, metrics, netlists, final odb/def/spef.
+# Optional env MEM: memory cap per run (docker --memory, e.g. MEM=8g; the Harbor tasks give the agent 8 GB). A run
+# over the cap is killed (exit 137 in results.tsv) instead of exhausting the host; unset = no cap.
 set -u
 IMG=$1; SRC=$(realpath "$2"); OUT=$3; SLOTS=($4); shift 4
 mkdir -p "$OUT/work" "$OUT/logs"; OUT=$(realpath "$OUT")
@@ -31,7 +33,7 @@ worker() {
     [ -z "${cfg:-}" ] && { printf '%s\t%s\t%s\t%s\n' "$d" "$cs" NOCFG 0 >> "$OUT/results.tsv"; continue; }
     local t0 t1 rc
     t0=$(date +%s.%N)
-    docker run --rm --network none --cpuset-cpus="$cs" --user "$(id -u):$(id -g)" -e HOME=/tmp \
+    docker run --rm --network none --cpuset-cpus="$cs" ${MEM:+--memory="$MEM" --memory-swap="$MEM"} --user "$(id -u):$(id -g)" -e HOME=/tmp \
       -e _OPENLANE_MAX_CORES="$n" -v "$OUT/work/$d:/d" -w /d "$IMG" \
       librelane --pdk-root /opt/pdks --pdk sky130A --scl sky130_fd_sc_hd --run-tag ladder --overwrite ${LL_EXTRA:-} "$cfg" \
       > "$OUT/logs/$d.log" 2>&1

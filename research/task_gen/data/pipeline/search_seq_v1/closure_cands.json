@@ -1,0 +1,98 @@
+{
+ "ag2048_tiny_calculator": {
+  "period": 12.5,
+  "orig_bound": 0.597,
+  "tighter": [
+   10.0,
+   -0.135
+  ]
+ },
+ "chaotic_rng": {
+  "period": 15.0,
+  "orig_bound": 1.23,
+  "tighter": [
+   12.0,
+   -0.21
+  ]
+ },
+ "chickenwhisperer_bb5": {
+  "period": 10.5,
+  "orig_bound": 0.354,
+  "tighter": [
+   8.0,
+   -0.211
+  ]
+ },
+ "jjy_spi_watchdog": {
+  "period": 7.0,
+  "orig_bound": 0.996,
+  "tighter": [
+   5.0,
+   -0.696
+  ]
+ },
+ "leongamboa_opensilicon_submissionchapterlogo": {
+  "period": 10.0,
+  "orig_bound": 1.149,
+  "tighter": [
+   7.5,
+   -0.432
+  ]
+ },
+ "levenshtein": {
+  "period": 9.0,
+  "orig_bound": 0.726,
+  "tighter": [
+   7.0,
+   -0.229
+  ]
+ },
+ "lmdp0411_motor_ctrl": {
+  "period": 8.5,
+  "orig_bound": 0.54,
+  "tighter": [
+   6.5,
+   -0.227
+  ]
+ },
+ "meriac_play_tune": {
+  "period": 8.5,
+  "orig_bound": 0.626,
+  "tighter": [
+   7.0,
+   -0.113
+  ]
+ },
+ "mpriede_moonlight_sonata_player_vga": {
+  "period": 12.5,
+  "orig_bound": 1.912,
+  "tighter": [
+   9.5,
+   -0.261
+  ]
+ },
+ "nguyenhuuhenry_vga_project": {
+  "period": 9.0,
+  "orig_bound": 0.405,
+  "tighter": [
+   7.0,
+   -0.033
+  ]
+ },
+ "nityashah1811_snn_mnist": {
+  "period": 9.5,
+  "orig_bound": 1.957,
+  "tighter": [
+   7.0,
+   -0.181
+  ]
+ },
+ "so_reire_logic_lock": {
+  "period": 6.0,
+  "orig_bound": 0.95,
+  "tighter": [
+   4.5,
+   -0.058
+  ]
+ }
+}
