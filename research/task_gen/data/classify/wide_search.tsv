@@ -1,0 +1,39 @@
+design	variant	exit	wall_s	result
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand3	2	15.8	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky25a__tt_um_delaychain	rand3	2	23.9	error GPL-0301 (placement utilization > 100%)
+ttsky26b__tt_um_abhinavputhran_raycast	rand3	0	330.9	fail setup=-3.41,slew=871,cap=1
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand3	2	22.8	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26e__tt_um_polite_mini	rand3	0	141.0	fail slew=3
+ttsky25a__tt_um_delaychain	rand4	2	13.1	error GPL-0301 (placement utilization > 100%)
+ttsky26c__tt_um_neuropong	rand3	0	502.0	fail setup=-3.42,slew=2475,cap=3
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand4	2	27.9	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26c__tt_um_neuropong	rand4	0	249.4	fail slew=316
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand4	2	17.2	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26e__tt_um_polite_mini	rand4	0	162.6	fail slew=286
+ttsky25a__tt_um_delaychain	rand5	2	11.5	error GPL-0301 (placement utilization > 100%)
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand5	2	26.7	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26b__tt_um_abhinavputhran_raycast	rand5	2	24.7	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26c__tt_um_neuropong	rand5	0	214.9	fail setup=-1.05,slew=2114,cap=20
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand5	2	9.0	error GPL-0301 (placement utilization > 100%)
+ttsky26e__tt_um_polite_mini	rand5	0	163.4	fail slew=594
+ttsky25a__tt_um_delaychain	rand6	0	188.8	fail slew=64,cap=1
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand6	2	23.9	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26b__tt_um_abhinavputhran_raycast	rand6	0	878.8	fail setup=-2.53,slew=411
+ttsky26b__tt_um_abhinavputhran_raycast	rand4	0	2054.6	fail setup=-4.2,slew=2780,cap=7
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand6	2	28.2	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26c__tt_um_neuropong	rand6	0	140.5	fail setup=-0.67,slew=2028,cap=3
+ttsky25a__tt_um_delaychain	rand7	2	41.5	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand7	2	14.3	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26b__tt_um_abhinavputhran_raycast	rand7	2	10.9	error GPL-0301 (placement utilization > 100%)
+ttsky26e__tt_um_polite_mini	rand6	0	305.0	fail slew=19
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand7	2	12.8	error GPL-0301 (placement utilization > 100%)
+ttsky26c__tt_um_neuropong	rand7	0	264.2	fail setup=-2.48,slew=498,cap=1
+ttsky25a__tt_um_delaychain	rand8	2	11.3	error GPL-0301 (placement utilization > 100%)
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand8	2	25.7	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26e__tt_um_polite_mini	rand7	0	242.3	fail setup=-0.25
+ttsky26b__tt_um_abhinavputhran_raycast	rand8	0	245.3	fail setup=-1.15,slew=644,cap=1
+ttsky26d__tt_um_dzoniss1_game_paddle_and_ball	rand8	2	8.7	error GPL-0301 (placement utilization > 100%)
+ttsky26e__tt_um_polite_mini	rand8	0	144.9	fail slew=136,cap=1
+ttsky25a__tt_um_delaychain	rand9	2	11.4	error GPL-0301 (placement utilization > 100%)
+ttsky25b__tt_um_tiny_hardware_authentication_engine	rand9	2	14.0	error [DPL-0036] Detailed placement failed.        openroad.py:312
+ttsky26b__tt_um_abhinavputhran_raycast	rand9	0	256.7	fail setup=-1.62,slew=176,cap=1

@@ -1,0 +1,18 @@
+{
+ "b_8_array_multiplier": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt09__tt_um_b_8_array_multiplier",
+ "kb2ghz_xalu": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt08__tt_um_kb2ghz_xalu",
+ "array_mult_joe_leighthardt": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt09__tt_um_array_mult_joe_leighthardt",
+ "array_mult_structural_sectiond_group3": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt09__tt_um_array_mult_structural_sectionD_group3",
+ "b_2_array_multiplier": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt09__tt_um_b_2_array_multiplier",
+ "secd_8_array_mult": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/tt09__tt_um_secd_8_array_mult",
+ "snpu": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky25a__tt_um_SNPU",
+ "spacewar": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky25a__tt_um_spacewar",
+ "vedic_4x4": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky25a__tt_um_vedic_4x4",
+ "alu_bns": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26a__tt_um_alu_bns",
+ "chip_rom": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26a__tt_um_chip_rom",
+ "ieee_perceptron": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26b__tt_um_IEEE_perceptron",
+ "onchip_adder_nm": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26b__tt_um_Onchip_adder_NM",
+ "prathiba_finite_sbox": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26b__tt_um_prathiba_finite_sbox",
+ "vedic_mult": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26c__tt_um_vedic_mult",
+ "bpaiz_multiplier": "/tmp/claude-1000/s/593711279443/scratchpad/tt_prep_scan/ttsky26d__tt_um_bpaiz_multiplier"
+}

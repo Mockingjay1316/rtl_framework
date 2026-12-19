@@ -6,6 +6,7 @@ For every task: the oracle twice (reproducibility), Harbor's nop agent, and ever
 <task>/validation.json and to the "Recorded results" section of <task>/README.md.
 
 usage: adapter/validate.py <task dir> [<task dir> ...] [--jobs-dir jobs/validate] [--parallel 4] [--only oracle,nop]
+       [--record-as amd64]   (second-machine record, compared with adapter/cross_arch.py)
 """
 import argparse, concurrent.futures as cf, datetime, glob, json, os, platform, re, subprocess, sys, time
 
@@ -62,7 +63,7 @@ def fmt(v):
     return str(v)
 
 
-def record(task, runs):
+def record(task, runs, record_as=None):
     exp = expected(task)
     oracles = [r for r in runs if r["label"].startswith("oracle")]
     same = None
@@ -75,6 +76,9 @@ def record(task, runs):
          "expected": exp, "runs": runs, "oracle_reproducible": same}
     v["all_as_expected"] = all(r.get("reward") is not None and float(r["reward"]) == exp.get(r["label"].split("#")[0], -1)
                                for r in runs)
+    if record_as:  # a second machine's record: own file, README untouched (see adapter/cross_arch.py)
+        json.dump(v, open(os.path.join(task, f"validation_{record_as}.json"), "w"), indent=1)
+        return v
     json.dump(v, open(os.path.join(task, "validation.json"), "w"), indent=1)
     keys = ["setup", "hold", "slew_cap", "clocks_covered", "route_drc", "magic_drc", "lvs", "antenna", "gl_tests"]
     lines = [f"Validated {v['date']} on {v['machine']} with Harbor 0.29.0 (`adapter/validate.py`); base image",
@@ -113,6 +117,7 @@ def main():
     ap.add_argument("--jobs-dir", default="jobs/validate")
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--only", default="")
+    ap.add_argument("--record-as", help="write <task>/validation_<NAME>.json instead of validation.json + README")
     a = ap.parse_args()
     plan = []
     for t in a.tasks:
@@ -121,7 +126,7 @@ def main():
         items = [("oracle#1", "oracle", None), ("oracle#2", "oracle", None), ("nop", "nop", None)]
         items += [(k, "oracle", k) for k in exp if k not in ("oracle", "nop")]
         if a.only:
-            items = [x for x in items if x[0].split("#")[0] in a.only.split(",")]
+            items = [x for x in items if x[0].split("#")[0] in a.only.split(",") or x[0] in a.only.split(",")]
         plan += [(t, *x) for x in items]
     results = {t: [] for t in {p[0] for p in plan}}
     with cf.ThreadPoolExecutor(a.parallel) as ex:
@@ -133,7 +138,7 @@ def main():
             print(f"{os.path.basename(t)} {lab}: reward {r.get('reward')} ({r['wall_s']} s)", flush=True)
     order = lambda r: (0 if r["label"].startswith("oracle") else 1 if r["label"] == "nop" else 2, r["label"])
     for t, runs in results.items():
-        v = record(t, sorted(runs, key=order))
+        v = record(t, sorted(runs, key=order), a.record_as)
         print(os.path.basename(t), "all as expected:", v["all_as_expected"], "reproducible:", v["oracle_reproducible"])
 
 

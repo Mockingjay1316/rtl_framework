@@ -127,8 +127,7 @@ logic, inserting and balancing pipeline registers, and then closing the layout w
         "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` (Apache-2.0; `LICENSE` and
   `info.yaml` kept in the workspace), prepared with `research/task_supply/prep_tt_projects.py`; the only config
   change is `CLOCK_PERIOD` {float(cfg0["CLOCK_PERIOD"]):g} → {P:g}.
-- Bound and flow results: `research/task_gen/data/pipeline/` (`LH_bound.jsonl`, `LH_flows.json`, `LH_best.md`) and
-  `research/task_gen/README.md` §3.
+- Bound and flow results: {a.data_note}
 - Oracle RTL `solution/oracle/src/pipe.v`: `research/task_gen/pipeline/make_oracle.py <design> <out> {L}`
   (Yosys `dfflegalize` + ABC `retime -M 4`; flattened netlist-style Verilog).""",
         "tree_notes": """- `environment/workspace/` is the agent's `/work` at the start; `tests/hidden/design/` is an identical pristine copy

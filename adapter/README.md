@@ -33,8 +33,11 @@ adapter/
 ├── harbor.sh            # Harbor CLI from the rtlbench/harbor-runner image (no host install)
 ├── validate.py          # oracle x2, nop, controls through Harbor; writes validation.json + README section
 ├── dataset_index.py     # writes <dataset>/README.md (one row per task, from task.toml + validation.json)
+├── direct_grade.py      # grade a solution with plain Docker (what Harbor's oracle trial does), e.g. on a 2nd machine
+├── cross_arch.py        # compare a 2nd machine's oracle record with validation.json, note it in the README
 ├── build_pilot.sh       # the exact generator calls behind datasets/sky130-pd-pilot
-└── build_batch1.sh      # ... and behind datasets/sky130-pd (batch 1)
+├── build_batch1.sh      # ... and behind datasets/sky130-pd (batch 1: closure + compose)
+└── build_batch2.sh      # ... batch 2: pipelining tasks from research/task_gen/pipeline/pipe_search.py
 ```
 
 ## One task directory

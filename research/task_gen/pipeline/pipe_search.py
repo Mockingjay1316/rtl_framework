@@ -190,8 +190,8 @@ def step_flows(a):
         p = pl["period"]
         cands = [pl["oracle_variant"]] + [v for v in ("ret2", "iret3", "ret3") if v != pl["oracle_variant"]
                                           and v in a.also.split(",")]
-        todo = [(v, r) for v in cands for r in a.recipes.split(",")]
-        todo += [("naive2", r) for r in a.control_recipes.split(",")]
+        todo = [(v, r) for v in cands for r in a.recipes.split(",") if r]
+        todo += [("naive2", r) for r in a.control_recipes.split(",") if r]
         for v, r in todo:
             j = f"{s}__{v}__P{pstr(p)}__{r}"
             if j in done:

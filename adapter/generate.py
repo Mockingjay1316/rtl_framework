@@ -49,6 +49,8 @@ def main():
                    "setup by about 2 ns even with the same recipe")
     p.add_argument("--slack-note", default="The oracle's slack is small (about +0.1 ns): it shows feasibility, not a "
                    "comfortable margin.")
+    p.add_argument("--data-note", default="`research/task_gen/data/pipeline/` (`LH_bound.jsonl`, `LH_flows.json`, "
+                   "`LH_best.md`) and\n  `research/task_gen/README.md` §3.")
     p.add_argument("--reset-note", default="The original's reset is asynchronous, so the miter also exercises repeated "
                    "resets.")
     m = sub.choices["compose"]

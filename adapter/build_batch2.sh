@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Generator calls for datasets/sky130-pd (batch 2: pipelining tasks from research/task_gen/pipeline/pipe_search.py).
+# Designs: purely combinational TT blocks; clock P and latency L picked from the bound grid (orig bound < -0.3 ns,
+# a retimed variant's bound >= 0.75 ns, naive in+out registering at about 0 ns), oracle = the retimed variant and
+# recipe that passed a real flow with the best slack. SRC = where the research outputs were produced.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SRC=${SRC:-/tmp/claude-1000/s/593711279443/scratchpad}
+OUT=${OUT:-datasets/sky130-pd}
+P=$SRC/tt_prep_scan
+V=$SRC/pipe2/var
+COMB="The original is purely combinational (no state, so reset plays no part in its outputs); the miter still exercises repeated resets."
+bnote() { echo "its zero-wire synthesis bound at $1 ns is $2 ns (best of three synthesis strategies, ideal clocks, no wire delay), so even perfect placement and routing would miss timing."; }
+DATA='`research/task_gen/data/pipeline/search_v1/` (`bound.jsonl`, `flows.jsonl`, `plan.json`, `report.md`; made by
+  `research/task_gen/pipeline/pipe_search.py`) and `research/task_gen/README.md` §3.'
+g() { python3 adapter/generate.py pipeline "$@" --data-note "$DATA" --out "$OUT"; }
+g --design $P/tt09__tt_um_array_mult_structural_sectionD_group3 --period 5 --max-latency 2 \
+  --oracle-rtl $V/array_mult_structural_sectiond_group3/ret2/src/pipe.v --oracle-recipe R1 \
+  --control "naive2=$V/array_mult_structural_sectiond_group3/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 5 −1.20)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.16 ns with the same recipe" \
+  --slack-note "The oracle's setup slack is +0.51 ns." --reset-note "$COMB" --oracle-flow-sec 38.6
+g --design $P/tt09__tt_um_b_2_array_multiplier --period 4 --max-latency 2 \
+  --oracle-rtl $V/b_2_array_multiplier/ret2/src/pipe.v --oracle-recipe none \
+  --control "naive2=$V/b_2_array_multiplier/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.71)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.13 ns even with recipe R1" \
+  --slack-note "The oracle's setup slack is small (+0.15 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 35.4
+g --design $P/ttsky26d__tt_um_bpaiz_multiplier --period 5 --max-latency 2 \
+  --oracle-rtl $V/bpaiz_multiplier/ret2/src/pipe.v --oracle-recipe none \
+  --control "naive2=$V/bpaiz_multiplier/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 5 −1.03)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.23 ns even with recipe R1" \
+  --slack-note "The oracle's setup slack is +0.53 ns." --reset-note "$COMB" --oracle-flow-sec 34.4
+g --design $P/ttsky26b__tt_um_IEEE_perceptron --period 4 --max-latency 3 \
+  --oracle-rtl $V/ieee_perceptron/ret3/src/pipe.v --oracle-recipe R1 \
+  --control "naive2=$V/ieee_perceptron/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.39)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.21 ns with the same recipe, and the retimed 2-stage version misses by up to 0.02 ns, so the third stage is needed" \
+  --slack-note "The oracle's slack is small (setup +0.03 ns, hold +0.05 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 36.8
+g --design $P/ttsky25a__tt_um_vedic_4x4 --period 4 --max-latency 3 \
+  --oracle-rtl $V/vedic_4x4/ret3/src/pipe.v --oracle-recipe none \
+  --control "naive2=$V/vedic_4x4/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.77)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.44 ns even with recipe R1, and the retimed 2-stage version misses by 0.16 ns or more" \
+  --slack-note "The oracle's setup slack is small (+0.08 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 34.0
+g --design $P/ttsky26c__tt_um_vedic_mult --period 4 --max-latency 3 \
+  --oracle-rtl $V/vedic_mult/ret3/src/pipe.v --oracle-recipe R1 \
+  --control "naive2=$V/vedic_mult/naive2/src/pipe.v:R1" \
+  --bound-note "$(bnote 4 −0.80)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.58 ns with the same recipe" \
+  --slack-note "The oracle's setup slack is small (+0.07 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 43.5

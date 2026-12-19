@@ -1,0 +1,101 @@
+{
+ "alu_bns": {
+  "period": 8.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -1.8407,
+  "oracle_bound": 2.2412,
+  "naive2_bound": 0.0087,
+  "naive_fails_bound": true
+ },
+ "array_mult_joe_leighthardt": {
+  "period": 5.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -1.2429,
+  "oracle_bound": 1.5513,
+  "naive2_bound": 0.0146,
+  "naive_fails_bound": true
+ },
+ "array_mult_structural_sectiond_group3": {
+  "period": 5.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -1.1962,
+  "oracle_bound": 1.1076,
+  "naive2_bound": 0.1816,
+  "naive_fails_bound": true
+ },
+ "b_2_array_multiplier": {
+  "period": 4.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -0.7073,
+  "oracle_bound": 0.7793,
+  "naive2_bound": 0.1823,
+  "naive_fails_bound": true
+ },
+ "b_8_array_multiplier": {
+  "period": 5.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -0.7888,
+  "oracle_bound": 1.6562,
+  "naive2_bound": 0.3732,
+  "naive_fails_bound": true
+ },
+ "bpaiz_multiplier": {
+  "period": 5.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -1.0295,
+  "oracle_bound": 1.2185,
+  "naive2_bound": 0.0336,
+  "naive_fails_bound": true
+ },
+ "ieee_perceptron": {
+  "period": 4.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -0.3889,
+  "oracle_bound": 1.0779,
+  "naive2_bound": 0.3751,
+  "naive_fails_bound": true
+ },
+ "kb2ghz_xalu": {
+  "period": 4.0,
+  "oracle_variant": "ret3",
+  "L": 3,
+  "orig_bound": -0.8653,
+  "oracle_bound": 1.1492,
+  "naive2_bound": 0.0024,
+  "naive_fails_bound": true
+ },
+ "secd_8_array_mult": {
+  "period": 4.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -0.8518,
+  "oracle_bound": 1.1465,
+  "naive2_bound": 0.0164,
+  "naive_fails_bound": true
+ },
+ "vedic_4x4": {
+  "period": 4.0,
+  "oracle_variant": "ret2",
+  "L": 2,
+  "orig_bound": -0.7695,
+  "oracle_bound": 0.8338,
+  "naive2_bound": 0.1852,
+  "naive_fails_bound": true
+ },
+ "vedic_mult": {
+  "period": 4.0,
+  "oracle_variant": "ret3",
+  "L": 3,
+  "orig_bound": -0.8,
+  "oracle_bound": 0.7899,
+  "naive2_bound": 0.0038,
+  "naive_fails_bound": true
+ }
+}

@@ -151,6 +151,26 @@ What this means for task design:
 
 ---
 
+### Wider search on unresolved designs
+
+16 designs stayed unresolved: no recipe and none of three random configs passed. Five of them have
+unclocked registers, which needs SDC changes, so they don't fit a closure task. Four others take 17–20 minutes
+per flow, too slow for the task budget.
+
+For the six remaining designs with flows under 9 minutes (`delaychain`, `tiny_hardware_authentication_engine`,
+`polite_mini`, `neuropong`, `abhinavputhran_raycast`, `dzoniss1_game_paddle_and_ball`), eight more random configs
+each were run. The search was stopped after 38 of 48 runs, and none passed:
+
+| Outcome | Runs |
+|---|---|
+| Flow finished, setup or slew still failing | 17 |
+| Placement error: GPL-0301, utilization above 100% | 9 |
+| Placement error: DPL-0036, detailed placement failed | 12 |
+
+The cells nearly fill the 1×1 tile, so the cell padding and density changes in the random space do not fit.
+These designs are area-limited in their tile rather than tool-limited. They become closure tasks only with a
+larger die, and that changes the spec. Records: `data/classify/wide_search.tsv`.
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is
@@ -360,6 +380,45 @@ So the pipelining generator should take only designs where:
 
 The flow check is the only expensive step.
 <!--/PIPE_2048-->
+
+### Search over the combinational designs (`pipe_search.py`)
+
+There are 19 purely combinational designs among the 300 scanned. A ring oscillator, an async lock and a
+`dff_mem` were dropped, which left 16. For each design, `pipe_search.py` made five variants (orig, naive2,
+ret2, ret3 and iret3) and bounded each one at 4, 5, 6, 7, 8 and 10 ns under three synthesis strategies, about
+1,700 synthesis runs of a few seconds each.
+
+A clock P is picked when three conditions hold at P:
+
+- the original's best bound is below −0.3 ns;
+- a retimed variant's bound is at least +0.75 ns;
+- the naive registering is at about 0 ns.
+
+The bound then predicts that naive registering will fail once wires are added. Real flows followed at the
+picked P: three retimed variants × {R1, R4, starting config}, plus naive2 with R1 and R4.
+
+Outcomes:
+
+- **No P found** (the design is too shallow to be infeasible at 4 ns, or too deep to fix): `chip_rom`,
+  `onchip_adder_nm`, `prathiba_finite_sbox`, `spacewar`.
+- **Dropped:** `snpu`; its variants fail Yosys checks (544 errors, from a combinational loop in its RNG).
+- **Picked but no variant passed a real flow:** `alu_bns` (8 ns; best ret3/R1 +0.40 ns but 20 slew
+  violations, R4 −0.28 ns), `kb2ghz_xalu` (4 ns, best −0.04), `secd_8_array_mult` (4 ns, best −0.00).
+- **Passed:** 8 designs. Five of them are the same tt09 class assignment (a 4-bit array multiplier by
+  different students), so only two of those became tasks.
+
+| Task | P | L | Original bound | Naive control (real flow) | Oracle (real flow) |
+|---|---|---|---|---|---|
+| `array_mult_structural_sectiond_group3` | 5 ns | 2 | −1.20 | −0.16 (R1) | ret2 + R1, +0.51 |
+| `b_2_array_multiplier` | 4 ns | 2 | −0.71 | −0.13 (R1) | ret2, starting config, +0.15 |
+| `bpaiz_multiplier` | 5 ns | 2 | −1.03 | −0.23 (R1) | ret2, starting config, +0.53 |
+| `ieee_perceptron` | 4 ns | 3 | −0.39 | −0.21 (R1) | ret3 + R1, +0.03 (ret2 misses by ≤ 0.02) |
+| `vedic_4x4` | 4 ns | 3 | −0.77 | −0.44 (R1) | ret3, starting config, +0.08 |
+| `vedic_mult` | 4 ns | 3 | −0.80 | −0.58 (R1) | ret3 + R1, +0.07 |
+
+All six validate through Harbor (`datasets/sky130-pd/pipeline-*`). Real flows lose 0.3–1.0 ns against the bound,
+and naive registering lands at −0.1 to −0.6 ns. Several oracles pass by less than 0.1 ns, so these tasks
+demonstrate feasibility, not a comfortable margin. Records: `data/pipeline/search_v1/`.
 
 ### Which designs this applies to
 
