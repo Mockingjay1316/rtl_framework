@@ -192,8 +192,23 @@ The oracle is the reference SDC plus recipe R4, falling back to R5. It is genera
 - An instance is valid when the oracle passes all three rubric parts and the naive starts fail the reference.
 
 Candidate pool: 87 of the 300 scanned TT projects have a single clock on `clk`, no latches, a custom testbench
-and 150–1,300 cells. Under cocotb 1.9, 22 of 27 checked pass their own tests. (cocotb 2.0 broke about half of
-the TT tests, hence the derived image.)
+and 150–1,300 cells. Two generations of TT testbench exist:
+
+- the older template sets `MODULE = test` and was written for cocotb 1.x;
+- the newer one (most ttsky26 projects) sets `COCOTB_TEST_MODULES = test` (the cocotb 2.0 name), and under
+  cocotb 1.9 no test is found ("No tests were discovered", reported as 0/0).
+
+So every test runner (component check, `pilot.py`, `evaluate.py`, and the task grader) picks the install per test
+directory: cocotb 2.0.1 from the image's venv when the Makefile names `COCOTB_TEST_MODULES`, cocotb 1.9.2 from
+`/opt/cocotb19` otherwise. `compose.py` keeps the variable name of each block's original Makefile in the rewired
+one. With that, **73 of 87** components pass their own tests (69 distinct designs; four appear on two shuttles).
+The 14 that fail have compile errors under Icarus (`error: Unknown module` etc.), tests that need extra Python
+modules, a testbench that fails as published (`thorsten_shiftregister`, 0/8), or a test slower than the cap
+(`betz_morse_keyer`). Records: `data/compose/comp_checks.json`.
+
+A bug found on the way: the comment stripper in `compose.py` used `//.*` with DOTALL, so a line comment
+swallowed the rest of the file and any block with a `//` comment before its `module` line was rejected ("no
+modules found"). The nine v0 pairs happened to have none.
 
 ### Results (9 round-robin pairs)
 
@@ -257,6 +272,12 @@ The task: "close timing at clock P; the outputs may lag the original by up to L 
 - `latency_equiv.py`: an iverilog miter that feeds the original RTL all inputs (including `rst_n` and `ena`)
   delayed by L cycles and compares every output after warm-up, over 20,000 random cycles. Wrong-L negative
   controls fail with hundreds to thousands of mismatches.
+- Output bits on which the original is X or Z are don't-care (any value refines X); a candidate X where the
+  original is 0/1 is a mismatch. The first version compared with `!==`, X included, and two valid closure
+  oracles failed their gate-level check: `flex_mac` (an uninitialized accumulator is X in RTL for a few cycles
+  after reset, while the gate-level cells resolve it to 0; 48 of 95,784 checked bit-cycles) and `mikael`
+  (`uio_out`/`uio_oe` are undriven, Z in RTL and tied to 0 in the netlist). The task grader
+  (`adapter/grader/latency.py`) reports the X bit-cycle count, so a vacuous check is visible.
 
 The spec is set after the oracle, from two checks:
 
@@ -384,5 +405,6 @@ parseable designs among the 300 scanned:
 | `pipeline/make_oracle.py` | retimed / input-fixed / naive pipelined variants |
 | `pipeline/latency_equiv.py` | latency-L equivalence miter |
 | `pipeline/loop_check.py` | feedback-loop vs feed-forward failing paths |
+| `pipeline/pipe_search.py` | pipelining task search: variants → bound grid (periods × strategies) → pick P → flows |
 | `docker/Dockerfile.tb` | adds cocotb 1.9.2 + pytest to the LibreLane image |
 | `data/` | per-run results (JSON lines / CSV) behind every table here |

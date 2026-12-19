@@ -84,8 +84,9 @@ The verifier runs `tests/test.sh` as root in a separate container built from `te
 5. re-times `final/nl` + `final/spef/{nom,min,max}` with `tests/hidden/ref.sdc` (= the public
    `reference.sdc`) at all 9 corners (`grader/ref_sta.py`);
 6. simulates the final netlist (`final/nl/tt_um_axi4lite_top.nl.v`, sky130 functional models, unit delays) against the
-   original RTL for 4,000 cycles of random inputs and checks every output on every cycle
-   (`grader/latency.py`, latency 0).
+   original RTL for 4,000 cycles of random inputs and checks every output bit on every cycle where the
+   original drives 0/1 (`grader/latency.py`, latency 0; bits the original leaves X are don't-care, and their
+   count is reported as `gl_ref_x_bits`).
 
 Every number comes from a tool run inside the verifier; nothing the agent produced besides its editable input
 files is read. Untrusted inputs (the flow, simulations of submitted files) run as the unprivileged `flow` user;
@@ -107,7 +108,7 @@ raw numbers (slacks, violation counts, wall times); `report.md` / `report.json` 
 | `hold` | same STA: worst hold slack ≥ 0 and no violating endpoint |
 | `slew_cap` | same STA: no max-transition and no max-capacitance violation |
 | `clocks_covered` | same STA: `check_setup` reports no unclocked register pins and no unconstrained endpoints |
-| `gl_tests` | the final gate-level netlist (sky130 functional cell models, unit delays) matches the original RTL on every cycle of a 4,000-cycle random simulation (hidden seed), X included |
+| `gl_tests` | the final gate-level netlist (sky130 functional cell models, unit delays) matches the original RTL on every cycle of a 4,000-cycle random simulation (hidden seed): every output bit the original drives to 0/1 must match; bits the original leaves X are don't-care |
 
 ## Oracle and controls
 The oracle is recipe **R4** (R3 without post-GRT resizer timing and without heuristic diodes (nothing adds load after the last slew/cap repair)) applied to the starting config:
@@ -131,20 +132,20 @@ or all at once with `python3 adapter/validate.py datasets/sky130-pd-pilot/closur
 
 ## Recorded results
 <!-- validation:begin (written by adapter/validate.py) -->
-Validated 2026-12-19T10:08:00 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
+Validated 2026-12-19T11:01:49 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
 `rtlbench/sky130-eda:3.0.17-r1` = `sha256:cac6bb168f93`. Raw records: `validation.json`; Harbor jobs under `jobs/validate/`
 (not committed).
 
 | run | expected | reward | failing items | ref setup WS (ns) | ref hold WS (ns) | ref slew/cap vio | flow (s) | verifier (s) |
 |---|---|---|---|---|---|---|---|---|
-| `oracle#1` | 1 | 1 | – | 6.5651 | 0.1004 | 0/0 | 66 | 68 |
-| `oracle#2` | 1 | 1 | – | 6.5651 | 0.1004 | 0/0 | 63.3 | 65.3 |
-| `nop` | 0 | 0 | slew_cap | 9.1272 | 0.1061 | 41/0 | 47.8 | 49.8 |
-| `r1` | 0 | 0 | slew_cap | 9.1623 | 0.1066 | 45/0 | 49.1 | 51 |
+| `oracle#1` | 1 | 1 | – | 6.5651 | 0.1004 | 0/0 | 69.5 | 71.6 |
+| `oracle#2` | 1 | 1 | – | 6.5651 | 0.1004 | 0/0 | 69.6 | 71.6 |
+| `nop` | 0 | 0 | slew_cap | 9.1272 | 0.1061 | 41/0 | 49.2 | 51.3 |
+| `r1` | 0 | 0 | slew_cap | 9.1623 | 0.1066 | 45/0 | 50 | 52 |
 
 Reproducibility: the two oracle runs give **identical** values for every reward key except wall times.
 
-Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 1, `flow_hold_ws_ns` = 0.1004, `flow_setup_ws_ns` = 6.5651, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `instance_count` = 3799, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0004, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.1004, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 6.5651, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `stdcell_area_um2` = 5227.51
+Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 1, `flow_hold_ws_ns` = 0.1004, `flow_setup_ws_ns` = 6.5651, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `gl_checked_bits` = 95784, `gl_mismatches` = 0, `gl_ref_x_bits` = 0, `instance_count` = 3799, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0004, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.1004, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 6.5651, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `stdcell_area_um2` = 5227.51
 
 All runs as expected: **yes**.
 <!-- validation:end -->

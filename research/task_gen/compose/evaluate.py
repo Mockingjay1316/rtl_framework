@@ -63,7 +63,7 @@ def main():
                 pnl = glob.glob(os.path.join(run, "final", "pnl", "*.pnl.v"))[0]
                 for t in ("a", "b", "fifo"):
                     shutil.copy(pnl, os.path.join(gd, "test", t, "gate_level_netlist.v"))
-                docker(cpuset, [gd, inst], f"export PATH=/opt/cocotb19/bin:$PATH; for t in a b fifo; do (cd {gd}/test/$t && "
+                docker(cpuset, [gd, inst], f"for t in a b fifo; do (cd {gd}/test/$t && if grep -q COCOTB_TEST_MODULES Makefile; then :; else export PATH=/opt/cocotb19/bin:$PATH; fi && "
                        f"timeout 1800 make SIM=icarus GATES=yes > make_gl.log 2>&1); done")
                 rec["gl"] = {t: junit(os.path.join(gd, "test", t, "results.xml")) for t in ("a", "b", "fifo")}
                 rec["gl_ok"] = all(v and v["n"] and not v["fail"] for v in rec["gl"].values())

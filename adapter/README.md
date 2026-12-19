@@ -32,6 +32,7 @@ adapter/
 ├── oracles/             # oracle configs that are not a named recipe (random-search configs)
 ├── harbor.sh            # Harbor CLI from the rtlbench/harbor-runner image (no host install)
 ├── validate.py          # oracle x2, nop, controls through Harbor; writes validation.json + README section
+├── dataset_index.py     # writes <dataset>/README.md (one row per task, from task.toml + validation.json)
 ├── build_pilot.sh       # the exact generator calls behind datasets/sky130-pd-pilot
 └── build_batch1.sh      # ... and behind datasets/sky130-pd (batch 1)
 ```
@@ -56,6 +57,7 @@ images: docker build -t rtlbench/sky130-eda:3.0.17-r1 images/sky130-eda
         docker build -t rtlbench/harbor-runner:0.29.0 images/harbor-runner
 generate: adapter/build_pilot.sh            (or adapter/generate.py ... for one task)
 validate: python3 adapter/validate.py datasets/sky130-pd-pilot/* --parallel 4
+index:    python3 adapter/dataset_index.py datasets/sky130-pd-pilot datasets/sky130-pd
 run a model: adapter/harbor.sh run -p datasets/sky130-pd-pilot -a terminus-2 -m <model> --jobs-dir jobs/<name>
 ```
 

@@ -1,9 +1,12 @@
 """Latency-L equivalence of a Tiny Tapeout block against its original RTL, by random simulation (Icarus).
 
 The reference (original RTL) is fed every input -- ui_in, uio_in, ena and rst_n -- through an L-deep register
-chain; the candidate gets the inputs directly. After a warm-up of L+8 cycles every output (uo_out, uio_out,
-uio_oe) must match on every cycle, X included. So the candidate must behave exactly like the original with all
-inputs delayed by L clock cycles, reset included.
+chain; the candidate gets the inputs directly. After a warm-up of L+8 cycles every output bit (uo_out, uio_out,
+uio_oe) on which the reference is 0 or 1 must have the same value in the candidate, every cycle (a candidate X
+there is a mismatch). Bits where the reference is X (state the original never initializes) are don't-care: any
+value refines X, and RTL and gate-level simulation resolve X differently. The count of such bit-cycles is
+reported (ref_x_bits), so a vacuous check is visible. So the candidate must behave exactly like the original
+with all inputs delayed by L clock cycles, reset included.
 
 The candidate is either RTL (read with Yosys exactly as for synthesis, -DSYNTHESIS, then simulated) or the
 flow's final gate-level netlist (simulated with the sky130_fd_sc_hd functional models, unit delays, slow clock).
@@ -28,19 +31,26 @@ module latency_miter;
   wire [7:0] r_uo, r_uio, r_oe, c_uo, c_uio, c_oe;
   ref_top  r (.ui_in({RUI}), .uio_in({RUIO}), .ena({RENA}), .rst_n({RRST}), .clk(clk), .uo_out(r_uo), .uio_out(r_uio), .uio_oe(r_oe));
   cand_top c (.ui_in(ui), .uio_in(uio), .ena(ena), .rst_n(rst_n), .clk(clk), .uo_out(c_uo), .uio_out(c_uio), .uio_oe(c_oe));
-  integer cyc, bad, seed;
+  integer cyc, bad, seed, i, diff, xref;
+  reg [23:0] rv, cv;
   initial begin
-    seed = {SEED}; bad = 0; ena = 1; rst_n = 0; ui = 0; uio = 0;
+    seed = {SEED}; bad = 0; xref = 0; ena = 1; rst_n = 0; ui = 0; uio = 0;
     for (cyc = 0; cyc < {CYCLES}; cyc = cyc + 1) begin
       @(negedge clk);
-      if (cyc > {WARM} && {{r_uo, r_uio, r_oe}} !== {{c_uo, c_uio, c_oe}}) begin
-        if (bad < 3) $display("MISMATCH cyc=%0d ref=%h/%h/%h cand=%h/%h/%h", cyc, r_uo, r_uio, r_oe, c_uo, c_uio, c_oe);
-        bad = bad + 1;
+      if (cyc > {WARM}) begin
+        rv = {{r_uo, r_uio, r_oe}}; cv = {{c_uo, c_uio, c_oe}}; diff = 0;
+        for (i = 0; i < 24; i = i + 1)
+          if (rv[i] !== 1'b0 && rv[i] !== 1'b1) xref = xref + 1;
+          else if (cv[i] !== rv[i]) diff = 1;
+        if (diff) begin
+          if (bad < 3) $display("MISMATCH cyc=%0d ref=%h/%h/%h cand=%h/%h/%h", cyc, r_uo, r_uio, r_oe, c_uo, c_uio, c_oe);
+          bad = bad + 1;
+        end
       end
       ui = $random(seed); uio = $random(seed);
       rst_n = (cyc < 3 || ({RESET_EVERY} > 0 && (cyc % {RESET_EVERY}) < 2)) ? 1'b0 : 1'b1;
     end
-    $display("{MARK} bad=%0d", bad);
+    $display("{MARK} bad=%0d xref=%0d", bad, xref);
     $finish;
   end
 endmodule
@@ -88,11 +98,13 @@ def run_miter(ref_v, cand_v, L, cycles, seed, reset_every=0, gate_level=False, t
             r = subprocess.run(["vvp", "-n", f"{t}/sim"], capture_output=True, text=True, timeout=timeout).stdout
         except subprocess.TimeoutExpired:
             return {"ok": False, "L": L, "error": "simulation timed out"}
-    m = re.search(rf"^{mark} bad=(\d+)$", r, re.M)
+    m = re.search(rf"^{mark} bad=(\d+) xref=(\d+)$", r, re.M)
     bad = int(m.group(1)) if m else -1
     first = [ln for ln in r.splitlines() if ln.startswith("MISMATCH")][:3]
     return {"ok": bad == 0, "L": L, "mismatches": bad, "cycles": cycles, "seed": seed, "reset_every": reset_every,
-            "gate_level": gate_level, "first": first, **({} if m else {"error": "no result line (simulation ended early)"})}
+            "gate_level": gate_level, "ref_x_bits": int(m.group(2)) if m else None,
+            "checked_bits": 24 * max(cycles - (L + 9), 0), "first": first,
+            **({} if m else {"error": "no result line (simulation ended early)"})}
 
 
 def check_rtl(ref_dir, ref_cfg, cand_dir, cand_cfg, max_latency, runs, workdir):

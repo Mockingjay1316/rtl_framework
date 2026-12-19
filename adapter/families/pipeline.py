@@ -50,6 +50,8 @@ def build(a):
         sols[cname] = sol(path, rec)
         controls[cname] = {"what": a.control_doc.get(cname, cname) + f", recipe {rec}", "expected": 0}
     bound = a.bound_note
+    stages = (f"{L} output register stages" if a.oracle_kind == "ret" else
+              f"one fixed input register stage plus {L - 1} output register stage{'s' if L > 2 else ''} (only the latter retimed)")
     instruction = f"""# Pipeline a Tiny Tapeout design to run at {P:g} ns: `{top}`
 
 You own the implementation of a Tiny Tapeout user design (one 1x1 tile, SKY130A, `sky130_fd_sc_hd`, LibreLane
@@ -63,7 +65,8 @@ of its inputs -- `ui_in`, `uio_in`, `ena` and `rst_n` -- delayed by L clock cycl
 {L}. That is, after reset and a short warm-up, `uo_out`, `uio_out` and `uio_oe` at every cycle t must equal what
 the original produces at cycle t - L. Reset is part of the input stream (it is delayed like the others). The
 grader checks this with random simulations (20,000 cycles, also with repeated resets) of your RTL and of the
-final gate-level netlist; X counts as a mismatch.
+final gate-level netlist. Every output bit the original drives to 0 or 1 must match (an X from your design
+there is a mismatch); bits the original itself leaves X are not compared.
 
 ## The design and its constraints
 - Top module `{top}` with the standard Tiny Tapeout ports; it must keep that name and those ports.
@@ -143,15 +146,14 @@ logic, inserting and balancing pipeline registers, and then closing the layout w
 6. re-times `final/nl` + `final/spef` with `tests/hidden/ref.sdc` (= public `reference.sdc`) at 9 corners;
 7. runs the latency miter at the kept L on the final gate-level netlist (sky130 functional models, unit delays,
    200 ns half-period so unit delays settle).""",
-        "oracle_doc": f"""The oracle is generated, not hand-written: `make_oracle.py` wraps the original top in {L} output register
-stages and lets ABC retime them into the logic (`dfflegalize` to plain DFFs first so synchronous-reset/enable
+        "oracle_doc": f"""The oracle is generated, not hand-written: `make_oracle.py` wraps the original top in {stages}
+and lets ABC retime them into the logic (`dfflegalize` to plain DFFs first so synchronous-reset/enable
 flops can move; asynchronous-reset flops stay put). The result is latency-{L} equivalent by construction. It is
 combined with recipe **{a.oracle_recipe}** ({recipes.DOC[a.oracle_recipe]}). The controls show that the obvious
-alternatives fail: the unchanged design (nop) fails setup, and the naive pipeline (register all inputs and
-outputs, no retiming) fails setup by about 2 ns even with the same recipe.""",
-        "oracle_what": f"retimed RTL `src/pipe.v` (latency {L}) + recipe {a.oracle_recipe}",
-        "limitations": """- Equivalence is checked by random simulation (hidden seeds, 20,000 RTL cycles, 4,000 gate-level cycles), not
-  formally. The original's reset is asynchronous, so the miter also exercises repeated resets.
-- The oracle's slack is small (about +0.1 ns): it shows feasibility, not a comfortable margin.
+alternatives fail: the unchanged design (nop) fails setup, and {a.controls_note}.""",
+        "oracle_what": f"retimed RTL `src/pipe.v` (latency {L}{', fixed input stage' if a.oracle_kind == 'iret' else ''}) + recipe {a.oracle_recipe}",
+        "limitations": f"""- Equivalence is checked by random simulation (hidden seeds, 20,000 RTL cycles, 4,000 gate-level cycles), not
+  formally. {a.reset_note}
+- {a.slack_note}
 - KLayout DRC is off, as in Tiny Tapeout's own hardening config; fanout violations are not graded.""",
     }

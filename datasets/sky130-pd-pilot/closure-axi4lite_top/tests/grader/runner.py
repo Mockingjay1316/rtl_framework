@@ -56,6 +56,14 @@ def junit(path):
     return {"n": len(cases), "fail": bad}
 
 
+def cocotb_path(test_dir):
+    """PATH for a TT test dir: the image's cocotb 2.x for testbenches written for it (their Makefile sets
+    COCOTB_TEST_MODULES, the 2.0 name), cocotb 1.9 for the older TT template (MODULE)."""
+    mk = open(os.path.join(test_dir, "Makefile")).read() if os.path.exists(os.path.join(test_dir, "Makefile")) else ""
+    base = os.environ["PATH"].replace(COCOTB19 + ":", "")
+    return base if "COCOTB_TEST_MODULES" in mk else f"{COCOTB19}:{base}"
+
+
 def gl_cocotb(design_dir, tests, pnl, workdir, user=None, timeout=1800):
     """Run each cocotb test dir (relative to design_dir, e.g. "test" or "test/a") with GATES=yes against pnl.
 
@@ -73,8 +81,7 @@ def gl_cocotb(design_dir, tests, pnl, workdir, user=None, timeout=1800):
     for t in tests:
         td = os.path.join(workdir, t)
         run_as(["make", "SIM=icarus", "GATES=yes"], td, user=user, timeout=timeout,
-               env={"PATH": f"{COCOTB19}:{os.environ['PATH']}", "PDK_ROOT": PDK_ROOT},
-               log=os.path.join(td, "make_gl.log"))
+               env={"PATH": cocotb_path(td), "PDK_ROOT": PDK_ROOT}, log=os.path.join(td, "make_gl.log"))
         res[t] = junit(os.path.join(td, "results.xml"))
     ok = all(v is not None and v["n"] > 0 and not v["fail"] for v in res.values())
     return res, ok

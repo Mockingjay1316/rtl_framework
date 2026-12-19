@@ -43,6 +43,14 @@ def main():
     p.add_argument("--oracle-recipe", required=True); p.add_argument("--control", dest="controls", action="append", default=[])
     p.add_argument("--bound-note", required=True); p.add_argument("--agent-timeout", type=int, default=1800)
     p.add_argument("--timeout-reason", default="RTL pipelining work plus flow iterations: 10 min of flow time + 20 min for RTL")
+    p.add_argument("--oracle-kind", choices=["ret", "iret"], default="ret",
+                   help="ret: L output stages retimed; iret: one fixed input stage + L-1 retimed stages")
+    p.add_argument("--controls-note", default="the naive pipeline (register all inputs and outputs, no retiming) fails "
+                   "setup by about 2 ns even with the same recipe")
+    p.add_argument("--slack-note", default="The oracle's slack is small (about +0.1 ns): it shows feasibility, not a "
+                   "comfortable margin.")
+    p.add_argument("--reset-note", default="The original's reset is asynchronous, so the miter also exercises repeated "
+                   "resets.")
     m = sub.choices["compose"]
     m.add_argument("--instance", required=True); m.add_argument("--comp-a", required=True)
     m.add_argument("--comp-b", required=True); m.add_argument("--oracle", required=True)

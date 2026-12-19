@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Latency-L equivalence by random simulation (run inside the EDA image).
 
+Research version (exact compare, X included). The task grader uses adapter/grader/latency.py, which treats
+output bits the original leaves X/Z as don't-care and also checks gate-level netlists.
+
 The reference block is fed the inputs delayed by L clock cycles (a register chain on every input, rst_n and
 ena included); the candidate gets them directly. After a warm-up, every output must match on every cycle.
 For a candidate made by retiming L added register stages this holds exactly, whatever the block's internal

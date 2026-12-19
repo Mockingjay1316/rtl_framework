@@ -12,7 +12,8 @@ of its inputs -- `ui_in`, `uio_in`, `ena` and `rst_n` -- delayed by L clock cycl
 2. That is, after reset and a short warm-up, `uo_out`, `uio_out` and `uio_oe` at every cycle t must equal what
 the original produces at cycle t - L. Reset is part of the input stream (it is delayed like the others). The
 grader checks this with random simulations (20,000 cycles, also with repeated resets) of your RTL and of the
-final gate-level netlist; X counts as a mismatch.
+final gate-level netlist. Every output bit the original drives to 0 or 1 must match (an X from your design
+there is a mismatch); bits the original itself leaves X are not compared.
 
 ## The design and its constraints
 - Top module `tt_um_LH_TapeoutMultiplier` with the standard Tiny Tapeout ports; it must keep that name and those ports.

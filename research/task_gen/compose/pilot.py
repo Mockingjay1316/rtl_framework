@@ -24,7 +24,7 @@ def junit(path):
 
 
 def run_tests(inst_dir, cpuset, gates=False, timeout=900):
-    cmd = ("export PATH=/opt/cocotb19/bin:$PATH; for t in a b fifo; do (cd test/$t && rm -rf sim_build results.xml && "
+    cmd = ("for t in a b fifo; do (cd test/$t && rm -rf sim_build results.xml && if grep -q COCOTB_TEST_MODULES Makefile; then :; else export PATH=/opt/cocotb19/bin:$PATH; fi && "
            f"timeout {timeout} make SIM=icarus {'GATES=yes' if gates else ''} > make_{'gl' if gates else 'rtl'}.log 2>&1); done")
     subprocess.run(["docker", "run", "--rm", "--network", "none", f"--cpuset-cpus={cpuset}",
                     "--user", f"{os.getuid()}:{os.getgid()}", "-e", "HOME=/tmp", "-v", f"{inst_dir}:/d", "-w", "/d",

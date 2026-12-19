@@ -180,6 +180,9 @@ def main():
         chosen_L = res.get("L")
         if chosen_L is not None:
             info["latency_cycles"] = chosen_L
+            last = (res.get("tried") or [{}])[-1].get("runs") or []
+            info["rtl_ref_x_bits"] = sum(r.get("ref_x_bits") or 0 for r in last)
+            info["rtl_checked_bits"] = sum(r.get("checked_bits") or 0 for r in last)
         if not items["functional"]:
             rep["notes"].append("functional check failed; the flow was not run")
             return finish()
@@ -250,6 +253,9 @@ def main():
                               gl.get("timeout_sec", 1800), a.out)
         rep["gl"] = res
         items["gl_tests"] = bool(res.get("ok"))
+        for k in ("mismatches", "ref_x_bits", "checked_bits"):
+            if isinstance(res.get(k), int):
+                info[f"gl_{k}"] = res[k]
     return finish()
 
 

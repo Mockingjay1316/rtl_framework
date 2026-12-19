@@ -128,16 +128,16 @@ or all at once with `python3 adapter/validate.py datasets/sky130-pd-pilot/compos
 
 ## Recorded results
 <!-- validation:begin (written by adapter/validate.py) -->
-Validated 2026-12-19T10:08:00 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
+Validated 2026-12-19T11:01:49 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
 `rtlbench/sky130-eda:3.0.17-r1` = `sha256:cac6bb168f93`. Raw records: `validation.json`; Harbor jobs under `jobs/validate/`
 (not committed).
 
 | run | expected | reward | failing items | ref setup WS (ns) | ref hold WS (ns) | ref slew/cap vio | flow (s) | verifier (s) |
 |---|---|---|---|---|---|---|---|---|
-| `oracle#1` | 1 | 1 | – | 4.0437 | 0.1064 | 0/0 | 87.9 | 420.2 |
-| `oracle#2` | 1 | 1 | – | 4.0437 | 0.1064 | 0/0 | 87.9 | 422.6 |
-| `nop` | 0 | 0 | hold, slew_cap | 3.4838 | -2.0481 | 269/0 | 78 | 363.2 |
-| `trap_r4` | 0 | 0 | setup, hold | -0.8446 | -3.3754 | 0/0 | 92.5 | 394.2 |
+| `oracle#1` | 1 | 1 | – | 4.0437 | 0.1064 | 0/0 | 91.7 | 428.7 |
+| `oracle#2` | 1 | 1 | – | 4.0437 | 0.1064 | 0/0 | 94.5 | 431.2 |
+| `nop` | 0 | 0 | hold, slew_cap | 3.4838 | -2.0481 | 269/0 | 81 | 368.5 |
+| `trap_r4` | 0 | 0 | setup, hold | -0.8446 | -3.3754 | 0/0 | 96.9 | 403 |
 
 Reproducibility: the two oracle runs give **identical** values for every reward key except wall times.
 

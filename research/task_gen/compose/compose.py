@@ -54,7 +54,7 @@ def prefix_block(src_dir, dst_dir, prefix, verilog_files):
     texts = {f: open(f, errors="replace").read() for f in hdl_files(dst_dir)}
     names, macros = set(), set()
     for t in texts.values():
-        t_nc = re.sub(r"//.*|/\*.*?\*/", "", t, flags=re.S)
+        t_nc = re.sub(r"//[^\n]*", "", re.sub(r"/\*.*?\*/", "", t, flags=re.S))
         names |= set(re.findall(r"^\s*(?:module|macromodule|interface|package)\s+(?:automatic\s+)?(\w+)", t_nc, re.M))
         macros |= set(re.findall(r"`define\s+(\w+)", t_nc))
     if not names:
@@ -292,9 +292,17 @@ endif
 
 VERILOG_SOURCES += $(PWD)/tb.v
 TOPLEVEL = tb
-MODULE = test
+{module_var} = test
 include $(shell cocotb-config --makefiles)/Makefile.sim
 """
+
+
+def module_var(test_dir):
+    """Keep the cocotb generation the block's testbench was written for: TT's newer template (cocotb 2.x) names
+    the test module COCOTB_TEST_MODULES, the older one (cocotb 1.x) MODULE. Test runners pick the cocotb install
+    from this name (cocotb 2.x in the image's venv, 1.9 in /opt/cocotb19)."""
+    mk = open(os.path.join(test_dir, "Makefile")).read()
+    return "COCOTB_TEST_MODULES" if re.search(r"^\s*COCOTB_TEST_MODULES\s*[:?]?=", mk, re.M) else "MODULE"
 
 
 def die_for(area_um2, util=0.40):
@@ -352,12 +360,15 @@ def main():
                             ignore=shutil.ignore_patterns("sim_build", "results.xml", "*.vcd", "*.fst", "__pycache__"))
             tbt = open(os.path.join(td, "tb.v")).read()
             open(os.path.join(td, "tb.v"), "w").write(rewire_tb(tbt, top_old, name, side))
-            open(os.path.join(td, "Makefile"), "w").write(MAKEFILE.format(sources=" ".join(srcs), incs=incs))
+            mv = module_var(td)
+            open(os.path.join(td, "Makefile"), "w").write(MAKEFILE.format(sources=" ".join(srcs), incs=incs,
+                                                                          module_var=mv))
         fd = os.path.join(out, "test", "fifo"); os.makedirs(fd)
         ft = FIFO_TB.format(top=name)
         open(os.path.join(fd, "tb.v"), "w").write(gl_power_wires(ft, ft.index(name + " user_project")))
         open(os.path.join(fd, "test.py"), "w").write(FIFO_TEST)
-        open(os.path.join(fd, "Makefile"), "w").write(MAKEFILE.format(sources=" ".join(srcs), incs=incs))
+        open(os.path.join(fd, "Makefile"), "w").write(MAKEFILE.format(sources=" ".join(srcs), incs=incs,
+                                                                      module_var="MODULE"))
     except Reject as e:
         print(json.dumps({"ok": False, "reason": str(e)})); return 2
     spec = (f"`{name}` integrates two blocks. Block A ({ta}) runs on `clk_a` at {pa:g} ns. Block B ({tb}) runs on "

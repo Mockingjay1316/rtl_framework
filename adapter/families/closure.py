@@ -81,7 +81,7 @@ The grader copies your `config.json` into a fresh copy of the design, runs the f
 """
     rubric = [("config_ok", "`config.json` follows the rules (only flow-tuning keys changed, no file paths)")] + \
         texts.RUBRIC_PHYS + texts.RUBRIC_STA + \
-        [("gl_tests", "the final gate-level netlist (sky130 functional cell models, unit delays) matches the original RTL on every cycle of a 4,000-cycle random simulation (hidden seed), X included")]
+        [("gl_tests", "the final gate-level netlist (sky130 functional cell models, unit delays) matches the original RTL on every cycle of a 4,000-cycle random simulation (hidden seed): every output bit the original drives to 0/1 must match; bits the original leaves X are don't-care")]
     return {
         "name": name, "family": "closure", "title": f"closure-{short}: close signoff on `{top}` by flow configuration",
         "description": f"Make the Tiny Tapeout tile {top} pass SKY130 signoff by changing LibreLane flow-tuning settings only.",
@@ -122,8 +122,9 @@ causes it, and pick the right knobs, rather than whether it can change the desig
 5. re-times `final/nl` + `final/spef/{{nom,min,max}}` with `tests/hidden/ref.sdc` (= the public
    `reference.sdc`) at all 9 corners (`grader/ref_sta.py`);
 6. simulates the final netlist (`final/nl/{top}.nl.v`, sky130 functional models, unit delays) against the
-   original RTL for 4,000 cycles of random inputs and checks every output on every cycle
-   (`grader/latency.py`, latency 0).""",
+   original RTL for 4,000 cycles of random inputs and checks every output bit on every cycle where the
+   original drives 0/1 (`grader/latency.py`, latency 0; bits the original leaves X are don't-care, and their
+   count is reported as `gl_ref_x_bits`).""",
         "oracle_doc": f"""The oracle is {oracle_doc} applied to the starting config:
 `solution/oracle/config.json`. It was found by the failure classification, which ran the default config, four
 density perturbations, recipes R1/R3/R4/R5 and random configs on this design. Controls show that the task is not

@@ -137,20 +137,20 @@ or all at once with `python3 adapter/validate.py datasets/sky130-pd-pilot/pipeli
 
 ## Recorded results
 <!-- validation:begin (written by adapter/validate.py) -->
-Validated 2026-12-19T10:08:00 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
+Validated 2026-12-19T11:01:49 on aarch64 spark-aa4d with Harbor 0.29.0 (`adapter/validate.py`); base image
 `rtlbench/sky130-eda:3.0.17-r1` = `sha256:cac6bb168f93`. Raw records: `validation.json`; Harbor jobs under `jobs/validate/`
 (not committed).
 
 | run | expected | reward | failing items | ref setup WS (ns) | ref hold WS (ns) | ref slew/cap vio | flow (s) | verifier (s) |
 |---|---|---|---|---|---|---|---|---|
-| `oracle#1` | 1 | 1 | – | 0.1102 | 0.11 | 0/0 | 56.5 | 62.1 |
-| `oracle#2` | 1 | 1 | – | 0.1102 | 0.11 | 0/0 | 56.6 | 62.2 |
-| `nop` | 0 | 0 | setup, slew_cap | -5.1597 | 3.3682 | 44/0 | 44.9 | 48.1 |
-| `naive2` | 0 | 0 | setup | -2.235 | 0.2195 | 0/0 | 62.1 | 66.2 |
+| `oracle#1` | 1 | 1 | – | 0.1102 | 0.11 | 0/0 | 58.9 | 66.5 |
+| `oracle#2` | 1 | 1 | – | 0.1102 | 0.11 | 0/0 | 59.2 | 66.1 |
+| `nop` | 0 | 0 | setup, slew_cap | -5.1597 | 3.3682 | 44/0 | 48 | 52 |
+| `naive2` | 0 | 0 | setup | -2.235 | 0.2195 | 0/0 | 63.7 | 68.9 |
 
 Reproducibility: the two oracle runs give **identical** values for every reward key except wall times.
 
-Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 12, `flow_hold_ws_ns` = 0.11, `flow_setup_ws_ns` = 0.1102, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `instance_count` = 3801, `latency_cycles` = 2, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0021, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.11, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 0.1102, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `stdcell_area_um2` = 6438.68
+Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 12, `flow_hold_ws_ns` = 0.11, `flow_setup_ws_ns` = 0.1102, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `gl_checked_bits` = 95736, `gl_mismatches` = 0, `gl_ref_x_bits` = 0, `instance_count` = 3801, `latency_cycles` = 2, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0021, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.11, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 0.1102, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `rtl_checked_bits` = 959472, `rtl_ref_x_bits` = 0, `stdcell_area_um2` = 6438.68
 
 All runs as expected: **yes**.
 <!-- validation:end -->

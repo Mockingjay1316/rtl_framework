@@ -62,12 +62,12 @@
   "runs": [
    {
     "cycles": 20000,
-    "seed": 600704971,
+    "seed": 258319532,
     "reset_every": 0
    },
    {
     "cycles": 20000,
-    "seed": 95501292,
+    "seed": 195337260,
     "reset_every": 1000
    }
   ]
@@ -76,7 +76,7 @@
   "kind": "latency",
   "run": {
    "cycles": 4000,
-   "seed": 457068846,
+   "seed": 814783310,
    "reset_every": 0
   },
   "timeout_sec": 1200
