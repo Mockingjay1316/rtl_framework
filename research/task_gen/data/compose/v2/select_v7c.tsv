@@ -1,0 +1,15 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Richard28277_Richard28277	VALID	oracle_R4	78.1	4.5274	True	setup 2.4538 hold -0.5691 slew 0	ttsky25a__tt_um_Richard28277	tt08__tt_um_Richard28277	20.0	20.0
+cx_bennett_mill_Sumedh350_do	no-oracle		104.0	-0.2882	True	setup -7.7075 hold -3.1294 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	ttsky26e__tt_um_Sumedh350_dot4	20.0	20.0
+cx_crissag53_cp_sar_fms	VALID	oracle_R4	78.6	8.946	True	setup 6.9464 hold -1.9276 slew 0	ttsky26d__tt_um_crissag53_cpu4	ttsky26a__tt_um_sar_fms	20.0	20.0
+cx_d_monteiro_tc503_countd	VALID	oracle_R4	101.3	7.3644	False	setup -0.0567 hold -3.281 slew 0	ttsky26a__tt_um_d_monteiro	ttsky25a__tt_um_tc503_countdown_timer	20.0	20.0
+cx_haydenevans_digit_serial	no-oracle		109.7	1.3356	False	setup -0.6416 hold -1.9803 slew 0	ttsky26c__tt_um_haydenevans_top	ttsky26b__tt_um_digit_serial_divider	20.0	20.0
+cx_htfab_checke_keszocze_ssm	VALID	oracle_R4	82.4	3.6237	True	setup 1.72 hold -1.8318 slew 0	ttcad25a__tt_um_htfab_checkers	ttcad25a__tt_um_keszocze_ssmcl	20.0	20.0
+cx_lfsr_stevej_willwhang	VALID	oracle_R4	78.0	6.1561	True	setup 3.1555 hold -3.0864 slew 0	tt09__tt_um_lfsr_stevej	ttsky25b__tt_um_willwhang	20.0	20.0
+cx_mcap_rx_uart_cejmu	VALID	oracle_R4	147.0	32.8166	True	setup 30.3726 hold -2.3835 slew 0	ttsky26e__tt_um_mcap_rx_uart	tt08__tt_um_cejmu	69.45	83.33
+cx_nityashah181_jonathanbyte	VALID	oracle_R4	105.2	5.4749	False	setup -0.0868 hold -2.8477 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky26b__tt_um_jonathanbytes_alu8_serial	20.0	20.0
+cx_phaneeswar20_chiuhanhui_b	VALID	oracle_R4	76.3	6.3918	True	setup -0.3817 hold -1.8017 slew 0	ttsky26e__tt_um_phaneeswar2006_prog	ttsky26d__tt_um_chiuhanhui_bit_clock	20.0	20.0
+cx_program_coun_ieee_pwd	VALID	oracle_R4	58.2	11.0931	True	setup 9.5426 hold -0.0743 slew 0	ttsky25a__tt_um_program_counter_top_level	ttsky26b__tt_um_ieee_pwd	20.0	20.0
+cx_rebeccargb_h_MichaelBell	no-oracle		220.6	3.4005	False	setup None hold None slew None	ttsky26c__tt_um_rebeccargb_hardware_utf8	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_rohan_j_r_ad_tmkong_rgb_m	VALID	oracle_R4	93.7	6.4765	True	setup 6.0821 hold -3.0619 slew 0	ttsky26e__tt_um_rohan_j_r_adaptive_adder	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_siameee_alu_lif_sfiguerr	no-oracle		100.6	-1.8953	False	setup -2.6037 hold -0.2985 slew 0	ttsky26d__tt_um_siameee_alu	tt09__tt_um_lif_sfiguerr	20.0	20.0

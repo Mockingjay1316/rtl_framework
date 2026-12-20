@@ -532,9 +532,18 @@ by itself (`pairs_v5a_fix.tsv`), the pair passes stage 1 and misses the referenc
 |---|---|---|---|---|---|
 | v6a (amd64) | 18 | 18 | 15 | 0 | 15, all validate (on arm64) |
 | v6b | 18 | 18 | 10 | 1 (bennett_miller + factory_test) | 11, all validate |
-| v6c (amd64) | 17 | | | | (running) |
+| v6c (amd64) | 17 | 17 | 11 | 1 (rte_sine_synth + rebeccargb_styler; R7 run locally) | 12 (validating) |
 
-**Eighth round (v7, 50 pairs)**: seed 20261225, offset 19, same pool; chunks v7a/v7b/v7c (running, `queue_v7.sh`).
+**Eighth round (v7, 50 pairs)**: seed 20261225, offset 19, same pool; chunks v7a/v7b/v7c (`queue_v7.sh`).
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
+|---|---|---|---|---|---|
+| v7a | 18 | 18 | 12 | 0 | 12, all validate |
+| v7b | 18 | | | | (stage 2 running) |
+| v7c | 14 | 14 | 10 | 0 | 10, all validate |
+
+**Ninth round (v8, 53 pairs)**: seed 20261226, offset 23, same pool; v8a and v8b locally (`queue_v8.sh`), v8c on
+the amd64 host (`remote_v8c.sh`); running.
 
 **Gaps.**
 

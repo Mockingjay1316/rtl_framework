@@ -38,6 +38,10 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v6a/select_v6a.tsv  # chunk v6a (run on amd64): 15 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v6b/select_v6b.tsv  # chunk v6b: 10 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v6b/select_v6b_r7.tsv  # v6b R7 pass: 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v6c/select_v6c.tsv  # chunk v6c (run on amd64): 11 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v6c/select_v6c_r7.tsv  # v6c R7 pass (run locally): 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v7a/select_v7a.tsv  # chunk v7a: 12 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v7c/select_v7c.tsv  # chunk v7c: 10 tasks
 # R7 pass (oracle + R7 where oracle + R4 failed on hold only; research/task_gen/compose/r7_cands.py):
 #   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_v1c_r7.tsv  # 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2b/select_v2b_r7.tsv $SRC/compose/remote_v2c/select_v2c_r7.tsv \
