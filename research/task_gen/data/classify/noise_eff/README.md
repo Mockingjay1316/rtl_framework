@@ -21,6 +21,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampR1_*` | stochastic_integrator_tt9_CL123abc (63%), tiny_hardware_authentication_engine (72%), flex_mac (62%), vga_clock (61%): first classification | t+1..t+4 |
 | `clampC_*` | akim_tinydma (65%), digit_serial_divider (66%), lmdp0411_motor_ctrl (75%), rvce_uart_crc_cmd (65%): round 2; chidam_secengine (80%), demoscenettsky (67%): round 3, before their tasks were made | t+1..t+4 |
 | `noiseX_*` | simonsays, tc503_countdown_timer, top_axis_uart, bch_code_15_7_2, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey, haydenevans_top | n+3, n+4 |
+| `clampC2_*` | present (75%): round 3, before its task was made | t+1..t+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 
 (percentages: the target global placement raised the density to.) Each `*_flows.jsonl` line is one flow's signoff

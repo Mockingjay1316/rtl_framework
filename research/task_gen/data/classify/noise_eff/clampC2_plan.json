@@ -1,0 +1,18 @@
+{
+ "ttsky26a__tt_um_present": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2573.0",
+  "tiles": "1x2",
+  "default": "fail:slew,cap",
+  "default_setup": 6.642159010809021,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 75
+ }
+}

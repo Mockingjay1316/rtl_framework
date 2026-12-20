@@ -55,6 +55,8 @@ failed that check at validation.
 | closure-sjsu_vga_music | 20 ns | R1 | every repair recipe | slew (2 nets) |
 | closure-melody_generator_jlanordhal | 20 ns | SD4 | SD4, R1, R5, R6, D4R1, D4R4 | slew (9 nets) |
 | closure-bch_code_15_7_2 | 20 ns | R6 | R6, D4R4 | slew (4 nets); flows take 11-15 min |
+| closure-chidam_secengine | 20 ns | D4R4 | D4R4 | slew (54 nets) and cap; perturbations clamped (80%), t+1..t+4 fail |
+| closure-demoscenettsky | 20 ns | D4R4 | D4R4 | slew (26 nets); perturbations clamped (67%), t+1..t+4 fail |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
