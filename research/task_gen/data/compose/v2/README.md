@@ -50,4 +50,13 @@ rongbin99_happyredmapleleaf + rte_sine_synth, rerun alone after the `compose.py`
 (`local_compose.sh pairs_v5a_fix.tsv cx_v5a_fix 0-19 "0-19 0-19"`, then `local_rx.sh R7`). v6 (53 pairs): v6a on amd64
 CPUs 0-3 (`remote_v6a.sh`), v6b locally on 16-19 (`queue_v6.sh`), v6c on amd64 0-3 after v6a (`remote_v6c.sh`). v6a's dir was copied back for selection and task generation.
 v7 (50 pairs, `pairs_v7.tsv`, seed 20261225, offset 19, same exclusions plus `pairs_v6.tsv`): v7a on 16-19, v7b on 0-3, v7c on
-4-7 (`queue_v7.sh`).
+4-7 (`queue_v7.sh`). v6c's dir was copied back from amd64 like v6a's.
+v8 (53 pairs, `pairs_v8.tsv`, seed 20261226, offset 23, same exclusions plus `pairs_v7.tsv`; command below): v8a locally on
+0-3 after v7b, v8b locally on 16-19 with flows on 16-19 and 4-7 (`queue_v8.sh`), v8c on amd64 CPUs 4-7 (`remote_v8c.sh`).
+
+    pairs.py --pool pool_v2.txt --seed 20261226 --offset 23 \
+      --exclude-pairs ../pairs_v0.tsv ../v1/pairs_v1.tsv pairs_smoke.tsv pairs_v2.tsv pairs_v3.tsv pairs_v4.tsv \
+        pairs_v5.tsv pairs_v6.tsv pairs_v7.tsv \
+      --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng \
+      --out pairs_v8.tsv   # then split 1-18, 19-36, 37-53 into pairs_v8a/b/c.tsv
+

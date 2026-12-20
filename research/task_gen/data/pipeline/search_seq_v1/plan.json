@@ -8,6 +8,15 @@
   "naive2_bound": -0.0158,
   "naive_fails_bound": true
  },
+ "malex1269_rana_dorada": {
+  "period": 9.5,
+  "oracle_variant": "iret3",
+  "L": 3,
+  "orig_bound": -1.544,
+  "oracle_bound": 1.1027,
+  "naive2_bound": 0.0234,
+  "naive_fails_bound": true
+ },
  "parakeet": {
   "period": 12.5,
   "oracle_variant": "ret2",
@@ -15,6 +24,15 @@
   "orig_bound": -0.8415,
   "oracle_bound": 2.9194,
   "naive2_bound": 0.1874,
+  "naive_fails_bound": true
+ },
+ "peterm_weebiano": {
+  "period": 13.0,
+  "oracle_variant": "ret3",
+  "L": 3,
+  "orig_bound": -0.9097,
+  "oracle_bound": 1.8359,
+  "naive2_bound": 0.2897,
   "naive_fails_bound": true
  },
  "rebeccargb_intercal_alu": {
@@ -36,21 +54,21 @@
   "naive_fails_bound": true
  },
  "strasti": {
-  "period": 5.5,
+  "period": 6.0,
   "oracle_variant": "ret2",
   "L": 2,
-  "orig_bound": -0.7645,
-  "oracle_bound": 1.5423,
-  "naive2_bound": -0.0625,
+  "orig_bound": -0.3646,
+  "oracle_bound": 1.9423,
+  "naive2_bound": 0.0398,
   "naive_fails_bound": true
  },
  "sumedh350_dot4": {
-  "period": 9.0,
+  "period": 10.0,
   "oracle_variant": "ret2",
   "L": 2,
-  "orig_bound": -1.2817,
-  "oracle_bound": 2.729,
-  "naive2_bound": -0.4967,
+  "orig_bound": -0.4827,
+  "oracle_bound": 3.529,
+  "naive2_bound": 0.0071,
   "naive_fails_bound": true
  },
  "udxs": {
@@ -78,6 +96,24 @@
   "orig_bound": -0.9429,
   "oracle_bound": 0.7781,
   "naive2_bound": 0.0466,
+  "naive_fails_bound": true
+ },
+ "int4_matrix_multiplier": {
+  "period": 6.5,
+  "oracle_variant": "iret3",
+  "L": 3,
+  "orig_bound": -0.5355,
+  "oracle_bound": 0.4634,
+  "naive2_bound": -0.2257,
+  "naive_fails_bound": true
+ },
+ "jonahsaunders_slsvga": {
+  "period": 12.5,
+  "oracle_variant": "iret3",
+  "L": 3,
+  "orig_bound": -1.2849,
+  "oracle_bound": 0.4839,
+  "naive2_bound": 0.019,
   "naive_fails_bound": true
  }
 }

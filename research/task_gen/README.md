@@ -777,6 +777,14 @@ Each task has two controls: naive2 with the oracle's recipe, and the oracle RTL 
 three validate (`adapter/build_batch4.sh r7`). The same rerun on the combinational alu_bns (8 ns) gives ret2 +
 D4R4 +1.30 ns against naive2 −2.09 ns: task `pipeline-alu_bns-8ns-l2` (`adapter/build_batch2.sh r7`), validated.
 
+**Flow round 8 (2026-12-20): a lower pick margin.** With the oracle-variant margin lowered from 1.0 to 0.3 ns,
+the pick adds two designs: int4_matrix_multiplier @ 6.5 ns and jonahsaunders_slsvga @ 12.5 ns (iret3 bounds +0.46
+and +0.48 ns; `plan.json` now lists them, `plan_before_r8.json` is the plan without them). All their variants pass
+the equivalence screen. Neither fits its tile, though. Of 42 flows (R1, R4, R7, SD4, D4R1, D4R4 on ret2, ret3 and
+iret3, and naive2 with R1, D4R1 and D4R4), 30 stop at global placement with utilization of 115–145% (GPL-0301) and
+11 in detailed placement (DPL-0036). The only completed flow (jonahsaunders ret2 + R1) misses setup by 3.99 ns.
+No task. The pipeline registers' area is what this search cannot add to a tile already near full.
+
 **Area.** Five of the 11 picks overflow the tile once registers are added. The pick step could screen for
 this from the synthesized area it already has.
 
