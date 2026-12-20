@@ -494,7 +494,7 @@ the command and exclusions); three local chunks of 18.
 |---|---|---|---|---|---|
 | v4a | 18 | 18 | 11 | 1 (Richard28277 + factory_test) | 12, all validate |
 | v4b | 18 | 18 | 10 | 1 (factory_test + cejmu) | 11, all validate |
-| v4c | 18 | | | | (running) |
+| v4c | 18 | 18 | 11 | 0 (no hold-only near miss) | 11, all validate |
 
 **Sixth round (v5, 54 pairs)**: seed 20261223, offset 13, same pool; chunks v5a/v5b/v5c (running).
 
