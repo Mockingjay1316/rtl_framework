@@ -87,9 +87,11 @@ offline; each rerun gave the recorded values exactly.
 | closure-spi_reg_bank | 20 ns | D4R4 | D4R4 (R3, R4, R7 out of memory) | slew (14 nets) |
 | closure-estjetm_multiface | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (7 nets) |
 | closure-samyak_krish_morse_codec | 20 ns | D4R4 | D4R4 | slew (10 nets); perturbations clamped (63%), t+1..t+4 fail |
+| closure-kennanlau_beam_steer | 20 ns | R6 | R6, D4R4 | slew (8 nets), 0.87 ns setup slack |
+| closure-charlieplex | 20 ns | R4 | R4, R5, R7, D4R4 | slew (35 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
 bit-cycles X), lcd_controller_Andres078 (a density perturbation passes), meriac_play_tune and
-rebeccargb_hardware_utf8 (duplicates), cycho (both passing netlists fail the gate-level screen), pranavUl_ascon_aead128 (R6 and R4 netlists fail it: uo_out goes X from cycle 643), quadpulse_pwm (noise: n+2 passes), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
+rebeccargb_hardware_utf8 (duplicates), cycho (both passing netlists fail the gate-level screen), pranavUl_ascon_aead128 (R6 and R4 netlists fail it: uo_out goes X from cycle 643), quadpulse_pwm (noise: n+2 passes), dma_multi_channel (R6 and R4 netlists fail the gate-level screen: uo_out X from cycle 17), tmartins_ro_trng_12x8 (ring oscillators built from sky130 cells in the RTL: no simulation reference), seeded_prng (every recipe passes: no clean control), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
 recipe passes, SD4 included; only the density perturbations fail).
