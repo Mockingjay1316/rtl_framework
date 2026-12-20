@@ -430,7 +430,7 @@ with R4, but fail the gate-level run of its cocotb tests (chunk D, v2a ×2). It 
 
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | Tasks |
 |---|---|---|---|---|
-| v3a | 21 | 15 | 13 | 13 (validating) |
+| v3a | 21 | 15 | 13 | 13, all validate |
 | v3b | 21 | 21 | 10 | 10, all validate |
 | v3c | 21 | 21 | 9 | 8, all validate (bennett_miller + approximate_mac skipped: no license) |
 

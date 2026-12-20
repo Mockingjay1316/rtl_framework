@@ -1,0 +1,16 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Sumedh350_do_alu_7bits	VALID	oracle_R4	133.1	0.7888	False	setup -1.0199 hold -1.6034 slew 0	ttsky26e__tt_um_Sumedh350_dot4	ttsky26b__tt_um_alu_7bits	20.0	20.0
+cx_alu_7bits_bartu_kripto	VALID	oracle_R4	126.4	4.1889	True	setup 0.9499 hold -2.9183 slew 0	ttsky26b__tt_um_alu_7bits	ttsky26b__tt_um_bartu_kripto	20.0	20.0
+cx_bartu_kripto_ev_motor_con	VALID	oracle_R4	122.5	4.0182	True	setup 0.9686 hold -2.7139 slew 0	ttsky26b__tt_um_bartu_kripto	ttsky25a__tt_um_ev_motor_control	20.0	20.0
+cx_cejmu_Lukasseirl	VALID	oracle_R4	164.9	31.7552	True	setup 29.7318 hold -1.7002 slew 0	tt08__tt_um_cejmu	ttsky25b__tt_um_Lukasseirl	83.33	1000000.0
+cx_chiuhanhui_b_strasti	VALID	oracle_R4	107.7	6.4839	True	setup 4.5156 hold -2.0031 slew 0	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky26a__tt_um_strasti	20.0	20.0
+cx_configurable_rebeccargb_s	no-oracle		213.9	None	False	setup None hold None slew None	ttsky26e__tt_um_configurable_pwm	ttsky25a__tt_um_rebeccargb_styler	100.0	20.0
+cx_dpmu_Electom_cla	VALID	oracle_R4	69.8	3.1871	True	setup 3.1856 hold -0.8636 slew 0	ttcad25a__tt_um_dpmu	tt08__tt_um_Electom_cla_4bits	20.0	20.0
+cx_jadonk_boris_lif_sfiguerr	VALID	oracle_R4	143.2	10.8545	True	setup 6.8824 hold -1.7819 slew 0	ttsky26d__tt_um_jadonk_boris_minsky	tt09__tt_um_lif_sfiguerr	40.0	20.0
+cx_javibajocero_so_reire_log	VALID	oracle_R4	121.8	8.5895	True	setup 3.7696 hold -2.893 slew 0	ttsky25a__tt_um_javibajocero_top	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_mcap_rx_uart_ross_systoli	no-oracle		194.4	6.4132	True	setup -1.5525 hold -4.4787 slew 0	ttsky26e__tt_um_mcap_rx_uart	ttsky26b__tt_um_ross_systolic	69.45	20.0
+cx_program_coun_jadonk_boris	VALID	oracle_R4	172.1	9.9194	True	setup -2.2203 hold -1.6211 slew 0	ttsky25a__tt_um_program_counter_top_level	ttsky26d__tt_um_jadonk_boris_minsky	20.0	40.0
+cx_rebeccargb_s_dpmu	VALID	oracle_R4	182.4	0.1507	False	setup -0.4922 hold -0.3515 slew 0	ttsky25a__tt_um_rebeccargb_styler	ttcad25a__tt_um_dpmu	20.0	20.0
+cx_rtfce_mcap_rx_uart	VALID	oracle_R4	152.1	7.0864	True	setup 3.3727 hold -2.27 slew 0	ttsky26c__tt_um_rtfce	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_strasti_willwhang	VALID	oracle_R4	108.5	7.4883	True	setup 4.2726 hold -3.2748 slew 0	ttsky26a__tt_um_strasti	ttsky25b__tt_um_willwhang	20.0	20.0
+cx_willwhang_sar_fms	VALID	oracle_R4	102.6	8.1654	True	setup 3.2121 hold -0.4805 slew 0	ttsky25b__tt_um_willwhang	ttsky26a__tt_um_sar_fms	20.0	20.0
