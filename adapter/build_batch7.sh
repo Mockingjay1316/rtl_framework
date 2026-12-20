@@ -7,8 +7,9 @@
 # density perturbations all fail and where a library recipe passes is "tool-limited"; the controls are recipes that
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
-# usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod; default all). Re-running
-# regenerates a task with a new hidden seed, so name only the tasks to (re)build.
+# usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist; default all). Re-running
+# regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
+# overflow stage-B file (cls3B2) for designs that ran there.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC=${SRC:-/tmp/claude-1000/s/593711279443/scratchpad}
@@ -17,7 +18,7 @@ P=$SRC/tt_prep_r3
 D=research/task_gen/data/classify/cls3
 g() { python3 adapter/generate.py "$@" --out "$OUT"; }
 ORIGIN='This is the "tool-limited" class of the third classification round (`research/task_gen/README.md` §1, "Classification round 3"): the design meets setup with room to spare at its TT clock, four density perturbations of the starting config fail the same way, and a known recipe fixes it, so the'
-prov() { echo "- Classification round 3: \`$D/\` (\`stageA_flows.jsonl\`: default flows of the 237 designs; \`stageB_flows.jsonl\`: R1, R4, D4R4; \`stageC_flows.jsonl\`: R3, R5, SD4, D4R1, R6, R7 and the density perturbations n-2..n+2). Recipes that pass: $1.${2:+ $2}"; }
+prov() { echo "- Classification round 3: \`$D/\` (\`stageA_flows.jsonl\`: default flows of the 237 designs; \`${PB:-stageB}_flows.jsonl\`: R1, R4, D4R4; \`stageC_flows.jsonl\`: R3, R5, SD4, D4R1, R6, R7 and the density perturbations n-2..n+2). Recipes that pass: $1.${2:+ $2}"; }
 depr() { echo "The starting config sets the deprecated OpenLane 1 variable \`PL_TARGET_DENSITY\` ($1); LibreLane translates it and lets it override \`PL_TARGET_DENSITY_PCT\`, so the density perturbations moved that variable."; }
 ALL6="the starting config, four density perturbations and recipes R1, R3, R4, R5, R6, R7, SD4, D4R1 and D4R4"
 FOUND="It was found by the third classification round, which ran $ALL6 on this design."
@@ -52,4 +53,30 @@ t_ultra_tiny_cpu() { g closure --design $P/ttcad25a__tt_um_ultra_tiny_cpu --orac
   --oracle-note "$FOUND R4, R6 and R7 pass. R3 leaves 42 slew violations, R1 18, R5 4 and SD4 29; D4R1 and D4R4 stop in RepairDesignPostGPL at the 8 GiB memory cap, and the density perturbations leave 73-110." \
   --oracle-flow-sec 74.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod}"; do for u in $t; do "t_$u"; done; done
+# Not added: lcd_controller_Andres078 (a density perturbation, n+2, passes: noise).
+
+# AriaMitraGames, 20 ns
+t_aria_games() { g closure --design $P/ttsky25a__tt_um_AriaMitraGames --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (45 pins, by up to 0.41 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R1, R6 and SD4 leave 11 slew violations each, and the density perturbations 33-46." \
+  --oracle-flow-sec 68.0; }
+
+# tinytone, 20 ns (overflow stage B)
+t_tinytone() { local PB=stageB2; g closure --design $P/ttsky25b__tt_um_tinytone --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (108 pins, by up to 0.24 ns; weak 1x repair buffers drive 9 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R1 leaves 32 slew violations, R6 21 and SD4 7; the density perturbations leave 86-109." \
+  --oracle-flow-sec 70.0; }
+
+# mbist, 20 ns
+t_mbist() { g closure --design $P/ttsky25a__tt_um_mbist --oracle R4 --controls R1 R6 SD4 D4R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (36 pins, by up to 0.07 ns; weak 1x repair buffers drive 3 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass: the recipes that exclude 1x buffers. R1 leaves 101 slew violations, R6 60, SD4 53 and D4R1 28; the density perturbations leave 22-45." \
+  --oracle-flow-sec 77.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist}"; do for u in $t; do "t_$u"; done; done
