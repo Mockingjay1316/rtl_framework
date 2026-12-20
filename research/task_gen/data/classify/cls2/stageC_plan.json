@@ -61,5 +61,69 @@
   "stage_b_pass": [
    "D4R4"
   ]
+ },
+ "ttsky25b__tt_um_top_axis_uart": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1118.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.916261870088581,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_8_bit_cpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "839.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.52604300182554,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_alu_bns": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "578.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.5566747220750868,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
+ },
+ "ttsky26a__tt_um_d_monteiro": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "779.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.303577394037814,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
  }
 }

@@ -24,5 +24,18 @@ Notes:
 - comm_ic_bhavuk passes D4R4 in stage B with 45 unclocked register pins. Fixing that needs constraints, not flow
   settings, so it is not a closure task (the filter that skips such designs was added after it ran).
 
-Tasks so far (`adapter/build_batch6.sh`): `closure-nicklausthompson_skyking`, `closure-uart_mvm`,
-`closure-customalu`, all "tool-limited" (R4 passes; R1, R6, SD4 and the density perturbations fail).
+Tasks so far (`adapter/build_batch6.sh`), all "tool-limited" (a library recipe passes, the density
+perturbations fail):
+
+| Task | Oracle | Also passes | Controls (fail) | Note |
+|---|---|---|---|---|
+| `closure-nicklausthompson_skyking` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | weak-buffer slew |
+| `closure-uart_mvm` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | weak-buffer slew |
+| `closure-customalu` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4 | weak-buffer slew; R5 runs out of memory |
+| `closure-8_bit_cpu` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | slew from logic cells and weak buffers |
+| `closure-voting_machine` | SD4 | D4R1, D4R4 | R4, R1, R5 | every repair recipe on AREA 0 synthesis runs out of memory (7 GiB in post-placement repair) |
+| `closure-top_axis_uart` | SD4 | R5, R7, D4R4 | R4, R6, R1, D4R1 | R4 is 4 slew violations short; R7 (R4 + post-GRT resizer timing) passes |
+| `closure-alu_bns` | SD4 | R1, R6, D4R1, D4R4 | R4, R7, R5 | setup on input-to-output paths; the 1x-buffer exclusion costs them 0.03 ns |
+| `closure-d_monteiro` | R1 | R6, D4R4 | R4, R7, SD4, D4R1 | the 1x-buffer exclusion leaves 3 slew violations; R5 runs out of memory |
+
+The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).

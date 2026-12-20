@@ -224,7 +224,17 @@ uart_mvm and customalu, as do R3, R7, D4R1 and D4R4 (and R5 on uart_mvm). R1, R6
 perturbations fail. The three are tool-limited and become `closure-nicklausthompson_skyking`,
 `closure-uart_mvm` and `closure-customalu`; all validate, with controls R1, R6 and SD4 (and R5 on SkyKing).
 Their default flows fail the same way as the first round's tool-limited designs: 8–18 slew nets driven by
-weak 1x repair buffers. So the second round adds more of a kind already in the dataset rather than a new kind.
+weak 1x repair buffers. So these three add more of a kind already in the dataset rather than a new kind.
+
+Five more (`data/classify/cls2/README.md` has the table) are fixed by different recipes, all validated:
+- voting_machine passes with DELAY 4 synthesis alone (SD4). Every repair recipe on the starting AREA 0
+  synthesis runs out of memory in post-placement repair (7 GiB, against 0.3 GiB after DELAY 4 synthesis).
+- top_axis_uart passes with SD4. R4 is 4 slew violations short; R7 (R4 + post-GRT resizer timing) passes.
+- alu_bns misses setup on input-to-output paths. SD4, R1 and R6 pass, while the 1x-buffer exclusion
+  (R3/R4/R7) costs those paths 0.03 ns.
+- d_monteiro passes with R1 and R6 but not with R4/R7 (3 slew violations left).
+- 8_bit_cpu is tool-limited like the first three.
+The oracle is the passing recipe with the fewest changes (SD4 before the ten-variable repair recipes).
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets
