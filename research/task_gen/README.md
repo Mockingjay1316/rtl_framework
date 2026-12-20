@@ -291,6 +291,12 @@ ns of setup slack into -0.6 to -1.0 ns). ultra_tiny_cpu was dropped at validatio
 `uo_out` from cycle 12 where the RTL drives 0. Two other stage-C designs repeat a round-2 project on another
 shuttle, which the draw did not exclude; `round2.py` now skips such designs (`skip.txt`, 22 of the 237).
 
+**Gate-level screen (`classify/gl_screen.py`).** Three designs reached validation with an oracle netlist that fails
+the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny_cpu); stage C does not simulate.
+`gl_screen.py` runs the grader's own check (`latency.check_gl`, L = 0, 4,000 cycles) on a finished flow's netlist
+with three seeds. On those three it fails with the mismatch counts validation saw (3,991, 1,983 and 3,189), and on
+two validated tasks it passes. It now runs on each oracle flow before its task is generated.
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is
