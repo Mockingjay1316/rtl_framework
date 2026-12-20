@@ -218,5 +218,15 @@
   "identical": true,
   "differing_keys": []
  },
- "all_as_expected": true
+ "all_as_expected": true,
+ "cross_machine": {
+  "amd64": {
+   "machine": "x86_64 DESKTOP-PIOTE5I",
+   "date": "2026-12-20T01:48:13",
+   "base_image": "rtlbench/sky130-eda:3.0.17-r1 sha256:e27a1ea5eb8be682ecf6223899a5f4398cce1d45f4c0322ad6bd1dfef88a23cb",
+   "reward": 1,
+   "identical": true,
+   "differing_keys": {}
+  }
+ }
 }

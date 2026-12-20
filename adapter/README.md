@@ -77,7 +77,9 @@ values apart from wall times), nop = 0, every control = 0.
   `reward.json` for analysis.
 - **Re-run, don't trust:** the verifier rebuilds the design from its pristine copy, overlays only the editable
   files, and re-runs the whole flow. LibreLane results are bit-identical across runs and across arm64/amd64
-  (research/REPORT.md §3b), so this is reproducible.
+  (research/REPORT.md §3b), so this is reproducible. Of 187 tasks whose oracle was also graded on amd64
+  (`cross_arch.py`), every rubric item and reward matches; one (compose-d_monteiro-electom_cla_4bits) differs in
+  `power_total_w`, a measurement that is not graded, by 1e-7 relative.
 - **Reference constraints:** closure and pipelining tasks are graded with LibreLane's base.sdc values (public as
   `/opt/task/reference.sdc`); composite tasks with a hidden two-clock SDC written by construction.
 - **Anti-hacking:** separate verifier container; `/tests` root-only; untrusted inputs (flow, simulations) run

@@ -144,6 +144,8 @@ Reproducibility: the two oracle runs give **identical** values for every reward 
 Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 1, `flow_hold_ws_ns` = 0.1135, `flow_setup_ws_ns` = 6.8448, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `gl_failures` = 0, `gl_testcases` = 6, `instance_count` = 5214, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0023, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.1135, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 6.8448, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `stdcell_area_um2` = 1.082e+04
 
 All runs as expected: **yes**.
+
+Cross-machine check (amd64): the oracle on x86_64 DESKTOP-PIOTE5I (2026-12-20, image `sha256:e27a1ea5eb8b`) gave reward 1 and identical rubric items and values except power_total_w (not a rubric item; relative difference 1.0e-07).
 <!-- validation:end -->
 
 ## Known limitations
