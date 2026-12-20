@@ -60,8 +60,13 @@ perturbations fail):
 | `closure-nguyenhuuhenry_vga_project` | R4 | R6, R7 | R1, R3, R5, SD4 | the recipes without heuristic diodes pass |
 | `closure-mastensg_ttsky26a_demo` | R4 | R3, R6, R7, D4R4 | R1, SD4, D4R1 | weak-buffer slew |
 | `closure-william_pll` | SD4 | every recipe but R5 | R5 | easy |
+| `closure-bartu_kripto` | D4R4 | (none) | SD4, D4R1, R4, R7, R3 | only the combination passes; its DELAY 4 netlist passes the gate-level check |
+| `closure-leongamboa_opensilicon_submissionchapterlogo` | SD4 | D4R1, D4R4, R5 | R1, R4, R6, R7 | on AREA 0 synthesis the 1x-buffer exclusion trades slew for setup |
+| `closure-sumedh350_dot4` | D4R1 | D4R4 | SD4, R1, R6, R4 | also misses setup on input-to-register paths at the start; every AREA 0 repair recipe misses setup |
+| `closure-bennett_miller_4_bit_arc_angel_alu` | R4 | R3, R5, R7, D4R4 | R1, R6, SD4, D4R1 | the recipes that exclude 1x buffers pass |
 
-barrylee911 through lmdp0411 (eight) ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
+barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
+point at `stageB2_flows.jsonl`.
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
 

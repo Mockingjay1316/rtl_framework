@@ -923,5 +923,102 @@
   "tiles": "1x1",
   "default": "fail:slew",
   "default_setup": 7.576871788887977
+ },
+ "ttsky26c__tt_um_poket_animal": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "839.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.788066412210943
+ },
+ "ttsky26c__tt_um_rebeccargb_hardware_utf8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "1215.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 0.8810747936178606
+ },
+ "ttsky26c__tt_um_rowles_fedmodel": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "439.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.475505981382225
+ },
+ "ttsky26c__tt_um_rtfce": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "983.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.199921085345178
+ },
+ "ttsky26c__tt_um_smunigan_ipv4_filter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "834.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.8016258994610865
+ },
+ "ttsky26c__tt_um_x4ntha_nova": {
+  "period": 666,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1440.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 394.07434519876824
+ },
+ "ttsky26d__tt_um_crissag53_cpu4": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "756.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.397197175281683
+ },
+ "ttsky26d__tt_um_derrykervin_cardmcu_c0": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1331.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.79509534540094
  }
 }

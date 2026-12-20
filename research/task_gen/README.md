@@ -247,8 +247,9 @@ Five more validate: barrylee911_adc3542_ddr (D4R4 only, at 12.5 ns; it also miss
 repair recipes on AREA 0 synthesis stop at the 8 GB cap), rsa_simple and chiuhanhui_bit_clock (R4), and
 ucl_display and chickenwhisperer_bb5 (SD4). Two more validate: jadonk_boris_minsky and johnzzhang_prism (R4;
 DELAY 4 synthesis of johnzzhang_prism overflows the tile). Four more validate: lmdp0411_motor_ctrl,
-NguyenHuuHenry_vga_project and mastensg_ttsky26a_demo (R4) and william_pll (SD4; easy). Round 2 has given 31 closure
-tasks so far.
+NguyenHuuHenry_vga_project and mastensg_ttsky26a_demo (R4) and william_pll (SD4; easy). Four more: bartu_kripto
+(D4R4 only), leongamboa_OpenSilicon (SD4), Sumedh350_dot4 (D4R1; it also misses setup on input paths at the start)
+and bennett_miller_4_bit_arc_angel_alu (R4). Round 2 has given 35 closure tasks so far.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets

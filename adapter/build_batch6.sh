@@ -8,7 +8,8 @@
 # research outputs were produced.
 # usage: build_batch6.sh [task ...]   (tasks: skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro
 # dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf
-# adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll;
+# adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll
+# kripto opensilicon dot4 arc_angel_alu;
 # default all). PB=stageB2 points prov() at the overflow stage-B file for designs that ran there. Re-running regenerates a
 # task with a new hidden seed, so name only the tasks to (re)build.
 set -euo pipefail
@@ -286,4 +287,40 @@ t_william_pll() { g closure --design $P/ttsky26a__tt_um_william_pll --oracle SD4
   --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Every library recipe but R5 passes (R5 leaves 3 slew violations); the density perturbations leave 22-33, so the task is easy but not noise." \
   --oracle-flow-sec 47.4; }
 
-for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll}"; do for u in $t; do "t_$u"; done; done
+# bartu_kripto, 20 ns: only DELAY 4 synthesis with the repair-last recipe passes
+t_kripto() { g closure --design $P/ttsky26b__tt_um_bartu_kripto --oracle D4R4 --controls SD4 D4R1 R4 R7 R3 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 19 nets violate max transition (203 pins, by up to 0.48 ns; weak 1x repair buffers drive 17 of them and logic cells 2)" \
+  --origin-note 'This is the "tool-limited" class of the second classification round (`research/task_gen/README.md` §1, "Classification round 2"): the starting config leaves slew violations, four density perturbations fail, and of the library recipes only one combination fixes it, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Only D4R4 passes. Either half alone fails: SD4 leaves 64 slew violations and D4R1 48, while on AREA 0 synthesis the recipes that exclude 1x buffers miss setup (R4 -0.50 ns, R7 -0.47 ns, R3 -0.10 ns with 42 slew violations, R5 13 slew violations) and R1 and R6 leave 120 and 26. The density perturbations leave 174-213." \
+  --oracle-flow-sec 84.4; }
+
+# leongamboa_OpenSilicon_SubmissionChapterLogo, 20 ns: DELAY 4 synthesis passes; on AREA 0 synthesis the 1x-buffer
+# exclusion trades slew for setup
+t_opensilicon() { g closure --design $P/ttsky26b__tt_um_leongamboa_OpenSilicon_SubmissionChapterLogo --oracle SD4 --controls R1 R4 R6 R7 \
+  --passing-recipes "SD4, D4R1, D4R4, R5" --cls tool-limited \
+  --fail-note "the flow finishes with +2.88 ns of setup slack, but 9 nets violate max transition (98 pins, by up to 0.26 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, D4R1, D4R4, R5")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. SD4, D4R1, D4R4 and R5 pass. On AREA 0 synthesis, R4 and R7 miss setup (-0.36 ns), R3 meets it by 0.18 ns but leaves 14 slew violations, and R1 and R6 leave 32 and 22. The density perturbations leave 77-128." \
+  --oracle-flow-sec 115.9; }
+
+# Sumedh350_dot4, 20 ns (overflow stage B): misses setup on input-to-register paths too; DELAY 4 synthesis plus a
+# repair recipe fixes both, either alone does not
+t_dot4() { local PB=stageB2; g closure --design $P/ttsky26e__tt_um_Sumedh350_dot4 --oracle D4R1 --controls SD4 R1 R6 R4 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup on input-to-register paths (worst -0.15 ns, 2 violating endpoints), and 22 nets violate max transition (237 pins, by up to 0.22 ns; weak 1x repair buffers drive them)" \
+  --origin-note 'This is the "tool-limited" class of the second classification round (`research/task_gen/README.md` §1, "Classification round 2"): the starting config misses setup on input-to-register paths and leaves slew violations, four density perturbations fail the same way, and a known recipe fixes both, so the' \
+  --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. SD4 meets setup but leaves 53 slew violations. On AREA 0 synthesis every repair recipe misses setup (R6 -0.10 ns, R1 -0.22 ns, R3 -0.39 ns, R4 -0.51 ns, R7 -0.54 ns); R5 did not finish in 30 minutes. The density perturbations leave 215-255 slew violations." \
+  --oracle-flow-sec 96.1; }
+
+# bennett_miller_4_bit_arc_angel_alu, 20 ns (overflow stage B)
+t_arc_angel_alu() { local PB=stageB2; g closure --design $P/ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu --oracle R4 --controls R1 R6 SD4 D4R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 13 nets violate max transition (129 pins, by up to 0.44 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7 and D4R4 pass: the recipes that exclude 1x buffers. R1 leaves 30 slew violations, R6 15, SD4 22 and D4R1 16; the density perturbations leave 117-149." \
+  --oracle-flow-sec 68.1; }
+
+for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll kripto opensilicon dot4 arc_angel_alu}"; do for u in $t; do "t_$u"; done; done
