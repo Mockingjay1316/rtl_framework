@@ -1,0 +1,38 @@
+schema_version = "1.4"
+# Everything the verifier needs from the agent is under /work; flow run directories are not collected.
+artifacts = [{ source = "/work", destination = "work", exclude = ["runs", "sim_build", "*.vcd", "*.fst", "__pycache__"] }]
+
+[task]
+name = "rtlbench/compose-electom_cla_4bits-so_reire_logic_lock"
+description = "Write the SDC for a two-clock macro (tt_um_Electom_cla_4bits + tt_um_so_reire_logic_lock + async FIFO) from its specification and make it pass SKY130 signoff."
+keywords = ["sky130", "librelane", "signoff", "sdc", "multi-clock", "cdc", "composition"]
+
+[metadata]
+family = "compose"
+difficulty = "medium"
+block_a = "tt08__tt_um_Electom_cla_4bits"
+block_b = "ttsky26d__tt_um_so_reire_logic_lock"
+clock_a_ns = 20.0
+clock_b_ns = 20.0
+license = "Apache-2.0"
+oracle = "reference SDC + recipe R4"
+expected_rewards = { oracle = 1.0, nop = 0.0, trap_r4 = 0.0 }
+
+[agent]
+user = "agent"
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "no-network"
+workdir = "/work"
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+
+[verifier]
+# Separate container built from tests/Dockerfile: the hidden files never enter the agent's container, and only
+# the declared artifact (/work) is copied in.
+environment_mode = "separate"
+user = "root"
+timeout_sec = 2400.0
