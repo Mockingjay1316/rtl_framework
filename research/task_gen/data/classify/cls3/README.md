@@ -18,3 +18,9 @@ and wrote the TT-equivalent LibreLane config (into `tt_prep_r3`). 237 prepared; 
 cap: 158 designs locally (`cls3l`, CPUs 16-19 and 4-7) and 79 on amd64 (`cls3r`, `remote_cls3r.sh`, every third
 design by cell count). Stages B and C follow as in round 2 (`cls3B_loop.sh` on CPUs 8-11 and 12-15,
 `cls3C_loop.sh` on two floating slots once round 2's stage C is done).
+
+**Duplicates (`skip.txt`).** The draw excluded the exact shuttle/macro names already prepared, but not the same
+repo taped out on another shuttle. 22 of the 237 share a repo with a design prepared before (urish_simon,
+rebeccargb_vga_pride and rebeccargb_hardware_utf8 each on several shuttles, and others). `round2.py` now skips the
+designs listed in `<B>/skip.txt` at stages B and C; five of them had reached stage B before the list was added,
+and two (meriac_play_tune, rebeccargb_hardware_utf8) went through stage C as well. None becomes a task.

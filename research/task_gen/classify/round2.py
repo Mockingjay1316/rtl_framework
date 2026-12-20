@@ -15,7 +15,7 @@ A stage-B dir may have an overflow twin `<B>2`: designs moved there run on extra
 them again and `stagec`/`table` read both. `stagec` reads stage B's flows and adds every design where some recipe passes to a stage-C work dir. There the
 remaining recipes run, so a task's README can say which recipes pass and which fail (its controls).
 
-usage: round2.py stageb <B work dir> <A work dir> [<A work dir> ...]
+usage: round2.py stageb <B work dir> <A work dir> [<A work dir> ...]   (<B>/skip.txt, optional: designs to leave out)
        round2.py stagec <C work dir> <B work dir>
        round2.py table <B work dir>[,<C work dir>] <A work dir> [...]     per-design outcome table (markdown)
        round2.py diag <flow work dir> [...]   rubric and failure signature of finished flows (for a task's fail note)
@@ -70,9 +70,16 @@ def step_stageb(b, dirs):
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(here, "..", "common"))
     from rubric import signature
-    new = unlic = unclk = 0
+    # <B>/skip.txt (optional): designs not to stage, one per line, e.g. the same repo already prepared on another
+    # shuttle (a task would duplicate one that exists)
+    sf = os.path.join(b, "skip.txt")
+    skip = set(open(sf).read().split()) if os.path.exists(sf) else set()
+    new = unlic = unclk = skipped = 0
     for d, r in sorted(a.items()):
         if d in plan or d in elsewhere or not verdict(r).startswith("fail"):
+            continue
+        if d in skip:
+            skipped += 1
             continue
         if not os.path.exists(os.path.join(r["work"], "var", d, "orig", "LICENSE")):
             unlic += 1  # a task would redistribute the design: no LICENSE file, no task
@@ -90,7 +97,7 @@ def step_stageb(b, dirs):
         new += 1
     json.dump(plan, open(pf, "w"), indent=1)
     print(f"{len(a)} default flows read, {new} designs added, {len(plan)} in stage B ({unlic} failing designs skipped: "
-          f"no LICENSE; {unclk}: unclocked registers)")
+          f"no LICENSE; {unclk}: unclocked registers" + (f"; {skipped}: in skip.txt" if skip else "") + ")")
 
 
 def recipe_flows(work):
@@ -122,10 +129,12 @@ def step_stagec(c, dirs):
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(here, "..", "common"))
     from rubric import signature
+    sf = os.path.join(dirs[0], "skip.txt")  # the stage-B skip list (see step_stageb) applies here too
+    skip = set(open(sf).read().split()) if os.path.exists(sf) else set()
     new = unclk = 0
     for d, rec in sorted(bf.items()):
         ok = sorted(k for k, x in rec.items() if x.get("pass"))
-        if d in plan or not ok:
+        if d in plan or not ok or d in skip:
             continue
         # registers no clock reaches make a timing "pass" vacuous there, and the closure grader fails
         # clocks_covered: that is a constraints task, not a flow-settings one (the method's second correction)

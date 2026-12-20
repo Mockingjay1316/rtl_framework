@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# Generator calls for datasets/sky130-pd (batch 7: closure tasks from the third classification round,
+# research/task_gen/classify/round2.py on a fresh draw of TT designs, research/task_gen/data/classify/cls3/).
+# 237 TT designs that TT's own metrics mark dirty ran the default flow at their TT clock (stage A); the ones that
+# complete but fail signoff ran R1, R4 and D4R4 (stage B); the ones where a stage-B recipe passes ran R3, R5, SD4,
+# D4R1, R6, R7 and four density perturbations of the starting config (stage C). As in batch 6, a design whose
+# density perturbations all fail and where a library recipe passes is "tool-limited"; the controls are recipes that
+# fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
+# SRC = where the research outputs were produced.
+# usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod; default all). Re-running
+# regenerates a task with a new hidden seed, so name only the tasks to (re)build.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+SRC=${SRC:-/tmp/claude-1000/s/593711279443/scratchpad}
+OUT=${OUT:-datasets/sky130-pd}
+P=$SRC/tt_prep_r3
+D=research/task_gen/data/classify/cls3
+g() { python3 adapter/generate.py "$@" --out "$OUT"; }
+ORIGIN='This is the "tool-limited" class of the third classification round (`research/task_gen/README.md` §1, "Classification round 3"): the design meets setup with room to spare at its TT clock, four density perturbations of the starting config fail the same way, and a known recipe fixes it, so the'
+prov() { echo "- Classification round 3: \`$D/\` (\`stageA_flows.jsonl\`: default flows of the 237 designs; \`stageB_flows.jsonl\`: R1, R4, D4R4; \`stageC_flows.jsonl\`: R3, R5, SD4, D4R1, R6, R7 and the density perturbations n-2..n+2). Recipes that pass: $1.${2:+ $2}"; }
+depr() { echo "The starting config sets the deprecated OpenLane 1 variable \`PL_TARGET_DENSITY\` ($1); LibreLane translates it and lets it override \`PL_TARGET_DENSITY_PCT\`, so the density perturbations moved that variable."; }
+ALL6="the starting config, four density perturbations and recipes R1, R3, R4, R5, R6, R7, SD4, D4R1 and D4R4"
+FOUND="It was found by the third classification round, which ran $ALL6 on this design."
+
+# Not added (the same repo already gave a round-2 task): tt08's meriac_play_tune (closure-meriac_play_tune) and
+# tt09's rebeccargb_hardware_utf8 (closure-rebeccargb_hardware_utf8).
+
+# dlfloatmac, 25 ns: a hard one; it misses setup at the start, and only DELAY 4 synthesis followed by R4 passes
+t_dlfloatmac() { g closure --design $P/ttcad25a__tt_um_dlfloatmac --oracle D4R4 --controls R4 R7 R1 R6 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup on register-to-register paths (worst -0.41 ns, 3 violating endpoints), and 45 nets violate max transition (469 pins, by up to 0.43 ns; weak 1x repair buffers drive 42 of them)" \
+  --origin-note 'This comes from the third classification round (`research/task_gen/README.md` §1, "Classification round 3"): the starting config misses setup and leaves slew violations, four density perturbations fail too, and of the library recipes only one combination fixes it, so the' \
+  --provenance-note "$(prov "D4R4" "$(depr 0.6)")" \
+  --oracle-note "$FOUND Only D4R4 passes. SD4 meets setup but leaves 67 slew violations, and D4R1 22. On AREA 0 synthesis R1 and R6 meet setup but leave 82 and 31 slew violations; R7 misses setup by 0.17 ns, R3 by 0.24 ns, R4 by 0.86 ns and R5 by 1.64 ns. The density perturbations miss setup by 0.38-0.59 ns and leave 397-438 slew violations." \
+  --oracle-flow-sec 109.0; }
+
+# gamepad_pmod_demo, 20 ns: DELAY 4 synthesis plus repair passes; excluding 1x buffers with fanout 6 costs setup
+t_gamepad_pmod() { g closure --design $P/ttcad25a__tt_um_gamepad_pmod_demo --oracle D4R4 --controls R4 R7 R1 SD4 R5 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (116 pins, by up to 0.21 ns; weak 1x repair buffers drive 9 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. On AREA 0 synthesis the recipes that exclude 1x buffers with fanout 6 clear the slew but miss setup on register-to-register paths (R3 -0.64 ns, R7 -0.79 ns, R4 -0.97 ns); R1 leaves 14 slew violations, R5 4 and R6 7, SD4 49, and the density perturbations 74-116." \
+  --oracle-flow-sec 78.0; }
+
+# ultra_tiny_cpu (dropped; kept here as the record): at 20 ns R4, R6 and R7 pass, but the R4 netlist fails the
+# gate-level check in both validation oracle runs: from cycle 12 its uo_out is X where the RTL drives 0 (3,988
+# mismatches; the RTL drives no X). The DELAY 4 + repair recipes run out of memory.
+t_ultra_tiny_cpu() { g closure --design $P/ttcad25a__tt_um_ultra_tiny_cpu --oracle R4 --controls R3 R1 R5 SD4 \
+  --passing-recipes "R4, R6, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (67 pins, by up to 0.28 ns; weak 1x repair buffers drive 4 of them and logic cells 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R6, R7")" \
+  --oracle-note "$FOUND R4, R6 and R7 pass. R3 leaves 42 slew violations, R1 18, R5 4 and SD4 29; D4R1 and D4R4 stop in RepairDesignPostGPL at the 8 GiB memory cap, and the density perturbations leave 73-110." \
+  --oracle-flow-sec 74.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod}"; do for u in $t; do "t_$u"; done; done

@@ -285,6 +285,12 @@ drawn from the 701 dirty, licensed, eligible TT designs of at most 8,000 cells t
 R1/R4/D4R4 on the ones that complete but fail signoff, then the remaining recipes and noise runs where one
 passes.
 
+First tasks (`adapter/build_batch7.sh`): dlfloatmac (D4R4 only; it also misses register-to-register setup at the
+start) and gamepad_pmod_demo (D4R1/D4R4; on this design the recipes that exclude 1x buffers with fanout 6 turn +5
+ns of setup slack into -0.6 to -1.0 ns). ultra_tiny_cpu was dropped at validation: its R4 netlist drives X on
+`uo_out` from cycle 12 where the RTL drives 0. Two other stage-C designs repeat a round-2 project on another
+shuttle, which the draw did not exclude; `round2.py` now skips such designs (`skip.txt`, 22 of the 237).
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is
@@ -575,6 +581,9 @@ the amd64 host (`remote_v8c.sh`).
 | v8a | 18 | | | | (running) |
 | v8b | 18 | 18 | 11 | 2 (factory_test + program_counter_top_level, jonathanbytes_alu8_serial + rte_sine_synth) | 13, all validate |
 | v8c (amd64) | 17 | | | | (running) |
+
+**Tenth round (v9, 41 pairs)**: seed 20261227, offset 29, same pool; v9a locally (`queue_v9.sh`), v9b and v9c on the
+amd64 host (`remote_v9.sh`); running.
 
 **Gaps.**
 
