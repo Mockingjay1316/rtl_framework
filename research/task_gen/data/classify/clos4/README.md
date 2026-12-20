@@ -42,3 +42,9 @@ Result so far: **tiny_hardware_authentication_engine** passes with D4R4 and D4R7
 DELAY 4 synthesis does not fit the tile for delaychain and dzoniss1, and makes slew worse for neuropong and
 polite_mini. polite_mini with R6 is 3 slew violations short: the closest miss, and the candidate for a
 targeted ECO-style recipe (per-net buffering) rather than another global knob.
+
+**clos4b, complete (restarted 2026-12-20 with a 45-minute cap; `clos4b_flows.jsonl`).** No pass. josenbm was
+dropped after SD4 (4,106 slew violations, 76 min) and an unfinished 2.5-hour D4R4. For raycast, SD4 leaves 529 slew
+violations and D4R1 leaves 1,835 with setup −1.26 ns. Its R4-based recipes (D4R4, D4R7, D0R4) stop with a flow
+error after about 200 s, and so do 2048_vga_game's. 2048_vga_game's SD4 and D4R1 are killed at 8 GB. These
+large designs are not closure candidates under the 8 GB limit.

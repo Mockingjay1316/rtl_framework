@@ -30,6 +30,11 @@ python3 research/task_gen/compose/pairs.py --pool pool_v2.txt --seed 20261223 --
   --exclude-pairs pairs_v0.tsv pairs_v1.tsv pairs_smoke.tsv pairs_v2.tsv pairs_v3.tsv pairs_v4.tsv \
   --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng \
   --out pairs_v5.tsv
+# v6: 53 pairs, same pool and exclusions
+python3 research/task_gen/compose/pairs.py --pool pool_v2.txt --seed 20261224 --offset 17 \
+  --exclude-pairs pairs_v0.tsv pairs_v1.tsv pairs_smoke.tsv pairs_v2.tsv pairs_v3.tsv pairs_v4.tsv pairs_v5.tsv \
+  --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng \
+  --out pairs_v6.tsv
 ```
 
 The v2 and v3 commands also list `jakedrew_qei`; it is not in `pool_v2.txt`, so that exclusion has no effect.
@@ -40,4 +45,5 @@ test of the composite pipeline. That pair is in `../pairs_v0.tsv` as well, so ex
 Chunks: v2a and v2b are pairs 1–22 and 23–44 of `pairs_v2.tsv`, run locally (`local_compose.sh`); v2c is
 pairs 45–65, run on amd64 (`remote_v2c.sh`). v3 (63 pairs) runs in three local chunks of 21: v3a, v3b, v3c. v4 (54 pairs) runs in three local chunks of 18: v4a (pairs 1–18, CPUs 0-3), v4b (19–36, 4-7), v4c
 (37–54, 16-19, later moved to 4-7 after v4b); `queue_v4.sh` starts each when the run before it on those CPUs is
-done. v5 (54 pairs) runs the same way: v5a on 16-19, v5b on 0-3, v5c on 4-7 (`queue_v5.sh`).
+done. v5 (54 pairs) runs the same way: v5a on 16-19, v5b on 0-3, v5c on 4-7 (`queue_v5.sh`). v6 (53 pairs): v6a on amd64
+CPUs 0-3 (`remote_v6a.sh`); v6b and v6c to follow.

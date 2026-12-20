@@ -11,7 +11,8 @@ Designs whose default flow passes are not closure candidates, and neither are de
 synthesis, placement failure) or ran past the cap is recorded as such and skipped: its starting point is not
 "the flow finishes but signoff fails".
 
-`stagec` reads stage B's flows and adds every design where some recipe passes to a stage-C work dir. There the
+A stage-B dir may have an overflow twin `<B>2`: designs moved there run on extra slots, `stageb` does not add
+them again and `stagec`/`table` read both. `stagec` reads stage B's flows and adds every design where some recipe passes to a stage-C work dir. There the
 remaining recipes run, so a task's README can say which recipes pass and which fail (its controls).
 
 usage: round2.py stageb <B work dir> <A work dir> [<A work dir> ...]
@@ -44,6 +45,11 @@ def stage_a(dirs):
     return out
 
 
+def b_dirs(b):
+    """A stage-B work dir and its overflow twin <B>2 (designs moved there to run on extra slots), if it exists."""
+    return [b] + ([b + "2"] if os.path.isdir(b + "2") else [])
+
+
 def verdict(r):
     if r.get("exit") != 0:
         return "timeout" if r.get("exit") == 124 else "flow-error"
@@ -58,12 +64,15 @@ def step_stageb(b, dirs):
     os.makedirs(os.path.join(b, "var"), exist_ok=True)
     pf = os.path.join(b, "plan.json")
     plan = json.load(open(pf)) if os.path.exists(pf) else {}
+    elsewhere = set()
+    for o in b_dirs(b)[1:]:
+        elsewhere |= set(json.load(open(os.path.join(o, "plan.json"))))
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(here, "..", "common"))
     from rubric import signature
     new = unlic = unclk = 0
     for d, r in sorted(a.items()):
-        if d in plan or not verdict(r).startswith("fail"):
+        if d in plan or d in elsewhere or not verdict(r).startswith("fail"):
             continue
         if not os.path.exists(os.path.join(r["work"], "var", d, "orig", "LICENSE")):
             unlic += 1  # a task would redistribute the design: no LICENSE file, no task
@@ -101,9 +110,12 @@ def recipe_flows(work):
 
 
 def step_stagec(c, dirs):
-    b = dirs[0]
-    bf = recipe_flows(b)
-    bplan = json.load(open(os.path.join(b, "plan.json")))
+    bf, bplan, home = {}, {}, {}
+    for b in b_dirs(dirs[0]):
+        for d, rec in recipe_flows(b).items():
+            bf[d] = rec
+            home[d] = b
+        bplan.update(json.load(open(os.path.join(b, "plan.json"))))
     os.makedirs(os.path.join(c, "var"), exist_ok=True)
     pf = os.path.join(c, "plan.json")
     plan = json.load(open(pf)) if os.path.exists(pf) else {}
@@ -117,6 +129,7 @@ def step_stagec(c, dirs):
             continue
         # registers no clock reaches make a timing "pass" vacuous there, and the closure grader fails
         # clocks_covered: that is a constraints task, not a flow-settings one (the method's second correction)
+        b = home[d]
         run = os.path.join(b, "flows", "work", rec[ok[0]]["job"], "runs", "ladder")
         n = signature(run).get("check_setup", {}).get("unclocked register/latch pins", 0)
         if n:
@@ -135,7 +148,7 @@ def step_stagec(c, dirs):
 def step_table(b, dirs):
     a = stage_a(dirs)
     bf = {}
-    for w in b.split(","):
+    for w in [x for y in b.split(",") for x in b_dirs(y)]:
         for d, rec in recipe_flows(w).items():
             bf.setdefault(d, {}).update(rec)
     print("| design | TT flags | default | recipes that pass | recipes that fail |")
