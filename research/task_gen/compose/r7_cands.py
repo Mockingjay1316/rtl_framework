@@ -2,9 +2,12 @@
 """Composite instances with no valid oracle whose oracle + R4 fails the reference only by a small hold violation
 (> -0.3 ns, setup >= 0, no slew/cap) or by a few slew violations (1-10, setup >= 0.5, hold >= 0), and both naive
 starts fail the reference. These get one more oracle flow with R7 (R4 with post-route resizer timing back on).
-usage: r7_cands.py <pilot dir> [...]   prints '<pilot dir> <instance> [...]' per pilot dir with candidates"""
+Over six chunks R7 rescued 6 of 6 hold-only cases and 0 of 10 slew-limited ones, so by default only the hold-only
+ones are listed; --with-slew lists both kinds.
+usage: r7_cands.py [--with-slew] <pilot dir> [...]   prints '<pilot dir> <instance> [...]' per pilot dir"""
 import json, os, sys
-for c in sys.argv[1:]:
+with_slew = "--with-slew" in sys.argv
+for c in [x for x in sys.argv[1:] if x != "--with-slew"]:
     recs = {}
     p = os.path.join(c, "stage2.jsonl")
     if not os.path.exists(p):
@@ -25,7 +28,7 @@ for c in sys.argv[1:]:
         sl, cp = ref.get("slew_vio") or 0, ref.get("cap_vio") or 0
         hold_only = ref["ws_setup"] >= 0 and sl == 0 and cp == 0 and -0.3 < ref["ws_hold"] < 0
         few_slew = ref["ws_setup"] >= 0.5 and 0 < sl <= 10 and ref["ws_hold"] >= 0
-        if hold_only or few_slew:
+        if hold_only or (with_slew and few_slew):
             cands.append(n)
     if cands:
         print(c, *cands)
