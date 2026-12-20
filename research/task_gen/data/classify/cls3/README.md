@@ -19,6 +19,11 @@ cap: 158 designs locally (`cls3l`, CPUs 16-19 and 4-7) and 79 on amd64 (`cls3r`,
 design by cell count). Stages B and C follow as in round 2 (`cls3B_loop.sh` on CPUs 8-11 and 12-15,
 `cls3C_loop.sh` on two floating slots once round 2's stage C is done).
 
+**amd64 offline (`cls3l2.sh`, `cls3B_loop2.sh`).** The amd64 host stopped answering at about 12:20 on 2026-12-20,
+with 41 of its 79 stage-A designs collected (`cls3r`). The other 38, less the 3 in `skip.txt`, rerun locally on
+CPUs 16-19 (`cls3l2`; some had finished on the host but could not be collected), and the stage-B loop was restarted
+to read `cls3l2` too. `stageA_flows.jsonl` concatenates `cls3l`, `cls3r` and `cls3l2`.
+
 **Duplicates (`skip.txt`).** The draw excluded the exact shuttle/macro names already prepared, but not the same
 repo taped out on another shuttle. 22 of the 237 share a repo with a design prepared before (urish_simon,
 rebeccargb_vga_pride and rebeccargb_hardware_utf8 each on several shuttles, and others). `round2.py` now skips the
@@ -72,9 +77,19 @@ offline; each rerun gave the recorded values exactly.
 | closure-gen_onda | 20 ns | R1 | every repair recipe but D4R4 | slew (9 nets) |
 | closure-jasonbrave_terre | 20 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (21 nets) |
 | closure-krv8_ieee | 20 ns | R4 | R4, R7, D4R4 | slew (11 nets) |
+| closure-reaction_game | 20 ns | R1 | every repair recipe but R5 (setup) | slew (2 nets) |
+| closure-sqrt8_ieee | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (4 nets) |
+| closure-tt08_axis_fifo_fwft_bkenololo | 20 ns | R4 | R4, R5, R7, D4R4 | slew (24 nets) |
+| closure-william_adc8 | 74 ns | R1 | R1, R3, R4, R5, R6, R7 | slew (6 nets) |
+| closure-dosci_500hz | 20 ns | SD4 | SD4 and every repair recipe but R1 | slew (12 nets) |
+| closure-ehofmannbr_pmodvga_06 | 40 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (5 nets) |
+| closure-pwm_spice | 20 ns | R1 | every repair recipe but R4 (setup) | slew (4 nets) |
+| closure-spi_reg_bank | 20 ns | D4R4 | D4R4 (R3, R4, R7 out of memory) | slew (14 nets) |
+| closure-estjetm_multiface | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (7 nets) |
+| closure-samyak_krish_morse_codec | 20 ns | D4R4 | D4R4 | slew (10 nets); perturbations clamped (63%), t+1..t+4 fail |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
 bit-cycles X), lcd_controller_Andres078 (a density perturbation passes), meriac_play_tune and
-rebeccargb_hardware_utf8 (duplicates), cycho (both passing netlists fail the gate-level screen), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
+rebeccargb_hardware_utf8 (duplicates), cycho (both passing netlists fail the gate-level screen), pranavUl_ascon_aead128 (R6 and R4 netlists fail it: uo_out goes X from cycle 643), quadpulse_pwm (noise: n+2 passes), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
 recipe passes, SD4 included; only the density perturbations fail).

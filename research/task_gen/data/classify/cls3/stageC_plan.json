@@ -647,5 +647,115 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_kennanlau_beam_steer": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "846.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.8725127534098003,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26e__tt_um_sclw_dual_lfsr": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "966.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.190061860518458,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
+ },
+ "ttsky26e__tt_um_seeded_prng": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "407.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.018392399235323,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_tarun135678_crc16": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "472.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.668186525022929,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_tmartins_ro_trng_12x8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2244.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.341008786416288,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26b__tt_um_dma_multi_channel": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1009.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.343423854630058,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_dsp_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "860.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.7657572570562724,
+  "stage_b_pass": [
+   "R1"
+  ]
  }
 }

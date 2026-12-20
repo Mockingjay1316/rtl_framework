@@ -1070,5 +1070,132 @@
   "tiles": "2x2",
   "default": "fail:setup_vio,slew,cap",
   "default_setup": -1.9304238753912286
+ },
+ "ttsky26b__tt_um_devil_nyancat": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2772.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -3.562151563432761
+ },
+ "ttsky26b__tt_um_dma_multi_channel": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1009.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.343423854630058
+ },
+ "ttsky26b__tt_um_dsp_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "860.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.7657572570562724
+ },
+ "ttsky26b__tt_um_maw_game": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "5993.0",
+  "tiles": "2x2",
+  "default": "fail:setup_vio,slew,cap,ant",
+  "default_setup": -5.359915329948856
+ },
+ "ttsky26b__tt_um_ocd_charlieplex": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1400.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 71.00088540288718
+ },
+ "ttsky26b__tt_um_okforth_ieee": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "978.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.7803495848154345
+ },
+ "ttsky26b__tt_um_peterhan_ReactionGame": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "2079.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -6.487129239622662
+ },
+ "ttsky26b__tt_um_rebeccargb_universal_decoder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "752.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.7401991451504513
+ },
+ "ttsky26b__tt_um_trinity_nano": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "950.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.393262766815743
+ },
+ "ttsky26c__tt_um_1DC_vga_dyoa": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1028.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7845671001606603
  }
 }
