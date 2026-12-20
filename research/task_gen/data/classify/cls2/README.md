@@ -37,5 +37,13 @@ perturbations fail):
 | `closure-top_axis_uart` | SD4 | R5, R7, D4R4 | R4, R6, R1, D4R1 | R4 is 4 slew violations short; R7 (R4 + post-GRT resizer timing) passes |
 | `closure-alu_bns` | SD4 | R1, R6, D4R1, D4R4 | R4, R7, R5 | setup on input-to-output paths; the 1x-buffer exclusion costs them 0.03 ns |
 | `closure-d_monteiro` | R1 | R6, D4R4 | R4, R7, SD4, D4R1 | the 1x-buffer exclusion leaves 3 slew violations; R5 runs out of memory |
+| `closure-dff_mem` | R6 | R4, R7, D4R4 | R1, R3, SD4, D4R1 | every passing recipe leaves out heuristic diodes; R5 misses setup |
+| `closure-purdue_socet_uart` | D4R4 | (none) | SD4, D4R1, R7, R4 | only the combination passes: SD4 leaves 6 slew violations, D4R1 10, and repair on AREA 0 synthesis trades slew for setup |
+| `closure-rule30_vga` | SD4 | R1, R4, R6, R7, D4R1, D4R4 | R3, R5 | an easy one (40 ns clock); R3 and R5 still leave slew violations |
+| `closure-scisneros29_bcr` | R4 | R5, R7, D4R4 | R1, R3, R6, SD4 | needs both the 1x-buffer exclusion and no heuristic diodes; each alone fails |
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
+
+`stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
+started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind
+on large designs. `round2.py` reads both dirs.

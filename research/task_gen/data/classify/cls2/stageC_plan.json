@@ -125,5 +125,149 @@
    "D4R4",
    "R1"
   ]
+ },
+ "ttsky26b__tt_um_rule30_vga": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "747.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 21.823375724240133,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_scisneros29_BCR": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "564.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.80935371806485,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_dff_mem": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "812.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.934638615178814,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_purdue_socet_uart": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1813.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 0.2569944330085302,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_rejunity_vga_logo": {
+  "period": 30,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1109.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 18.430155701012048,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttcad25a__tt_um_benpayne_ps2_decoder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "709.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.012898349420281,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_haydenevans_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1088.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.5674573194175014,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26c__tt_um_jjy_spi_watchdog": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "834.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.825123770441843,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_preethi8a_adaptive_lfsr_prng": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "520.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.218192692312005,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
  }
 }

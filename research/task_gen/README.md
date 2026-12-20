@@ -235,6 +235,9 @@ Five more (`data/classify/cls2/README.md` has the table) are fixed by different 
 - d_monteiro passes with R1 and R6 but not with R4/R7 (3 slew violations left).
 - 8_bit_cpu is tool-limited like the first three.
 The oracle is the passing recipe with the fewest changes (SD4 before the ten-variable repair recipes).
+Four more, also validated: dff_mem (R6; every passing recipe leaves out heuristic diodes), purdue_socet_uart
+(only D4R4 passes; either half alone fails), rule30_vga (SD4; easy, most recipes pass but R3, R5 and the density
+perturbations fail) and scisneros29_BCR (R4; it needs both the 1x-buffer exclusion and no heuristic diodes).
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets
