@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_rebeccargb_h_factory_test	VALID	oracle_R7	335.6	1.969	False	setup -1.9471 hold -1.855 slew 40	ttsky26c__tt_um_rebeccargb_hardware_utf8	ttsky26b__tt_um_factory_test	20.0	20.0

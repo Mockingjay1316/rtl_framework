@@ -60,3 +60,7 @@ v8 (53 pairs, `pairs_v8.tsv`, seed 20261226, offset 23, same exclusions plus `pa
       --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng \
       --out pairs_v8.tsv   # then split 1-18, 19-36, 37-53 into pairs_v8a/b/c.tsv
 
+v9 (41 pairs, `pairs_v9.tsv`, seed 20261227, offset 29, the same command with `pairs_v8.tsv` added to
+`--exclude-pairs`; split 1-14, 15-28, 29-41): v9a locally on 0-3 (`queue_v9.sh`), v9b and then v9c on amd64 CPUs 4-7
+(`remote_v9.sh`). 41 of the 61 round-robin pairs pass the area and earlier-draw filters (53 in v8).
+
