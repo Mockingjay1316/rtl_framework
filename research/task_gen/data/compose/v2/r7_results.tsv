@@ -1,0 +1,18 @@
+chunk	instance	oracle_R4 ref (setup/hold/slew)	oracle_R7 ref (setup/hold/slew)	oracle_R7 own	oracle_R7 gl	result
+cx_v1c	cx_factory_test_tc503_countd	7.1619/-0.1457/0	7.1619/0.1053/0	True	True	rescued
+cx_v1c	cx_jeffadickson_rohan_j_r_ad	7.0573/0.105/9	7.0573/0.105/9	False	None	no
+cx_v2b	cx_factory_test_haydenevans	0.8868/-0.1536/0	0.888/0.1039/0	True	True	rescued
+cx_v2b	cx_jeffadickson_nityashah181	4.746/0.1109/4	4.746/0.1109/4	False	None	no
+cx_v2b	cx_rebeccargb_h_approximate	2.0374/0.1137/7	2.0729/0.112/19	False	None	no
+remote_v2c	cx_ieee_pwd_Electom_cla	11.5616/0.1072/9	11.5616/0.1072/9	False	None	no
+remote_v2c	cx_ross_systoli_jonathanbyte	2.7333/0.1099/7	2.7333/0.1099/7	False	None	no
+remote_v2c	cx_rte_sine_syn_willwhang	8.8184/-0.115/0	8.8259/0.1067/0	True	True	rescued
+cx_v3a	cx_mcap_rx_uart_ross_systoli	6.4132/0.105/9	6.4252/0.105/9	False	None	no
+cx_v3b	cx_Lukasseirl_d_monteiro	6.7138/0.1073/6	6.7591/0.1069/6	False	None	no
+cx_v3b	cx_htfab_checke_crissag53_cp	3.7859/0.1149/5	3.7859/0.1149/5	False	None	no
+cx_v3b	cx_rohan_j_r_ad_phaneeswar20	7.8005/0.1064/9	7.8003/0.1065/9	False	None	no
+cx_v3b	cx_rongbin99_ha_factory_test	7.0701/-0.1466/0	7.0571/0.0974/0	True	True	rescued
+cx_v3b	cx_tc503_countd_nityashah181	4.9641/0.104/3	4.993/0.1037/3	False	None	no
+cx_v3c	cx_cfib_demo_javibajocero	1.6984/0.1048/2	1.6984/0.1048/2	False	None	no
+cx_v3c	cx_factory_test_smunigan_ipv	2.044/-0.1501/0	2.0479/0.1063/0	True	True	rescued
+cx_v3c	cx_poket_animal_rte_sine_syn	8.4607/-0.1391/0	8.4565/0.1054/0	True	True	rescued

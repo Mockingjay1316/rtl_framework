@@ -24,6 +24,10 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3a/select_v3a.tsv  # chunk v3a: 13 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3b/select_v3b.tsv  # chunk v3b: 10 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3c/select_v3c.tsv  # chunk v3c: 8 tasks (bennett_miller + approximate_mac skipped: no LICENSE)
+# R7 pass (oracle + R7 where oracle + R4 failed on hold only; research/task_gen/compose/r7_cands.py):
+#   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_v1c_r7.tsv  # 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2b/select_v2b_r7.tsv $SRC/compose/remote_v2c/select_v2c_r7.tsv \
+#     $SRC/compose/cx_v3b/select_v3b_r7.tsv $SRC/compose/cx_v3c/select_v3c_r7.tsv  # 5 tasks
 # Re-running a selection regenerates its tasks with new hidden seeds, so already validated tasks are not re-run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -40,8 +44,23 @@ for SEL in "$@"; do
     # a task redistributes both components: one without a LICENSE file is skipped (generate.py would refuse it).
     # This drops approximate_mac (no LICENSE upstream): its three earlier compose tasks were removed on 2026-12-19.
     [ -f "$C/comp/$a/LICENSE" ] && [ -f "$C/comp/$b/LICENSE" ] || { echo "$name: skipped, a component has no LICENSE file" >&2; continue; }
+    # an oracle beyond R4 says what the reference SDC + R4 left (from the same chunk's stage-2 records)
+    note=""
+    case "$rec" in R7|R5) note=$(python3 - "$(dirname "$SEL")/stage2.jsonl" "$name" "$rec" <<'PY'
+import json, sys
+f, name, rec = sys.argv[1:]
+r = [json.loads(l) for l in open(f)]
+r = [x for x in r if x["name"] == name and x["variant"] == "oracle_R4"][-1]["ref"]
+bad = []
+if r["ws_setup"] < 0: bad.append(f"worst setup slack {r['ws_setup']:+.2f} ns")
+if r["ws_hold"] < 0: bad.append(f"worst hold slack {r['ws_hold']:+.2f} ns")
+if r.get("slew_vio"): bad.append(f"{r['slew_vio']} slew violations")
+if r.get("cap_vio"): bad.append(f"{r['cap_vio']} cap violations")
+print(f"With R4 instead of {rec}, the reference STA still fails ({', '.join(bad)}).")
+PY
+) ;; esac
     python3 adapter/generate.py compose --instance "$INST/$name" --comp-a "$C/comp/$a" --comp-b "$C/comp/$b" \
-      --oracle "$rec" --controls R4 --oracle-flow-sec "$wall" --out "$OUT" \
+      --oracle "$rec" --controls R4 --oracle-flow-sec "$wall" --out "$OUT" ${note:+--oracle-note "$note"} \
       --data-note "search records \`research/task_gen/data/compose/${DATA:-v1}/\` (pairs, stage 1 and 2, selection \`$(basename "$SEL")\`)"
   done
 done

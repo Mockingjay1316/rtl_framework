@@ -440,9 +440,11 @@ harshilkundety_ro_trng, and over all rounds these three pass their composed RTL 
 
 **R7 for hold-only near misses.** Where oracle + R4 fails the reference only by a small hold violation
 (> −0.3 ns, setup met, no slew or cap) or by 1–10 slew violations, one more oracle flow ran with R7
-(R4 with `RUN_POST_GRT_RESIZER_TIMING` on; `compose/r7_cands.py`, `data/compose/v2/local_rx.sh`). R7 fixes the
-hold-only cases (factory_test + tc503_countdown_timer, factory_test + haydenevans_top, rte_sine_synth +
-willwhang so far) and none of the slew-limited ones. `select.py` takes oracle_R7 before oracle_R5.
+(R4 with `RUN_POST_GRT_RESIZER_TIMING` on; `compose/r7_cands.py`, `data/compose/v2/local_rx.sh`). Over all
+chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 6 hold-only ones and none of
+the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
+rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
+The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate.
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).

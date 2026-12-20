@@ -34,7 +34,7 @@ DOC = {
     "R4": "R3 without post-GRT resizer timing and without heuristic diodes (nothing adds load after the last slew/cap repair)",
     "R5": "R4 + SYNTH_STRATEGY \"DELAY 1\", setup slack margins 0.2/0.1 ns, post-GRT resizer timing on, no extra hold margin",
     "R6": "R1 without heuristic diodes (post-GRT resizer timing stays on)",
-    "R7": "R3 without heuristic diodes (R4 with post-GRT resizer timing on)",
+    "R7": "R4 + post-GRT resizer timing on; the same as R3 without heuristic diodes",
     "SD0": "SYNTH_STRATEGY \"DELAY 0\" (delay-oriented synthesis), nothing else",
     "SD4": "SYNTH_STRATEGY \"DELAY 4\" (delay-oriented synthesis), nothing else",
     "D0R1": "R1 with SYNTH_STRATEGY \"DELAY 0\"",

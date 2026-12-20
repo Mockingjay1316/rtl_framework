@@ -150,7 +150,7 @@ constraints scores 0.""",
 6. copies the pristine sources and tests, drops the final powered netlist in as `gate_level_netlist.v` and runs
    `make SIM=icarus GATES=yes` in `test/a`, `test/b`, `test/fifo` (cocotb 1.9) as user `flow`.""",
         "oracle_doc": f"""The oracle uses the reference SDC itself as `constraints.sdc` (with `PNR_SDC_FILE`/`SIGNOFF_SDC_FILE` pointing at
-it) plus recipe **{a.oracle}** ({recipes.DOC[a.oracle]}). The trap control applies the same kind of generic
+it) plus recipe **{a.oracle}** ({recipes.DOC[a.oracle]}).{(" " + a.oracle_note) if a.oracle_note else ""} The trap control applies the same kind of generic
 recipe without any SDC: the flow's own signoff passes, but `clk_b` is unconstrained, and the reference STA finds
 hold violations of several ns.""",
         "oracle_what": f"reference SDC as `constraints.sdc` + recipe {a.oracle}",

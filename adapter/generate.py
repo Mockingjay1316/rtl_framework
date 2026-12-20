@@ -61,6 +61,7 @@ def main():
     m.add_argument("--instance", required=True); m.add_argument("--comp-a", required=True)
     m.add_argument("--comp-b", required=True); m.add_argument("--oracle", required=True)
     m.add_argument("--controls", nargs="*", default=[])
+    m.add_argument("--oracle-note", default="", help="why this recipe and not a simpler one (README, oracle section)")
     m.add_argument("--data-note", default="pilot results `research/task_gen/data/compose/stage2.jsonl`",
                    help="where this instance's search records are (README provenance)")
     a = ap.parse_args()
