@@ -70,6 +70,10 @@ perturbations fail):
 | `closure-strasti` | R1 | every repair recipe | SD4 | easy |
 | `closure-akim_tinydma` | R4 | R7, D4R4 | R3, R1, R6, SD4 | needs the 1x-buffer exclusion and no heuristic diodes |
 | `closure-preethi8a_adaptive_lfsr_prng` | R1 | every repair recipe | SD4 | easy; its netlist passes the RTL-vs-GL miter (its own cocotb tests fail at gate level in composites) |
+| `closure-alu_7bits` | R1 | every repair recipe | SD4 | easy |
+| `closure-digit_serial_divider` | D4R4 | none | R4, R7, R1, SD4, D4R1 | hard: only DELAY 4 synthesis followed by R4 passes; R3 and R5 fail detailed placement |
+| `closure-jonathanbytes_alu8_serial` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | weak-buffer slew |
+| `closure-pro_clk` | R1 | R3, R4, R5, R6, R7, D4R4 | SD4, D4R1 | easy |
 
 barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
 point at `stageB2_flows.jsonl`.

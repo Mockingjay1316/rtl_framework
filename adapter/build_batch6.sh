@@ -9,7 +9,8 @@
 # usage: build_batch6.sh [task ...]   (tasks: skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro
 # dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf
 # adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll
-# kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng;
+# kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng alu_7bits
+# digit_serial_divider alu8_serial pro_clk;
 # default all). PB=stageB2 points prov() at the overflow stage-B file for designs that ran there. Re-running regenerates a
 # task with a new hidden seed, so name only the tasks to (re)build.
 set -euo pipefail
@@ -374,4 +375,36 @@ t_lfsr_prng() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_preethi8
   --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Every repair recipe passes; SD4 leaves 11 slew violations and the density perturbations 22 each, so the task is easy but not noise." \
   --oracle-flow-sec 63.0; }
 
-for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng}"; do for u in $t; do "t_$u"; done; done
+# alu_7bits, 20 ns: an easy one; every repair recipe passes
+t_alu_7bits() { g closure --design $P/ttsky26b__tt_um_alu_7bits --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but one net violates max transition (11 pins, by up to 0.23 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Every repair recipe passes; SD4 leaves 22 slew violations and the density perturbations 11 each, so the task is easy but not noise." \
+  --oracle-flow-sec 71.0; }
+
+# digit_serial_divider, 20 ns: a hard one; only DELAY 4 synthesis followed by R4 passes
+t_digit_serial_divider() { g closure --design $P/ttsky26b__tt_um_digit_serial_divider --oracle D4R4 --controls R4 R7 R1 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 21 nets violate max transition (202 pins, by up to 0.35 ns; weak 1x repair buffers drive 19 of them, and 2 carry inserted diodes)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Only D4R4 passes. R4 leaves 18 slew violations and R7 21; R1 145, R6 54, SD4 38 and D4R1 46; R3 and R5 fail in detailed placement (DPL-0036), and the density perturbations leave 202 each." \
+  --oracle-flow-sec 139.0; }
+
+# jonathanbytes_alu8_serial, 20 ns
+t_alu8_serial() { g closure --design $P/ttsky26b__tt_um_jonathanbytes_alu8_serial --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (31 pins, by up to 0.25 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7, D4R1 and D4R4 pass. R1 leaves 32 slew violations, R6 16 and SD4 13; the density perturbations leave 22-33." \
+  --oracle-flow-sec 71.0; }
+
+# pro_clk, 20 ns (overflow stage B)
+t_pro_clk() { local PB=stageB2; g closure --design $P/ttsky26b__tt_um_pro_clk --oracle R1 --controls SD4 D4R1 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.22 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Every repair recipe passes except D4R1 (12 slew violations); SD4 leaves 9 and the density perturbations 77-88." \
+  --oracle-flow-sec 64.0; }
+
+for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng alu_7bits digit_serial_divider alu8_serial pro_clk}"; do for u in $t; do "t_$u"; done; done
