@@ -608,7 +608,11 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 | v9a | 14 | 14 | 9 | 1 (rte_sine_synth + lif_sfiguerr) | 10, all validate |
 | v9c (local) | 13 | 13 | 8 | 1 (ev_motor_control + rte_sine_synth) | 9, all validate |
 
-**Eleventh round (v10, 44 pairs)**: seed 20261228, offset 30; three local chunks (`queue_v10.sh`); running.
+**Eleventh round (v10, 44 pairs)**: seed 20261228, offset 30; three local chunks (`queue_v10.sh`).
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v10a (local) | 15 | 15 | 9 | 0 | 9, all validate |
 
 **Twelfth round (v11, 51 pairs)**: seed 20261229, offset 31; three local chunks (`queue_v11.sh`); queued.
 
