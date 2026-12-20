@@ -144,6 +144,8 @@ Reproducibility: the two oracle runs give **identical** values for every reward 
 Oracle details: `antenna_violating_nets` = 0, `flow_cap_vio` = 0, `flow_exit` = 0, `flow_fanout_vio` = 0, `flow_hold_ws_ns` = 0.1062, `flow_setup_ws_ns` = 1.6422, `flow_slew_vio` = 0, `flow_timed_out` = 0, `flow_unclocked` = 0, `gl_failures` = 0, `gl_testcases` = 8, `instance_count` = 7936, `lvs_errors` = 0, `magic_drc_errors` = 0, `power_total_w` = 0.0019, `ref_cap_vio` = 0, `ref_hold_vio` = 0, `ref_hold_ws_ns` = 0.1062, `ref_setup_vio` = 0, `ref_setup_ws_ns` = 1.6422, `ref_slew_vio` = 0, `ref_unclocked` = 0, `ref_unconstrained` = 0, `route_drc_errors` = 0, `stdcell_area_um2` = 1.492e+04
 
 All runs as expected: **yes**.
+
+Cross-machine check (amd64): the oracle on x86_64 DESKTOP-PIOTE5I (2026-12-20, image `sha256:e27a1ea5eb8b`) gave reward 1 and **identical** values for every reward key except wall times.
 <!-- validation:end -->
 
 ## Known limitations
