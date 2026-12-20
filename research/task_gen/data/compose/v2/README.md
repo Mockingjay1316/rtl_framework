@@ -63,4 +63,9 @@ v8 (53 pairs, `pairs_v8.tsv`, seed 20261226, offset 23, same exclusions plus `pa
 v9 (41 pairs, `pairs_v9.tsv`, seed 20261227, offset 29, the same command with `pairs_v8.tsv` added to
 `--exclude-pairs`; split 1-14, 15-28, 29-41): v9a locally on 0-3 (`queue_v9.sh`), v9b and then v9c on amd64 CPUs 4-7
 (`remote_v9.sh`). 41 of the 61 round-robin pairs pass the area and earlier-draw filters (53 in v8).
+The amd64 host went offline during v9b; v9c ran locally on 0-3 instead (`queue_v9c_local.sh`, after R7 on v9a's
+hold-only candidate).
+
+v10 (44 pairs, `pairs_v10.tsv`, seed 20261228, offset 30, `pairs_v9.tsv` added to `--exclude-pairs`; split 1-15,
+16-30, 31-44): v10a on 16-19 and v10b on 4-7, v10c on 0-3 (`queue_v10.sh`).
 

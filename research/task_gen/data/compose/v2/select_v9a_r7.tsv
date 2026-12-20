@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_rte_sine_syn_lif_sfiguerr	VALID	oracle_R7	122.1	8.4017	True	setup 6.6617 hold -1.0717 slew 0	ttcad25a__tt_um_rte_sine_synth	tt09__tt_um_lif_sfiguerr	20.0	20.0
