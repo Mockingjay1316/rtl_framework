@@ -21,6 +21,7 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/remote_v2c/select_v2c.tsv  # chunk v2c (amd64): 10 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2b/select_v2b.tsv  # chunk v2b: 13 tasks
 # Fourth round (v3 pairs; records also in research/task_gen/data/compose/v2/):
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3a/select_v3a.tsv  # chunk v3a: 13 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3b/select_v3b.tsv  # chunk v3b: 10 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3c/select_v3c.tsv  # chunk v3c: 8 tasks (bennett_miller + approximate_mac skipped: no LICENSE)
 # Re-running a selection regenerates its tasks with new hidden seeds, so already validated tasks are not re-run.

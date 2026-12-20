@@ -196,8 +196,12 @@ violations are nets driven by cells that AREA 0 synthesis chose. Neither change 
 - D4R1 leaves 34, because R1's heuristic diodes load the nets again.
 
 It became `closure-tiny_hardware_authentication_engine`; controls SD4, R4, R5 and D4R1 all fail, and it
-validates. The other designs are still running. fp8_fpu was cut short: its R6 run left 207 slew violations,
-and R7 did not converge in routing.
+validates. fp8_fpu was cut short: its R6 run left 207 slew violations, and R7 did not converge in routing.
+
+The other six slew-limited designs (clos4a, complete) all still fail. DELAY 4 synthesis overflows the tile for
+delaychain (122.7%) and dzoniss1 (100.9%), leaves gigeresk no room for antenna diodes, and makes slew worse for
+neuropong and polite_mini. The closest miss is polite_mini with R6 (3 slew violations). The setup-limited
+group (clos4b: josenbm, raycast, 2048_vga_game, on amd64) is still running.
 
 ### Classification round 2 (running)
 
@@ -391,7 +395,7 @@ Of the other 3:
 
 **Chunk D (pairs 49–62, local): 15 of 19 reached stage 2, giving 10 valid with R4 and 1 more with R5.**
 - R5 rescued ieee_pwd + Sumedh350_dot4: reference setup +1.85 ns, against −0.75 ns with R4.
-- chickenwhisperer_bb5 + preethi8a_adder passes signoff and the reference with R4 but fails its gate-level tests
+- chickenwhisperer_bb5 + preethi8a_adaptive_lfsr_prng passes signoff and the reference with R4 but fails its gate-level tests
   (see below).
 - poket_animal + rtfce: R4 sent OpenROAD's post-placement repair into a memory runaway, 110 GB on the 121 GB
   machine. This chunk had started before `run_ladder.sh` had `MEM`. That flow was killed, and a watchdog
@@ -416,14 +420,36 @@ amd64.
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | R5 tried |
 |---|---|---|---|---|
 | v2a | 22 | 21 | 14 (13 trap the generic fix) | 3, none rescued |
-| v2b | 22 | 20 | 13 (one later removed: approximate_mac, no license) | 3 (running) |
-| v2c (amd64) | 21 | 18 | 10 | 1 (running) |
+| v2b | 22 | 20 | 13 (one later removed: approximate_mac, no license) | 3, none rescued |
+| v2c (amd64) | 21 | 18 | 10 | 1, none rescued |
 
-**preethi8a_adder fails at gate level.** All three pairs with preethi8a_adder pass signoff and the reference
-with R4, but fail the gate-level run of its cocotb tests (chunk D, v2a ×2). The component should be dropped
-from later pools.
+**preethi8a_adaptive_lfsr_prng fails at gate level.** All three pairs with it pass signoff and the reference
+with R4, but fail the gate-level run of its cocotb tests (chunk D, v2a ×2). It is left out of v4.
 
-**Fourth round (v3, 63 pairs)**: seed 20261221, offset 7, three local chunks of 21 (running).
+**Fourth round (v3, 63 pairs)**: seed 20261221, offset 7, three local chunks of 21.
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | Tasks |
+|---|---|---|---|---|
+| v3a | 21 | 15 | 13 | 13 (validating) |
+| v3b | 21 | 21 | 10 | 10, all validate |
+| v3c | 21 | 21 | 9 | 8, all validate (bennett_miller + approximate_mac skipped: no license) |
+
+Six v3a pairs fail stage 1. Each contains gmejiamtz, arminkardovic_montenegro_securekey or
+harshilkundety_ro_trng, and over all rounds these three pass their composed RTL tests 0 times in 6 pairs each
+(harshilkundety_ro_trng is a ring-oscillator TRNG). They are left out of v4.
+
+**R7 for hold-only near misses.** Where oracle + R4 fails the reference only by a small hold violation
+(> −0.3 ns, setup met, no slew or cap) or by 1–10 slew violations, one more oracle flow ran with R7
+(R4 with `RUN_POST_GRT_RESIZER_TIMING` on; `compose/r7_cands.py`, `data/compose/v2/local_rx.sh`). R7 fixes the
+hold-only cases (factory_test + tc503_countdown_timer, factory_test + haydenevans_top, rte_sine_synth +
+willwhang so far) and none of the slew-limited ones. `select.py` takes oracle_R7 before oracle_R5.
+
+**R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
+8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
+jadonk_boris_minsky + rebeccargb_styler and Richard28277 + Sumedh350_dot4 keep 20 and 16 slew violations.
+
+**Fifth round (v4, 54 pairs)**: seed 20261222, offset 11, from 61 components (`data/compose/v2/README.md` has
+the command and exclusions); three local chunks of 18 (running).
 
 **Gaps.**
 

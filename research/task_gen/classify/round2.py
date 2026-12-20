@@ -11,8 +11,12 @@ Designs whose default flow passes are not closure candidates, and neither are de
 synthesis, placement failure) or ran past the cap is recorded as such and skipped: its starting point is not
 "the flow finishes but signoff fails".
 
+`stagec` reads stage B's flows and adds every design where some recipe passes to a stage-C work dir. There the
+remaining recipes run, so a task's README can say which recipes pass and which fail (its controls).
+
 usage: round2.py stageb <B work dir> <A work dir> [<A work dir> ...]
-       round2.py table <B work dir> <A work dir> [...]     per-design outcome table (markdown)
+       round2.py stagec <C work dir> <B work dir>
+       round2.py table <B work dir>[,<C work dir>] <A work dir> [...]     per-design outcome table (markdown)
 """
 import json, os, shutil, sys
 
@@ -69,15 +73,49 @@ def step_stageb(b, dirs):
     print(f"{len(a)} default flows read, {new} designs added, {len(plan)} in stage B ({unlic} failing designs skipped: no LICENSE)")
 
 
-def step_table(b, dirs):
-    a = stage_a(dirs)
+def recipe_flows(work):
+    """{design: {recipe: flow record}} of a recipe-stage work dir (collected first if its flows ran here)."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "pipeline"))
+    import pipe_search
+    if os.path.exists(os.path.join(work, "flows", "results.tsv")):
+        pipe_search.collect(os.path.abspath(work))
     bf = {}
-    p = os.path.join(b, "flows.jsonl")
+    p = os.path.join(work, "flows.jsonl")
     if os.path.exists(p):
         for l in open(p):
             r = json.loads(l)
             d, rec = r["job"].split("__orig__")[0], r["job"].split("__")[-1]
             bf.setdefault(d, {})[rec] = r
+    return bf
+
+
+def step_stagec(c, dirs):
+    b = dirs[0]
+    bf = recipe_flows(b)
+    bplan = json.load(open(os.path.join(b, "plan.json")))
+    os.makedirs(os.path.join(c, "var"), exist_ok=True)
+    pf = os.path.join(c, "plan.json")
+    plan = json.load(open(pf)) if os.path.exists(pf) else {}
+    new = 0
+    for d, rec in sorted(bf.items()):
+        ok = sorted(k for k, x in rec.items() if x.get("pass"))
+        if d in plan or not ok:
+            continue
+        dst = os.path.join(c, "var", d, "orig")
+        if not os.path.isdir(dst):
+            shutil.copytree(os.path.join(b, "var", d, "orig"), dst)
+        plan[d] = {**bplan[d], "stage_b_pass": ok}
+        new += 1
+    json.dump(plan, open(pf, "w"), indent=1)
+    print(f"{len(bf)} stage-B designs read, {new} with a passing recipe added, {len(plan)} in stage C")
+
+
+def step_table(b, dirs):
+    a = stage_a(dirs)
+    bf = {}
+    for w in b.split(","):
+        for d, rec in recipe_flows(w).items():
+            bf.setdefault(d, {}).update(rec)
     print("| design | TT flags | default | recipes that pass | recipes that fail |")
     print("|---|---|---|---|---|")
     for d, r in sorted(a.items()):
@@ -89,7 +127,7 @@ def step_table(b, dirs):
 
 def main():
     step, b, dirs = sys.argv[1], sys.argv[2], sys.argv[3:]
-    {"stageb": step_stageb, "table": step_table}[step](b, dirs)
+    {"stageb": step_stageb, "stagec": step_stagec, "table": step_table}[step](b, dirs)
 
 
 if __name__ == "__main__":

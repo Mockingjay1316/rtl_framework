@@ -302,14 +302,14 @@ def step_report(a):
         fl = [f for j, f in flows.items() if j.startswith(s + "__")]
         cells = []
         for f in sorted(fl, key=lambda f: f["job"]):
-            _, v, _, r = f["job"].split("__")
+            v, _, r = f["job"][len(s) + 2:].split("__")  # the design name itself contains "__"
             tag = "PASS" if f.get("pass") else ("exit %s" % f["exit"] if f["exit"] else "%.2f" % (f.get("setup") or -99))
             if not f.get("pass") and f["exit"] == 0 and (f.get("slew") or 0):
                 tag += f" slew{f['slew']}"
             cells.append(f"{v}/{r}: {tag}")
-        print(f"| {s} | {pstr(pl['period'])} | {pl['orig_bound']:+.2f} | "
-              f"{'' if pl['naive2_bound'] is None else '%+.2f' % pl['naive2_bound']} | "
-              f"{pl['oracle_variant']} {pl['oracle_bound']:+.2f} | {'; '.join(cells)} |")
+        bnd = lambda x: "" if x is None else "%+.2f" % x  # closure plans (tighten.py, round2.py) carry no bounds
+        print(f"| {s} | {pstr(pl['period'])} | {bnd(pl.get('orig_bound'))} | {bnd(pl.get('naive2_bound'))} | "
+              f"{pl.get('oracle_variant', '')} {bnd(pl.get('oracle_bound'))} | {'; '.join(cells)} |")
 
 
 def main():

@@ -1,4 +1,4 @@
-# Composite third round (v2) and fourth round (v3): pair draws
+# Composite third (v2), fourth (v3) and fifth (v4) rounds: pair draws
 
 Both rounds draw from `pool_v2.txt` (the 70 components that passed stage 1 at least once) with
 `compose/pairs.py`, leaving out five components:
@@ -18,10 +18,20 @@ python3 research/task_gen/compose/pairs.py --pool pool_v2.txt --seed 20261220 --
 python3 research/task_gen/compose/pairs.py --pool pool_v2.txt --seed 20261221 --offset 7 \
   --exclude-pairs pairs_v0.tsv pairs_v1.tsv pairs_smoke.tsv pairs_v2.tsv \
   --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,jakedrew_qei --out pairs_v3.tsv
+# v4: 54 pairs; also leaves out the components that fail every time or cannot be redistributed:
+#   preethi8a_adaptive_lfsr_prng (fails gate-level tests), approximate_mac (no LICENSE),
+#   gmejiamtz, arminkardovic_montenegro_securekey, harshilkundety_ro_trng (composed RTL tests fail 6/6 each)
+python3 research/task_gen/compose/pairs.py --pool pool_v2.txt --seed 20261222 --offset 11 \
+  --exclude-pairs pairs_v0.tsv pairs_v1.tsv pairs_smoke.tsv pairs_v2.tsv pairs_v3.tsv \
+  --exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng \
+  --out pairs_v4.tsv
 ```
+
+The v2 and v3 commands also list `jakedrew_qei`; it is not in `pool_v2.txt`, so that exclusion has no effect.
 
 `pairs_v0.tsv` is `../pairs_v0.tsv`, `pairs_v1.tsv` is `../v1/pairs_v1.tsv`. `pairs_smoke.tsv` is the 1-pair smoke
 test of the composite pipeline. That pair is in `../pairs_v0.tsv` as well, so excluding it changes nothing.
 
 Chunks: v2a and v2b are pairs 1–22 and 23–44 of `pairs_v2.tsv`, run locally (`local_compose.sh`); v2c is
-pairs 45–65, run on amd64 (`remote_v2c.sh`). v3 (63 pairs) runs in three local chunks of 21: v3a, v3b, v3c.
+pairs 45–65, run on amd64 (`remote_v2c.sh`). v3 (63 pairs) runs in three local chunks of 21: v3a, v3b, v3c. v4 (54 pairs) runs in three local chunks of 18: v4a (pairs 1–18, CPUs 0-3), v4b (19–36, 4-7), v4c
+(37–54, 16-19); `queue_v4.sh` starts each when the run before it on those CPUs is done.

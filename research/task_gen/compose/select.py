@@ -4,7 +4,7 @@
 An instance is valid when an oracle variant (reference SDC, with or without R4) passes the agent's own signoff,
 the reference STA and the gate-level tests, and both naive starts (base, base + R4) fail the reference STA.
 The oracle is the passing variant with the fewest changes (plain reference SDC, then SDC + R4, then SDC + R7, then
-SDC + R5; oracle_R7 and oracle_R5 run only where oracle_R4 failed). R7 = R4 with post-route resizer timing back
+SDC + R5; oracle_R7 and oracle_R5 run only where oracle_R4 failed). R7 = R4 with post-GRT resizer timing
 on, for instances where R4 leaves only a small hold violation.
 Later records override earlier ones (re-runs). Prints one line per instance and, with --tsv, writes a table.
 
