@@ -8,7 +8,7 @@
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
-# sjsu_vga_music melody bch; default all). Re-running
+# sjsu_vga_music melody bch secengine demoscene; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -103,7 +103,7 @@ t_simonsays() { g closure --design $P/ttsky25a__tt_um_simonsays --oracle D4R4 --
   --passing-recipes "D4R1, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 10 nets violate max transition (108 pins, by up to 0.54 ns; weak 1x repair buffers drive all 10)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
-  --oracle-note "$FOUND D4R1 and D4R4 pass. On AREA 0 synthesis R4 and R7 leave 3 slew violations, R5 11, R3 17, R6 42 and R1 43; SD4 leaves 22 and the density perturbations 108-128." \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. On AREA 0 synthesis R4 and R7 leave 3 slew violations, R5 11, R3 17, R6 42 and R1 43; SD4 leaves 22 and the density perturbations 108-128. n-1 and n-2 fall below the design's utilization (59.6%), where global placement keeps the starting config's 60% target (GPL-0302) and places as it does; n+3 and n+4 (\`research/task_gen/data/classify/noise_eff/\`) leave 118 and 97 slew violations." \
   --oracle-flow-sec 87.0; }
 
 # sjsu (VGA bouncing logo), 20 ns
@@ -139,7 +139,28 @@ t_bch() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_bch_code_15_7_
   --passing-recipes "R6, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 4 nets violate max transition (35 pins, by up to 0.49 ns; weak 1x repair buffers drive all 4)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "R6, D4R4")" \
-  --oracle-note "$FOUND R6 and D4R4 pass. R1, which differs from R6 only by heuristic diode insertion, leaves 25 slew violations; the recipes that exclude 1x buffers miss setup (R3 -0.34 ns, R7 -0.37 ns, R5 -0.60 ns, R4 -0.89 ns); D4R1 leaves 26 slew violations, SD4 40, and the density perturbations 22-47. Its flows take 11-15 minutes, the longest of the closure tasks." \
+  --oracle-note "$FOUND R6 and D4R4 pass. R1, which differs from R6 only by heuristic diode insertion, leaves 25 slew violations; the recipes that exclude 1x buffers miss setup (R3 -0.34 ns, R7 -0.37 ns, R5 -0.60 ns, R4 -0.89 ns); D4R1 leaves 26 slew violations, SD4 40, and the density perturbations 22-47. Its flows take 11-15 minutes, the longest of the closure tasks. n-1 and n-2 fall below the design's utilization (59.1%), where global placement keeps the starting config's 60% target (GPL-0302) and places as it does; n+3 and n+4 (\`research/task_gen/data/classify/noise_eff/\`) leave 11 and 33 slew violations." \
   --oracle-flow-sec 767.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch}"; do for u in $t; do "t_$u"; done; done
+# The noise check is vacuous when the design fills more of the core than its configured placement density: global
+# placement raises the target to fit (GPL-0302) and n-2..n+2 place exactly as the starting config does. Such designs
+# also ran four perturbations above that target (t+1..t+4, research/task_gen/data/classify/noise_eff/).
+clamp() { echo "The design fills $1% of the core, more than its configured 60% placement density, so global placement raises the target to $2% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does ($3 slew violations each); four perturbations above that target ($4%, \`research/task_gen/data/classify/noise_eff/\`) leave $5."; }
+
+# chidam_secengine, 20 ns (overflow stage B)
+t_secengine() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_chidam_secengine --oracle D4R4 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 54 nets violate max transition (494 pins, by up to 0.93 ns; weak 1x repair buffers drive 44 of them) and 4 pins exceed max capacitance" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R4 leaves 24 slew violations, R7 31 (and misses setup by 0.01 ns), R6 93, SD4 291, R3 418 (setup -0.08 ns) and R1 450; R5 synthesizes past the tile (122% utilization, GPL-0301) and D4R1 fails detailed placement (DPL-0036). $(clamp 79.7 80 494 81-84 "411-501 slew violations")" \
+  --oracle-flow-sec 335.0; }
+
+# demoscenettsky, 20 ns (overflow stage B)
+t_demoscene() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_demoscenettsky --oracle D4R4 --controls R7 R4 R6 SD4 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 26 nets violate max transition (273 pins, by up to 0.61 ns; weak 1x repair buffers drive 25 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R7 -0.34 ns with no slew violation left, R3 -0.43 ns, R4 -0.64 ns); R6 leaves 27 slew violations, R1 and SD4 62 and D4R1 87; R5 fails detailed placement (DPL-0036). $(clamp 66.9 67 273 68-71 "294-350 slew violations and miss setup by 0.10-0.47 ns")" \
+  --oracle-flow-sec 140.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene}"; do for u in $t; do "t_$u"; done; done

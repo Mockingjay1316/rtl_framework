@@ -300,6 +300,15 @@ the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny
 with three seeds. On those three it fails with the mismatch counts validation saw (3,991, 1,983 and 3,189), and on
 two validated tasks it passes. It now runs on each oracle flow before its task is generated.
 
+**Vacuous density perturbations (`classify/noise_check.py`, `data/classify/noise_eff/`).** Where a design fills
+more of the core than its configured placement density, global placement raises the target to fit (GPL-0302), and a
+density perturbation that lands at or below that level places exactly as the starting config does: the noise test
+does not test anything. Six round-2 and round-3 designs had all four perturbations identical; an audit of every
+closure task found 15 committed tasks (rounds 1-3) with fewer than four perturbations that changed the placement.
+Each ran more perturbations above the clamp (n+3..n+5, or the new recipe t+K: K points above the target placement
+used) until it had four that change the placement; all of them fail, so no task changes, and the 15 READMEs now say
+so. noise_check runs on each candidate from now on.
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is

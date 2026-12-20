@@ -34,4 +34,4 @@ storage_mb = 20480
 # the declared artifact (/work) is copied in.
 environment_mode = "separate"
 user = "root"
-timeout_sec = 1800.0
+timeout_sec = 2006.0

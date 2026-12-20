@@ -196,6 +196,15 @@ def recipe(recipes, r, work, s, v):
             d = round(float(cfg["PL_TARGET_DENSITY"]) * 100) + int(r[1:])
             return {"PL_TARGET_DENSITY": d / 100, "PL_TARGET_DENSITY_PCT": d}
         return {"PL_TARGET_DENSITY_PCT": int(cfg.get("PL_TARGET_DENSITY_PCT", 60)) + int(r[1:])}
+    if r[:2] == "t+" and r[2:].isdigit():
+        # "t+K": K points above the density global placement actually used. When the design's utilization exceeds
+        # its configured density, global placement raises the target to fit (GPL-0302) and n-K/n+K change nothing;
+        # plan.json's gpl_target_pct (the default flow's GPL-0023 "Placement target density") is that target.
+        d = int(json.load(open(os.path.join(work, "plan.json")))[s]["gpl_target_pct"]) + int(r[2:])
+        cfg = json.load(open(os.path.join(work, "var", s, v, "config.json")))
+        if "PL_TARGET_DENSITY" in cfg:
+            return {"PL_TARGET_DENSITY": d / 100, "PL_TARGET_DENSITY_PCT": d}
+        return {"PL_TARGET_DENSITY_PCT": d}
     raise SystemExit(f"unknown recipe {r}")
 
 

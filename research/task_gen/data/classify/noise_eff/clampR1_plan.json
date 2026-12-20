@@ -1,0 +1,26 @@
+{
+ "ttsky25a__tt_um_stochastic_integrator_tt9_CL123abc": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "gpl_target_pct": 63
+ },
+ "ttsky25b__tt_um_tiny_hardware_authentication_engine": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "gpl_target_pct": 72
+ },
+ "ttsky26e__tt_um_flex_mac": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "gpl_target_pct": 62
+ },
+ "ttsky25a__tt_um_vga_clock": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "gpl_target_pct": 61
+ }
+}

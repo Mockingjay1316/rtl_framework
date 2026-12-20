@@ -1,0 +1,28 @@
+# Density perturbations that change the placement (noise_eff)
+
+The classification calls a failing design "tool-limited" only if four density perturbations of its starting config
+(n-2, n-1, n+1, n+2: `PL_TARGET_DENSITY_PCT` moved by that many points) fail as well, so the failure is not layout
+noise that any small change fixes. That test is vacuous where the design fills more of the core than the
+perturbed density: global placement then raises the target to fit (OpenROAD `GPL-0302`, "Target density ... is
+too low for the available free area"; `GPL-0023` reports the density it used) and places exactly as it would at
+that raised target. A perturbation that lands at or below the design's utilization, or on the target the starting
+config itself was raised to, repeats the starting config's placement (tc503_countdown_timer's default and n+1 runs
+give identical values).
+
+`research/task_gen/classify/noise_check.py` reads each noise run's global-placement log and reports which runs kept
+their own target. Run over every closure task's design (rounds 1-3, December 2026), it found 15 committed tasks
+with fewer than four perturbations that changed the placement. Each then ran more perturbations above the clamp
+(`pipe_search.py` recipes n+3, n+4, n+5, or t+1..t+4: K points above the target global placement used, from the
+plan's `gpl_target_pct`), until it had at least four that change the placement. **Every one of them fails**, so no
+task's verdict changes; each task's README now says which perturbations were clamped and what the extra ones left.
+
+| file | designs | runs |
+|---|---|---|
+| `clampR1_*` | stochastic_integrator_tt9_CL123abc (63%), tiny_hardware_authentication_engine (72%), flex_mac (62%), vga_clock (61%): first classification | t+1..t+4 |
+| `clampC_*` | akim_tinydma (65%), digit_serial_divider (66%), lmdp0411_motor_ctrl (75%), rvce_uart_crc_cmd (65%): round 2; chidam_secengine (80%), demoscenettsky (67%): round 3, before their tasks were made | t+1..t+4 |
+| `noiseX_*` | simonsays, tc503_countdown_timer, top_axis_uart, bch_code_15_7_2, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey, haydenevans_top | n+3, n+4 |
+| `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
+
+(percentages: the target global placement raised the density to.) Each `*_flows.jsonl` line is one flow's signoff
+metrics (`pipe_search.py collect`), as in `../cls2/`. From round 3 on, `noise_check.py` runs on each candidate
+before its task is made.

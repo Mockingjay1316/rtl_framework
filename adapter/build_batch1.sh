@@ -11,9 +11,11 @@ g() { python3 adapter/generate.py "$@" --out "$OUT"; }
 g closure --design $P/ttsky25a__tt_um_sortaALUAriaMitra --oracle R4 --passing-recipes "R1, R3, R4, R5" \
   --fail-note "the flow finishes but 2 nets violate max transition (by up to 0.21 ns; weak 1x repair buffers drive them)" --oracle-flow-sec 62.9
 g closure --design $P/ttsky25a__tt_um_stochastic_integrator_tt9_CL123abc --oracle R4 --controls R1 R3 --passing-recipes "R4" \
-  --fail-note "the flow finishes but 16 nets violate max transition (by up to 0.47 ns; weak 1x repair buffers drive them)" --oracle-flow-sec 166.2
+  --fail-note "the flow finishes but 16 nets violate max transition (by up to 0.47 ns; weak 1x repair buffers drive them)" --oracle-note "It was found by the failure classification, which ran the default config, four density perturbations, recipes R1/R3/R4/R5 and random configs on this design. The design fills 62.9% of the core, more than its configured 60% placement density, so global placement raises the target to 63% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (64-67%, \`research/task_gen/data/classify/noise_eff/\`) leave 159-206 slew violations." \
+  --oracle-flow-sec 166.2
 g closure --design $P/ttsky25a__tt_um_vga_clock --oracle R4 --controls R1 --passing-recipes "R3, R4, R5" \
-  --fail-note "the flow finishes but 4 nets violate max transition (by up to 0.16 ns; weak 1x repair buffers drive them)" --oracle-flow-sec 110.2
+  --fail-note "the flow finishes but 4 nets violate max transition (by up to 0.16 ns; weak 1x repair buffers drive them)" --oracle-note "It was found by the failure classification, which ran the default config, four density perturbations, recipes R1/R3/R4/R5 and random configs on this design. The design fills 60.3% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 place exactly as the starting config does; four perturbations above that target (62-65%, \`research/task_gen/data/classify/noise_eff/\`) leave 43-68 slew violations." \
+  --oracle-flow-sec 110.2
 g closure --design $P/ttsky26b__tt_um_arfanghani_design1_top --oracle R4 --controls R1 --passing-recipes "R3, R4, R5" \
   --fail-note "the flow finishes but 5 nets violate max transition (by up to 0.04 ns; weak 1x repair buffers drive them)" --oracle-flow-sec 72.1
 g closure --design $P/ttsky26b__tt_um_dean_foulds_ai_accelerator --oracle R4 --controls R1 R3 --passing-recipes "R4, R5" \
@@ -21,7 +23,8 @@ g closure --design $P/ttsky26b__tt_um_dean_foulds_ai_accelerator --oracle R4 --c
 g closure --design $P/ttsky26d__tt_um_ternara_tau_seed --oracle R4 --controls R1 R3 --passing-recipes "R4" \
   --fail-note "the flow finishes but 19 nets violate max transition (by up to 0.58 ns; mostly weak 1x repair buffers drive them)" --oracle-flow-sec 78.9
 g closure --design $P/ttsky26e__tt_um_flex_mac --oracle R4 --controls R1 R3 --passing-recipes "R4" \
-  --fail-note "the flow finishes but 18 nets violate max transition (by up to 0.29 ns; weak 1x repair buffers drive them, one net carries inserted antenna diodes)" --oracle-flow-sec 119.8
+  --fail-note "the flow finishes but 18 nets violate max transition (by up to 0.29 ns; weak 1x repair buffers drive them, one net carries inserted antenna diodes)" --oracle-note "It was found by the failure classification, which ran the default config, four density perturbations, recipes R1/R3/R4/R5 and random configs on this design. The design fills 61.6% of the core, more than its configured 60% placement density, so global placement raises the target to 62% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does (n+2 lands on that target); four perturbations above that target (63-66%, \`research/task_gen/data/classify/noise_eff/\`) leave 194-222 slew violations." \
+  --oracle-flow-sec 119.8
 # closure, search-limited (oracle = the random config that passed; every fixed recipe fails)
 g closure --design $P/ttsky25a__tt_um_mikael --cls search-limited --oracle rand2 \
   --oracle-overrides adapter/oracles/ttsky25a__tt_um_mikael__rand2.json --controls R4 R5 \

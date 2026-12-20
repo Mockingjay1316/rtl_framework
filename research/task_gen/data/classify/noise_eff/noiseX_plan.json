@@ -1,0 +1,110 @@
+{
+ "ttsky25a__tt_um_simonsays": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1298.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.872118180135689,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_tc503_countdown_timer": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1138.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.268708729539561,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_top_axis_uart": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1118.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.916261870088581,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_bch_code_15_7_2": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "944.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.8846365002038925,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1093.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.470788865661788,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_arminkardovic_montenegro_securekey": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1169.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 70.22610958190221,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26c__tt_um_haydenevans_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1088.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.5674573194175014,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ }
+}

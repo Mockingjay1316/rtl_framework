@@ -65,7 +65,7 @@ t_top_axis_uart() { g closure --design $P/ttsky25b__tt_um_top_axis_uart --oracle
   --passing-recipes "SD4, R5, R7, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 5 nets violate max transition (45 pins, by up to 0.12 ns; weak 1x repair buffers drive them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R5, R7, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. SD4 passes (setup +11.27 ns), as do R5, R7 and D4R4. R4 leaves 4 slew violations (R7, which adds post-GRT resizer timing back, removes them), R6 13, D4R1 18, R1 60 and R3 150 plus an antenna violation; the density perturbations leave 21-28." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. SD4 passes (setup +11.27 ns), as do R5, R7 and D4R4. R4 leaves 4 slew violations (R7, which adds post-GRT resizer timing back, removes them), R6 13, D4R1 18, R1 60 and R3 150 plus an antenna violation; the density perturbations leave 21-28. n-2 falls below the design's utilization (59.0%), where global placement raises its target to 59% and places as n-1 does (GPL-0302); n+3 and n+4 (\`research/task_gen/data/classify/noise_eff/\`) leave 11 and 18 slew violations." \
   --oracle-flow-sec 63.3; }
 
 # 8_bit_cpu, 20 ns: tool-limited like batch 1
@@ -142,7 +142,7 @@ t_haydenevans() { g closure --design $P/ttsky26c__tt_um_haydenevans_top --oracle
   --passing-recipes "D4R1, D4R4" --cls tool-limited \
   --fail-note "the flow finishes with +1.57 ns of setup slack, but 26 nets violate max transition (279 pins, by up to 0.39 ns; weak 1x repair buffers drive them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass (setup +4.58 and +3.84 ns). SD4 alone leaves 122 slew violations. On AREA 0 synthesis, R1 and R6 leave 76 and 27, while the recipes that exclude 1x buffers trade them for setup (R3 -0.21 ns, R7 -0.25 ns, R4 -0.75 ns); R5 did not finish in 30 minutes. The density perturbations leave 219-260 slew violations." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass (setup +4.58 and +3.84 ns). SD4 alone leaves 122 slew violations. On AREA 0 synthesis, R1 and R6 leave 76 and 27, while the recipes that exclude 1x buffers trade them for setup (R3 -0.21 ns, R7 -0.25 ns, R4 -0.75 ns); R5 did not finish in 30 minutes. The density perturbations leave 219-260 slew violations. n-2 falls below the design's utilization (58.4%), where global placement raises its target to 59% and places as n-1 does (GPL-0302); n+3 and n+4 (\`research/task_gen/data/classify/noise_eff/\`) leave 238 and 237 slew violations." \
   --oracle-flow-sec 109.3; }
 
 # meriac_play_tune, 20 ns: DELAY 4 synthesis alone passes with ~10 ns of slack; the repair recipes pass only by 0.01-0.15 ns
@@ -166,7 +166,7 @@ t_tc503() { g closure --design $P/ttsky25a__tt_um_tc503_countdown_timer --oracle
   --passing-recipes "R3, R4, R7, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.35 ns; weak 1x repair buffers drive them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R7 and D4R4 pass. R1 leaves 57 slew violations, R6 18, SD4 11, D4R1 22 and R5 8; the density perturbations leave 77-88." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R7 and D4R4 pass. R1 leaves 57 slew violations, R6 18, SD4 11, D4R1 22 and R5 8; the density perturbations leave 77-88. The design fills 60.2% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 place exactly as the starting config does; n+3, n+4 and n+5 (\`research/task_gen/data/classify/noise_eff/\`) leave 119, 98 and 95 slew violations." \
   --oracle-flow-sec 112.0; }
 
 # Sai222777, 20 ns: R3 fails where R4 passes (what R3 adds after the last repair loads the nets again)
@@ -259,7 +259,7 @@ t_motor_ctrl() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_lmdp041
   --passing-recipes "R4, R7" --cls tool-limited \
   --fail-note "the flow finishes but 31 nets violate max transition (324 pins, by up to 0.38 ns; weak 1x repair buffers drive 29 of them and logic cells 2)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4 and R7 pass: they exclude 1x buffers and leave out heuristic diodes. R3 leaves 60 slew violations (and only +1.01 ns of setup slack), R1 123 and R6 48. R5 stops in post-placement design repair (the 8 GB cap); D4R1 and D4R4 fail in detailed placement (DPL-0036) and SD4 did not finish in 30 minutes. The density perturbations leave 324 each." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4 and R7 pass: they exclude 1x buffers and leave out heuristic diodes. R3 leaves 60 slew violations (and only +1.01 ns of setup slack), R1 123 and R6 48. R5 stops in post-placement design repair (the 8 GB cap); D4R1 and D4R4 fail in detailed placement (DPL-0036) and SD4 did not finish in 30 minutes. The density perturbations leave 324 each. The design fills 74.3% of the core, more than its configured 60% placement density, so global placement raises the target to 75% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (76-79%, \`research/task_gen/data/classify/noise_eff/\`) leave 286-390 slew violations." \
   --oracle-flow-sec 143.6; }
 
 # ttsky26a vga_clock passes stage C too, but it is the same project as closure-vga_clock (Matt Venn's VGA clock), so it
@@ -349,7 +349,7 @@ t_audio_chip() { g closure --design $P/ttsky26a__tt_um_rongbin99_happyredmaplele
   --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.28 ns; weak 1x repair buffers drive them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7 and D4R4 pass: the recipes that exclude 1x buffers. R1 leaves 22 slew violations, R6 11, SD4 13 and D4R1 12; the density perturbations leave 77-124." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7 and D4R4 pass: the recipes that exclude 1x buffers. R1 leaves 22 slew violations, R6 11, SD4 13 and D4R1 12; the density perturbations leave 77-124. The design fills 60.7% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 place exactly as the starting config does; n+3, n+4 and n+5 (\`research/task_gen/data/classify/noise_eff/\`) leave 84, 110 and 98 slew violations." \
   --oracle-flow-sec 100.0; }
 
 # strasti, 20 ns: an easy one; every repair recipe passes, only DELAY 4 synthesis alone and the density perturbations fail
@@ -365,7 +365,7 @@ t_tinydma() { g closure --design $P/ttsky26b__tt_um_akim_tinydma --oracle R4 --c
   --passing-recipes "R4, R7, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 23 nets violate max transition (236 pins, by up to 0.45 ns; weak 1x repair buffers drive them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4, R7 and D4R4 pass: each excludes 1x buffers and leaves out heuristic diodes. R3 leaves 56 slew violations, R5 41, R1 151, R6 48, SD4 175 and D4R1 170; the density perturbations leave 236 each." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4, R7 and D4R4 pass: each excludes 1x buffers and leaves out heuristic diodes. R3 leaves 56 slew violations, R5 41, R1 151, R6 48, SD4 175 and D4R1 170; the density perturbations leave 236 each. The design fills 64.4% of the core, more than its configured 60% placement density, so global placement raises the target to 65% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (66-69%, \`research/task_gen/data/classify/noise_eff/\`) leave 218-256 slew violations." \
   --oracle-flow-sec 128.0; }
 
 # preethi8a_adaptive_lfsr_prng, 20 ns (overflow stage B): an easy one, like strasti
@@ -389,7 +389,7 @@ t_digit_serial_divider() { g closure --design $P/ttsky26b__tt_um_digit_serial_di
   --passing-recipes "D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 21 nets violate max transition (202 pins, by up to 0.35 ns; weak 1x repair buffers drive 19 of them, and 2 carry inserted diodes)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Only D4R4 passes. R4 leaves 18 slew violations and R7 21; R1 145, R6 54, SD4 38 and D4R1 46; R3 and R5 fail in detailed placement (DPL-0036), and the density perturbations leave 202 each." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Only D4R4 passes. R4 leaves 18 slew violations and R7 21; R1 145, R6 54, SD4 38 and D4R1 46; R3 and R5 fail in detailed placement (DPL-0036), and the density perturbations leave 202 each. The design fills 65.2% of the core, more than its configured 60% placement density, so global placement raises the target to 66% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (67-70%, \`research/task_gen/data/classify/noise_eff/\`) leave 183-198 slew violations." \
   --oracle-flow-sec 139.0; }
 
 # jonathanbytes_alu8_serial, 20 ns
@@ -431,7 +431,7 @@ t_securekey() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_arminkar
   --passing-recipes "D4R1, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 13 nets violate max transition (137 pins, by up to 0.24 ns; weak 1x repair buffers drive 12 of them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. On AREA 0 synthesis no recipe clears the slew: R4 and R7 leave 3 violations, R5 14, R3 15, R6 54 and R1 75; SD4 leaves 55 and the density perturbations 137-156." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. On AREA 0 synthesis no recipe clears the slew: R4 and R7 leave 3 violations, R5 14, R3 15, R6 54 and R1 75; SD4 leaves 55 and the density perturbations 137-156. The design fills 60.8% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 place exactly as the starting config does; n+3, n+4 and n+5 (\`research/task_gen/data/classify/noise_eff/\`) leave 87, 110 and 131 slew violations." \
   --oracle-flow-sec 83.0; }
 
 # poket_animal, 20 ns: an easy one; every repair recipe passes
@@ -519,7 +519,7 @@ t_uart_crc_cmd() { g closure --design $P/ttsky26e__tt_um_rvce_uart_crc_cmd --ora
   --passing-recipes "D4R1, D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 8 nets violate max transition (74 pins, by up to 0.21 ns; weak 1x repair buffers drive 7 of them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. R4 and R7 clear the slew but miss setup on input-to-register paths by 0.33 ns (3 endpoints), and R3 by 0.58 ns with 10 slew violations; R1 leaves 75 slew violations, R6 37 and SD4 33; R5 fails detailed placement (DPL-0036), and the density perturbations leave 74 each." \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. R4 and R7 clear the slew but miss setup on input-to-register paths by 0.33 ns (3 endpoints), and R3 by 0.58 ns with 10 slew violations; R1 leaves 75 slew violations, R6 37 and SD4 33; R5 fails detailed placement (DPL-0036), and the density perturbations leave 74 each. The design fills 64.7% of the core, more than its configured 60% placement density, so global placement raises the target to 65% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (66-69%, \`research/task_gen/data/classify/noise_eff/\`) leave 66-86 slew violations." \
   --oracle-flow-sec 135.0; }
 
 # ttsky26b's 8_bit_cpu (IsaiSHL/IEEE_NanoIPN_D1), 20 ns: a different project from ttsky26a's 8_bit_cpu above
