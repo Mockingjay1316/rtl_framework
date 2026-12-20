@@ -691,7 +691,8 @@ Outcomes:
   `onchip_adder_nm`, `prathiba_finite_sbox`, `spacewar`.
 - **Dropped:** `snpu`; its variants fail Yosys checks (544 errors, from a combinational loop in its RNG).
 - **Picked but no variant passed a real flow:** `alu_bns` (8 ns; best ret3/R1 +0.40 ns but 20 slew
-  violations; R3, R4 and R5 all at −0.13 to −0.35 ns).
+  violations; R3, R4 and R5 all at −0.13 to −0.35 ns). Flow round 7 (DELAY 4 + repair, see below) later found
+  an oracle: ret2 + D4R4, +1.30 ns.
 - **Passed only in a second flow round** (R3 and R5 on ret2 / ret3 / iret3): `kb2ghz_xalu` (4 ns, ret3 + R3,
   +0.02 ns; ret2 + R5 −0.00) and `secd_8_array_mult` (4 ns, ret2 + R5, +0.04 ns; ret3 + R5 and iret3 + R5 pass
   too). Both became tasks.
@@ -735,9 +736,9 @@ Outcomes so far:
 |---|---|---|---|---|
 | approximate_mac | 6 ns | ret2 + R1, +0.16 | −1.00 (R1), −1.14 (start) | **task**, later removed (no license) |
 | udxs | 8 ns | ret2 + R1, +1.51 | −2.15 (R1), −2.12 (start) | **task** |
-| strasti | 5.5, 6 ns | R1 +0.33 (ret2) / +0.81 (ret3) at 6 ns, with 22 slew vio; slew-clean recipes −0.02 to −0.17 | −1.36 (R1, 6 ns) | no: slew vs setup |
-| vga_ascii | 9 ns | R6 +1.10 (iret3) with 7 slew vio; slew-clean recipes −0.12 to −0.36 | −2.31 (R1) | no: slew vs setup |
-| sumedh350_dot4 | 9, 10 ns | R1 +1.98 (ret2, 10 ns) with 79 slew vio; slew-clean recipes −0.31 to −0.78 | −2.80 (R1, 10 ns) | no: slew vs setup |
+| strasti | 5.5, 6 ns | R1 +0.33 (ret2) / +0.81 (ret3) at 6 ns, with 22 slew vio; slew-clean recipes −0.02 to −0.17; **round 7: ret2 + D4R1 +0.12** | −1.36 (R1, 6 ns); −0.09 (D4R1) | **task** (round 7) |
+| vga_ascii | 9 ns | R6 +1.10 (iret3) with 7 slew vio; slew-clean recipes −0.12 to −0.36; **round 7: ret2 + D4R4 +1.78** | −2.31 (R1); −1.16 (D4R4) | **task** (round 7) |
+| sumedh350_dot4 | 9, 10 ns | R1 +1.98 (ret2, 10 ns) with 79 slew vio; slew-clean recipes −0.31 to −0.78; **round 7: iret3 + D4R4 +2.98** | −2.80 (R1, 10 ns); −3.74 (D4R4) | **task** (round 7, L = 3) |
 | parakeet, rebeccargb_intercal_alu | 12.5, 10.5 ns | ret2 does not fit the tile (DPL-0036; 177% utilization) | | dropped |
 | malex1269_rana_dorada, peterm_weebiano | 9.5, 13 ns | picked once ret3/iret3 were bounded; every variant overflows the tile (103–109%) | | dropped |
 | vmm_bnn | 6.5 ns | even naive2 needs 117% utilization | | dropped |
@@ -756,8 +757,23 @@ the classification ladder (`make_jobs.EXTRA_RECIPES`):
 
 Every slew-clean flow (R4, R5, R7) gave up 0.3–0.6 ns of setup and missed. Two looser clocks were also tried:
 sumedh350_dot4 at 10 ns, and strasti at 6 ns. Neither changed this. vga_ascii at 9.5 ns no longer counts as
-infeasible as written: its original bound there is −0.11, above the −0.3 ns threshold. These three are left
-as no-oracle.
+infeasible as written: its original bound there is −0.11, above the −0.3 ns threshold.
+
+**Flow round 7 (2026-12-20): DELAY 4 synthesis plus repair.** Classification round 2 showed that DELAY 4
+synthesis followed by a repair recipe (D4R1, D4R4) fixes exactly this trade-off: DELAY 4 buys setup room and the
+repair recipe then clears the slew. The three designs were rerun at the same clocks with D4R1, D4R4 and SD4 on
+ret2, ret3 and iret3, plus naive2 with D4R1 and D4R4 (33 flows, `flows7` rows in `flows.jsonl`). All three now
+have an oracle, and naive registering with the same recipes still fails:
+- strasti @ 6 ns: ret2 passes with D4R1 (+0.12 ns) and D4R4 (+0.07); ret3 and iret3 pass too (+0.91, +0.14).
+  naive2 misses by 0.09 (D4R1) and 0.08 ns (D4R4). Task `pipeline-strasti-6ns-l2` (ret2 + D4R1).
+- vga_ascii @ 9 ns: ret2 + D4R4 +1.78 ns, ret3 + D4R1 +1.91, iret3 + SD4 +2.31; naive2 −0.62 / −1.16 ns.
+  Task `pipeline-vga_ascii-9ns-l2` (ret2 + D4R4).
+- sumedh350_dot4 @ 10 ns: only iret3 + D4R4 passes (+2.98 ns); no latency-2 variant does (ret2 + D4R4 fails in
+  detailed placement, ret2 + D4R1 keeps 184 slew violations). naive2 −3.74 ns. Task
+  `pipeline-sumedh350_dot4-10ns-l3` (iret3 + D4R4).
+Each task has two controls: naive2 with the oracle's recipe, and the oracle RTL with SD4 (slew violations). All
+three validate (`adapter/build_batch4.sh r7`). The same rerun on the combinational alu_bns (8 ns) gives ret2 +
+D4R4 +1.30 ns against naive2 −2.09 ns: task `pipeline-alu_bns-8ns-l2` (`adapter/build_batch2.sh r7`), validated.
 
 **Area.** Five of the 11 picks overflow the tile once registers are added. The pick step could screen for
 this from the synthesized area it already has.

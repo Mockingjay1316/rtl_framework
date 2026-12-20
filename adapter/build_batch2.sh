@@ -14,6 +14,7 @@ bnote() { echo "its zero-wire synthesis bound at $1 ns is $2 ns (best of three s
 DATA='`research/task_gen/data/pipeline/search_v1/` (`bound.jsonl`, `flows.jsonl`, `plan.json`, `report.md`; made by
   `research/task_gen/pipeline/pipe_search.py`) and `research/task_gen/README.md` §3.'
 g() { python3 adapter/generate.py pipeline "$@" --data-note "$DATA" --out "$OUT"; }
+base() {
 g --design $P/tt09__tt_um_array_mult_structural_sectionD_group3 --period 5 --max-latency 2 \
   --oracle-rtl $V/array_mult_structural_sectiond_group3/ret2/src/pipe.v --oracle-recipe R1 \
   --control "naive2=$V/array_mult_structural_sectiond_group3/naive2/src/pipe.v:R1" \
@@ -56,3 +57,18 @@ g --design $P/tt09__tt_um_secd_8_array_mult --period 4 --max-latency 2 \
   --control "naive2=$V/secd_8_array_mult/naive2/src/pipe.v:R1" \
   --bound-note "$(bnote 4 −0.85)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 0.85 ns with recipe R1 and 0.95 ns with R4; the same retimed RTL misses by 0.17 ns with default settings and 0.18 ns with R1" \
   --slack-note "The oracle's slack is small (setup +0.04 ns, hold +0.04 ns): it shows feasibility, not a comfortable margin." --reset-note "$COMB" --oracle-flow-sec 41.8
+}
+
+# Flow round 7 (2026-12-20, `flows7`; same search directory, results appended to flows.jsonl): alu_bns, the one
+# combinational pick where no recipe passed (ret3 + R1 kept 20 slew violations, slew-clean recipes missed setup),
+# retried with DELAY 4 synthesis plus repair (D4R1, D4R4) and DELAY 4 alone (SD4). ret2 + D4R4 passes.
+r7() {
+g --design $P/ttsky26a__tt_um_alu_bns --period 8 --max-latency 2 \
+  --oracle-rtl $V/alu_bns/ret2/src/pipe.v --oracle-recipe D4R4 \
+  --control "naive2=$V/alu_bns/naive2/src/pipe.v:D4R4" --control "sd4=$V/alu_bns/ret2/src/pipe.v:SD4" \
+  --bound-note "$(bnote 8 −1.84)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 2.09 ns with the same recipe (2.00 ns with D4R1); the retimed RTL with DELAY 4 synthesis alone (SD4) meets setup but has 11 slew violations and with D4R1 12; in the first flow rounds R1 left 20 slew violations (ret3, +0.40 ns) and R3, R4 and R5 missed setup by 0.13-0.35 ns" \
+  --slack-note "The oracle's setup slack is +1.30 ns." --reset-note "$COMB" --oracle-flow-sec 67.8
+}
+
+# usage: build_batch2.sh [base] [r7]   (no argument runs both)
+for t in "${@:-base r7}"; do for u in $t; do "$u"; done; done
