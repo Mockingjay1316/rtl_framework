@@ -8,7 +8,8 @@
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
-# sjsu_vga_music melody bch secengine demoscene; default all). Re-running
+# sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na
+# signal_detector present; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -163,4 +164,78 @@ t_demoscene() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_demoscen
   --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R7 -0.34 ns with no slew violation left, R3 -0.43 ns, R4 -0.64 ns); R6 leaves 27 slew violations, R1 and SD4 62 and D4R1 87; R5 fails detailed placement (DPL-0036). $(clamp 66.9 67 273 68-71 "294-350 slew violations and miss setup by 0.10-0.47 ns")" \
   --oracle-flow-sec 140.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene}"; do for u in $t; do "t_$u"; done; done
+# dheeeraaj_sine_chirp_beacon, 20 ns (its default flow ran on amd64; a local rerun for the slew detail gave the same values)
+t_sine_chirp() { g closure --design $P/ttsky26a__tt_um_dheeeraaj_sine_chirp_beacon --oracle R6 --controls R1 D4R1 SD4 \
+  --passing-recipes "R6, R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (53 pins, by up to 0.09 ns; weak 1x repair buffers drive 4 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R6, R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R6 passes, as do R3, R4, R5, R7 and D4R4. R1, which differs from R6 only by heuristic diode insertion, leaves 22 slew violations, D4R1 11 and SD4 60; the density perturbations leave 53-69." \
+  --oracle-flow-sec 61.0; }
+
+# sriaxi4lite_top, 20 ns
+t_sriaxi() { g closure --design $P/ttsky26a__tt_um_sriaxi4lite_top --oracle D4R1 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R1, D4R4, R5" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (44 pins, by up to 0.11 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4, R5")" \
+  --oracle-note "$FOUND D4R1 passes, as do D4R4 and R5. R4 and R7 leave 4 slew violations, R6 9, R3 14, R1 18 and SD4 20; the density perturbations leave 33 each (at different setup slack, so they do move the placement)." \
+  --oracle-flow-sec 69.0; }
+
+# CFG_WDT, 20 ns (its default flow ran on amd64; a local rerun for the slew detail gave the same values)
+t_cfg_wdt() { g closure --design $P/ttsky26b__tt_um_CFG_WDT --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (53 pins, by up to 0.28 ns; weak 1x repair buffers drive all 5)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R1 leaves 26 slew violations, R6 17 and SD4 11; the density perturbations leave 44-55." \
+  --oracle-flow-sec 79.0; }
+
+# advun, 20 ns (its default flow ran on amd64; a local rerun for the slew detail gave the same values)
+t_advun() { g closure --design $P/ttsky26b__tt_um_advun --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 13 nets violate max transition (139 pins, by up to 0.20 ns; weak 1x repair buffers drive all 13)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R1 and R6 leave 10 slew violations each and SD4 50; the density perturbations leave 114-153." \
+  --oracle-flow-sec 65.0; }
+
+# amin_hong_ooo_cpu, 20 ns
+t_ooo_cpu() { g closure --design $P/ttsky26b__tt_um_amin_hong_ooo_cpu --oracle D4R4 --controls R7 R4 R6 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 26 nets violate max transition (265 pins, by up to 0.66 ns; weak 1x repair buffers drive 24 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R7 leaves 10 slew violations, R4 13, SD4 39, D4R1 70, R6 93, R3 127 and R1 330, and R5 runs out of memory (8 GB) in the post-placement repair; the density perturbations leave 301-310." \
+  --oracle-flow-sec 92.0; }
+
+# arfanghani_design2_top, 20 ns (a different project from the first classification's closure-arfanghani_design1_top
+# by the same author, in its own repo)
+t_rak_design2() { g closure --design $P/ttsky26b__tt_um_arfanghani_design2_top --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (99 pins, by up to 0.25 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every repair recipe passes; SD4 leaves 31 slew violations and the density perturbations 97-117, so the task is easy but not noise." \
+  --oracle-flow-sec 70.0; }
+
+# basic_na, 20 ns
+t_basic_na() { g closure --design $P/ttsky26b__tt_um_basic_na --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 8 nets violate max transition (88 pins, by up to 0.27 ns; weak 1x repair buffers drive all 8)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every repair recipe passes except R5, which runs out of memory (8 GB) in the post-placement repair; SD4 leaves 11 slew violations and the density perturbations 48-110." \
+  --oracle-flow-sec 71.0; }
+
+# signal_detector, 20 ns (overflow stage C)
+t_signal_detector() { local PC=stageC2; g closure --design $P/ttsky26a__tt_um_signal_detector --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but one net violates max transition (11 pins, by up to 0.16 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every repair recipe passes; SD4 and each density perturbation leave the same net's 11 slew violations, so the task is easy but not noise." \
+  --oracle-flow-sec 53.0; }
+
+# present (PRESENT block cipher), 20 ns (its default flow ran on amd64; a local rerun for the slew detail gave the
+# same values)
+t_present() { g closure --design $P/ttsky26a__tt_um_present --oracle D4R4 --controls R6 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 51 nets violate max transition (374 pins, by up to 0.76 ns; weak 1x repair buffers drive 31 of them) and one pin exceeds max capacitance" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R1, R3, R4, R5 and R7 fail detailed placement (DPL-0036); R6 leaves 128 slew violations, SD4 57 and D4R1 216. $(clamp 74.7 75 374 76-79 "369 slew violations (76%) or fail detailed placement (77-79%)")" \
+  --oracle-flow-sec 118.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present}"; do for u in $t; do "t_$u"; done; done
