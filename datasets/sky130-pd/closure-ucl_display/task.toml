@@ -1,0 +1,37 @@
+schema_version = "1.4"
+# Everything the verifier needs from the agent is under /work; flow run directories are not collected.
+artifacts = [{ source = "/work", destination = "work", exclude = ["runs", "sim_build", "*.vcd", "*.fst", "__pycache__"] }]
+
+[task]
+name = "rtlbench/closure-ucl_display"
+description = "Make the Tiny Tapeout tile tt_um_ucl_display pass SKY130 signoff by changing LibreLane flow-tuning settings only."
+keywords = ["sky130", "librelane", "signoff", "closure", "tinytapeout"]
+
+[metadata]
+family = "closure"
+difficulty = "medium"
+source_design = "tt_um_ucl_display"
+source_repo = "https://github.com/DontAssk/tt-aaaa"
+source_commit = "4c25d6a8401bcda23d124903cee34611c94783c9"
+license = "Apache-2.0"
+oracle = "recipe SD4"
+expected_rewards = { oracle = 1.0, nop = 0.0, r1 = 0.0 }
+
+[agent]
+user = "agent"
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "no-network"
+workdir = "/work"
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+
+[verifier]
+# Separate container built from tests/Dockerfile: the hidden files never enter the agent's container, and only
+# the declared artifact (/work) is copied in.
+environment_mode = "separate"
+user = "root"
+timeout_sec = 1800.0

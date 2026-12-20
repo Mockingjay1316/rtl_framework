@@ -7,7 +7,8 @@
 # the controls are the recipes that fail. Records: research/task_gen/data/classify/cls2/. SRC = where the
 # research outputs were produced.
 # usage: build_batch6.sh [task ...]   (tasks: skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro
-# dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf;
+# dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf
+# adc3542 rsa_simple ucl_display bb5 bit_clock;
 # default all). PB=stageB2 points prov() at the overflow stage-B file for designs that ran there. Re-running regenerates a
 # task with a new hidden seed, so name only the tasks to (re)build.
 set -euo pipefail
@@ -189,4 +190,48 @@ t_rh_bf() { g closure --design $P/ttsky25b__tt_um_rh_bf_top --oracle R4 --contro
   --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4, R7 and D4R4 pass: each excludes 1x buffers and leaves out heuristic diodes. R3 leaves 14 slew violations, R1 24, R6 15, SD4 51, D4R1 14 and R5 31; the density perturbations leave 75-96." \
   --oracle-flow-sec 109.9; }
 
-for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf}"; do for u in $t; do "t_$u"; done; done
+# The next five ran stage B in the overflow dir (stageB2_flows.jsonl).
+
+# barrylee911_adc3542_ddr, 12.5 ns: misses setup too; only DELAY 4 synthesis with the repair-last recipe passes, and every
+# repair recipe on AREA 0 synthesis stops in post-placement repair (the 8 GB cap)
+t_adc3542() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_barrylee911_adc3542_ddr --oracle D4R4 --controls SD4 D4R1 R5 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup (worst -0.89 ns, 75 violating endpoints, register to register), and 123 nets violate max transition (1,229 pins, by up to 1.27 ns; weak 1x repair buffers drive them) and 20 pins max capacitance" \
+  --origin-note 'This comes from the second classification round (`research/task_gen/README.md` §1, "Classification round 2"): the starting config misses setup and leaves slew and capacitance violations, four density perturbations fail too, and of the library recipes only one combination fixes it, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Only D4R4 passes (setup +0.63 ns, 460 s). SD4 and D4R1 meet setup but leave 431 and 40 slew violations; R5 misses setup (-0.81 ns). R1, R3, R4, R6 and R7 stop in post-placement design repair (OpenROAD's RepairDesignPostGPL under the 8 GB cap). The density perturbations miss setup and leave 1,194-1,289 slew violations." \
+  --oracle-flow-sec 460.2; }
+
+# rsa_simple, 20 ns
+t_rsa_simple() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_rsa_simple --oracle R4 --controls R1 R6 SD4 R5 \
+  --passing-recipes "R3, R4, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.21 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R7, D4R1 and D4R4 pass. R1 leaves 38 slew violations, R6 11, SD4 22 and R5 3; the density perturbations leave 55-97." \
+  --oracle-flow-sec 81.0; }
+
+# ucl_display, 20 ns: an easy one; every recipe but R1 passes
+t_ucl_display() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_ucl_display --oracle SD4 --controls R1 \
+  --passing-recipes "SD4, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (32 pins, by up to 0.13 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. Every library recipe but R1 passes (R1 leaves 14 slew violations); the density perturbations leave 32-85, so the task is easy but not noise." \
+  --oracle-flow-sec 46.7; }
+
+# chickenwhisperer_bb5, 20 ns: DELAY 4 synthesis alone passes, but DELAY 4 with a repair recipe runs out of memory
+t_bb5() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_chickenwhisperer_bb5 --oracle SD4 --controls R1 R6 R5 \
+  --passing-recipes "SD4, R3, R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (66 pins, by up to 0.41 ns; weak 1x repair buffers drive them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R7")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. SD4, R3, R4 and R7 pass. R1 and R6 leave 22 slew violations each and R5 misses setup (-0.21 ns); D4R1 and D4R4 stop in post-placement design repair (the 8 GB cap). The density perturbations leave 88 each." \
+  --oracle-flow-sec 42.2; }
+
+# chiuhanhui_bit_clock, 20 ns: one slew net at the start
+t_bit_clock() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_chiuhanhui_bit_clock --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but one net violates max transition (11 pins, by up to 0.15 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7, D4R1 and D4R4 pass. R1 leaves 25 slew violations, R6 18 and SD4 22; the density perturbations leave 11-33." \
+  --oracle-flow-sec 70.2; }
+
+for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock}"; do for u in $t; do "t_$u"; done; done

@@ -49,6 +49,13 @@ perturbations fail):
 | `closure-sai222777` | R4 | R7, D4R4 | R3, R1, R6, SD4, D4R1 | R3 (exclusion with diodes) leaves 96 slew violations; R5 fails in detailed placement |
 | `closure-felixzhou_spi_slave_ctrl` | R1 | R4, R5, R6, R7, D4R4 | R3, SD4, D4R1 | one slew net at the start |
 | `closure-rh_bf_top` | R4 | R7, D4R4 | R3, R1, R6, SD4, D4R1 | weak-buffer and logic-cell slew |
+| `closure-barrylee911_adc3542_ddr` | D4R4 | (none) | SD4, D4R1, R5 | 12.5 ns; also misses setup at the start (-0.89 ns); AREA 0 repair recipes stop at the 8 GB cap; 460 s flow |
+| `closure-rsa_simple` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | weak-buffer slew |
+| `closure-ucl_display` | SD4 | every recipe but R1 | R1 | easy |
+| `closure-chickenwhisperer_bb5` | SD4 | R3, R4, R7 | R1, R6, R5 | D4R1 and D4R4 stop at the 8 GB cap |
+| `closure-chiuhanhui_bit_clock` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | one slew net at the start |
+
+The last five ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
 
