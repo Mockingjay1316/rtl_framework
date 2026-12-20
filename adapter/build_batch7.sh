@@ -7,7 +7,8 @@
 # density perturbations all fail and where a library recipe passes is "tool-limited"; the controls are recipes that
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
-# usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist; default all). Re-running
+# usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
+# sjsu_vga_music; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there.
 set -euo pipefail
@@ -54,6 +55,8 @@ t_ultra_tiny_cpu() { g closure --design $P/ttcad25a__tt_um_ultra_tiny_cpu --orac
   --oracle-flow-sec 74.0; }
 
 # Not added: lcd_controller_Andres078 (a density perturbation, n+2, passes: noise).
+# Not added: enjimneering_tts_top (40 ns; R5 and D4R4 pass, R3/R4/R7 run out of memory): both passing netlists fail
+# the gate-level screen (3,991 mismatches; the RTL leaves 25,108 output bit-cycles X).
 
 # AriaMitraGames, 20 ns
 t_aria_games() { g closure --design $P/ttsky25a__tt_um_AriaMitraGames --oracle R4 --controls R1 R6 SD4 \
@@ -79,4 +82,44 @@ t_mbist() { g closure --design $P/ttsky25a__tt_um_mbist --oracle R4 --controls R
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass: the recipes that exclude 1x buffers. R1 leaves 101 slew violations, R6 60, SD4 53 and D4R1 28; the density perturbations leave 22-45." \
   --oracle-flow-sec 77.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist}"; do for u in $t; do "t_$u"; done; done
+# bad_ode_plotter_vga, 20 ns (overflow stage B; the design's own config asks for 90% placement density)
+t_ode_plotter() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_bad_ode_plotter_vga --oracle R1 --controls R6 R4 SD4 D4R1 \
+  --passing-recipes "R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (75 pins, by up to 0.42 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, D4R4")" \
+  --oracle-note "$FOUND R1 and D4R4 pass. R3, R4, R6 and R7 each leave 2 slew violations, D4R1 22, R5 24 and SD4 39; the density perturbations leave 54-87." \
+  --oracle-flow-sec 96.0; }
+
+# serdes, 20 ns
+t_serdes() { g closure --design $P/ttsky25a__tt_um_serdes --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.23 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every repair recipe passes; SD4 leaves 11 slew violations and the density perturbations 40-77, so the task is easy but not noise." \
+  --oracle-flow-sec 76.0; }
+
+# simonsays, 20 ns
+t_simonsays() { g closure --design $P/ttsky25a__tt_um_simonsays --oracle D4R4 --controls R4 R7 R1 SD4 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (108 pins, by up to 0.54 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. On AREA 0 synthesis R4 and R7 leave 3 slew violations, R5 11, R3 17, R6 42 and R1 43; SD4 leaves 22 and the density perturbations 108-128." \
+  --oracle-flow-sec 87.0; }
+
+# sjsu (VGA bouncing logo), 20 ns
+t_sjsu() { g closure --design $P/ttsky25a__tt_um_sjsu --oracle D4R4 --controls R4 R7 R1 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 21 nets violate max transition (225 pins, by up to 0.34 ns; weak 1x repair buffers drive 20 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. On AREA 0 synthesis the recipes that exclude 1x buffers with fanout 6 clear the slew but miss setup (R3 -0.41 ns, R4 and R7 -0.25 ns), and R5 runs out of memory (8 GB) in the post-placement repair; R1 leaves 30 slew violations, R6 11, SD4 33 and D4R1 36, and the density perturbations 178-215." \
+  --oracle-flow-sec 135.0; }
+
+# sjsu_vga_music, 20 ns
+t_sjsu_vga_music() { g closure --design $P/ttsky25a__tt_um_sjsu_vga_music --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (15 pins, by up to 0.27 ns; a weak 1x repair buffer drives one)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every repair recipe passes; SD4 leaves 11 slew violations and the density perturbations 11-22, so the task is easy but not noise." \
+  --oracle-flow-sec 67.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music}"; do for u in $t; do "t_$u"; done; done

@@ -1,0 +1,123 @@
+{
+ "ttsky26c__tt_um_pranavUl_ascon_aead128": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2326.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 8.401545474902909
+ },
+ "ttsky26c__tt_um_pwm_spice": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "774.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.245027338687643
+ },
+ "ttsky26c__tt_um_rowles_regime": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "777.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.1959883422138224
+ },
+ "ttsky26c__tt_um_spi_reg_bank": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1052.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.7610129408709634
+ },
+ "ttsky26c__tt_um_terihear_tinytearout": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1038.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.918324664526675
+ },
+ "ttsky26d__tt_um_ESTJETM_MULTIFACE": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "802.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.434829073944075
+ },
+ "ttsky26d__tt_um_adamchilders_bouncy_cat": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1400.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.578306752187888
+ },
+ "ttsky26d__tt_um_axelazo_tetris": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1220.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.959740980520137
+ },
+ "ttsky26d__tt_um_fppic": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "6394.0",
+  "tiles": "3x2",
+  "default": "fail:slew,cap",
+  "default_setup": 3.391468535334903
+ },
+ "ttsky26d__tt_um_lurayd_iscpe": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1370.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.52364358775686
+ }
+}

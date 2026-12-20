@@ -288,7 +288,9 @@ passes.
 First tasks (`adapter/build_batch7.sh`): dlfloatmac (D4R4 only; it also misses register-to-register setup at the
 start) and gamepad_pmod_demo (D4R1/D4R4; on this design the recipes that exclude 1x buffers with fanout 6 turn +5
 ns of setup slack into -0.6 to -1.0 ns). Then AriaMitraGames, tinytone and mbist (each: R4 and the other recipes that exclude 1x buffers
-clear a handful of slew violations that weak 1x repair buffers cause). ultra_tiny_cpu was dropped at validation: its
+clear a handful of slew violations that weak 1x repair buffers cause), and bad_ode_plotter_vga, serdes, simonsays,
+sjsu and sjsu_vga_music (10 tasks so far; table in `data/classify/cls3/README.md`). The gate-level screen kept
+out enjimneering_tts_top, whose passing netlists fail the grader's gate-level check. ultra_tiny_cpu was dropped at validation: its
 R4 netlist drives X on `uo_out` from cycle 12 where the RTL drives 0. Two other stage-C designs repeat a round-2 project on another
 shuttle, which the draw did not exclude; `round2.py` now skips such designs (`skip.txt`, 22 of the 237).
 

@@ -214,5 +214,181 @@
   "stage_b_pass": [
    "R1"
   ]
+ },
+ "ttsky25b__tt_um_enjimneering_tts_top": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "4578.0",
+  "tiles": "2x2",
+  "default": "fail:slew",
+  "default_setup": 22.961004414357895,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_LFSR": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "515.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.896302835098902,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_Melody_Generator_JLANordhal": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "843.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.135617854118689,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
+ },
+ "ttsky26a__tt_um_advaittej_stopwatch": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "909.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.588742515847601,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_bch_code_15_7_2": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "944.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.8846365002038925,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_chidam_secengine": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1370.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 3.9140567450547055,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_demoscenettsky": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1269.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.8149356975459296,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_dheeeraaj_sine_chirp_beacon": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "714.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.43046334382087,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_present": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2573.0",
+  "tiles": "1x2",
+  "default": "fail:slew,cap",
+  "default_setup": 6.642159010809021,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_sap_alexanderholden": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "508.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.258077122532765,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_signal_detector": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "508.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.357048845040506,
+  "stage_b_pass": [
+   "R1"
+  ]
  }
 }

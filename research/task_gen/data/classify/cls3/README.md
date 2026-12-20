@@ -27,9 +27,11 @@ and two (meriac_play_tune, rebeccargb_hardware_utf8) went through stage C as wel
 
 **Flow records.** `stageA_flows.jsonl` (cls3l and cls3r), `stageB_plan.json` / `stageB_flows.jsonl`,
 `stageB2_plan.json` / `stageB2_flows.jsonl` and `stageC_plan.json` / `stageC_flows.jsonl`, in the format of round 2.
-They are snapshots while the round runs, refreshed with each commit that adds tasks. `stageB2` holds 10 designs
-moved from stage B's queue to an overflow directory (`pipe_search.py flows ../cls3B2 --slots 0-19`) when that
-queue backed up; no flow of theirs had started.
+They are snapshots while the round runs, refreshed with each commit that adds tasks. When stage B's queue backed up,
+designs whose flows had not started moved from the back of it to overflow directories that run on other slots
+(`cls3B_overflow.sh`): `stageB2` (10 designs, one floating slot), `stageB3` (10, one floating slot once stageB2
+was done) and `stageB4` (half of the rest, on stage A's two slots once local stage A ends). `round2.py` reads them
+together as stage B.
 
 **Gate-level screen.** Each oracle flow is checked with `../../../classify/gl_screen.py` (the grader's
 gate-level check on the flow's final netlist, three seeds) before its task is generated, after ultra_tiny_cpu
@@ -44,6 +46,13 @@ failed that check at validation.
 | closure-ariamitragames | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (5 nets) |
 | closure-tinytone | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (10 nets) |
 | closure-mbist | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (4 nets) |
+| closure-bad_ode_plotter_vga | 20 ns | R1 | R1, D4R4 | slew (7 nets) |
+| closure-serdes | 20 ns | R1 | every repair recipe | slew (7 nets) |
+| closure-simonsays | 20 ns | D4R4 | D4R1, D4R4 | slew (10 nets) |
+| closure-sjsu | 20 ns | D4R4 | D4R4 | slew (21 nets) |
+| closure-sjsu_vga_music | 20 ns | R1 | every repair recipe | slew (2 nets) |
 
-Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), lcd_controller_Andres078 (a
-density perturbation passes), meriac_play_tune and rebeccargb_hardware_utf8 (duplicates).
+Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
+passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
+bit-cycles X), lcd_controller_Andres078 (a density perturbation passes), meriac_play_tune and
+rebeccargb_hardware_utf8 (duplicates).
