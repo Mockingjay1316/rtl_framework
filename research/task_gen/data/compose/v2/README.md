@@ -45,5 +45,7 @@ test of the composite pipeline. That pair is in `../pairs_v0.tsv` as well, so ex
 Chunks: v2a and v2b are pairs 1–22 and 23–44 of `pairs_v2.tsv`, run locally (`local_compose.sh`); v2c is
 pairs 45–65, run on amd64 (`remote_v2c.sh`). v3 (63 pairs) runs in three local chunks of 21: v3a, v3b, v3c. v4 (54 pairs) runs in three local chunks of 18: v4a (pairs 1–18, CPUs 0-3), v4b (19–36, 4-7), v4c
 (37–54, 16-19, later moved to 4-7 after v4b); `queue_v4.sh` starts each when the run before it on those CPUs is
-done. v5 (54 pairs) runs the same way: v5a on 16-19, v5b on 0-3, v5c on 4-7 (`queue_v5.sh`). v6 (53 pairs): v6a on amd64
+done. v5 (54 pairs) runs the same way: v5a on 16-19, v5b on 0-3, v5c on 4-7 (`queue_v5.sh`). `pairs_v5a_fix.tsv` is v5a's
+rongbin99_happyredmapleleaf + rte_sine_synth, rerun alone after the `compose.py` include-clash fix
+(`local_compose.sh pairs_v5a_fix.tsv cx_v5a_fix 0-19 "0-19 0-19"`, then `local_rx.sh R7`). v6 (53 pairs): v6a on amd64
 CPUs 0-3 (`remote_v6a.sh`); v6b and v6c to follow.

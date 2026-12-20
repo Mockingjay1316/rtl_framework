@@ -481,7 +481,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues (8 of 8 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues and v5 1 (9 of 9 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -496,7 +496,21 @@ the command and exclusions); three local chunks of 18.
 | v4b | 18 | 18 | 10 | 1 (factory_test + cejmu) | 11, all validate |
 | v4c | 18 | 18 | 11 | 0 (no hold-only near miss) | 11, all validate |
 
-**Sixth round (v5, 54 pairs)**: seed 20261223, offset 13, same pool; chunks v5a/v5b/v5c (running).
+**Sixth round (v5, 54 pairs)**: seed 20261223, offset 13, same pool; three local chunks of 18.
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
+|---|---|---|---|---|---|
+| v5a | 18 | 17 (+1 after the include fix) | 9 | 1 (rongbin99_happyredmapleleaf + rte_sine_synth) | 10, all validate |
+| v5b | 18 | | | | (running) |
+| v5c | 18 | | | | (running) |
+
+**Include-name clash (v5a).** rongbin99_happyredmapleleaf_audio_chip and rte_sine_synth both have a `pwm.v`.
+rte_sine_synth reads its copy with `` `include "pwm.v" ``, which went through the include path `src/a`, `src/b`
+and found A's copy, so every stage-1 test failed to compile (`a_pwm` declared twice). `compose.py` now rewrites
+such includes to name the block's own copy (`` `include "b/pwm.v" ``) and adds `src/` to the include path, both
+only when a clash exists. Without a clash the output is unchanged: a v5a pair recomposes byte-identically. Rerun
+by itself (`pairs_v5a_fix.tsv`), the pair passes stage 1 and misses the reference with R4 only on hold
+(−0.098 ns), and R7 fixes it (9 of 9 hold-only cases so far). No earlier stage-1 failure had this cause.
 
 **Gaps.**
 

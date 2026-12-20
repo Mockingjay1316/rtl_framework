@@ -74,6 +74,25 @@ def prefix_block(src_dir, dst_dir, prefix, verilog_files):
     return names, macros, rel
 
 
+def fix_include_clashes(src):
+    """An `include "X"` resolves through the include path, which lists src/a before src/b, so when both blocks have a
+    file X, block B's include would pick up A's copy. Point each block's includes of such a file at its own copy
+    ("a/X" or "b/X", found through src/ on the include path). Returns whether anything changed; when nothing
+    clashes, the composition is the same as before this fix."""
+    files = {s: {os.path.relpath(os.path.join(r, f), os.path.join(src, s))
+                 for r, _, fs in os.walk(os.path.join(src, s)) for f in fs} for s in "ab"}
+    clash, changed = files["a"] & files["b"], False
+    for s in "ab":
+        for f in hdl_files(os.path.join(src, s)):
+            t = open(f, errors="replace").read()
+            n = re.sub(r'(`include\s+")([^"]+)"',
+                       lambda m: f'{m.group(1)}{s}/{m.group(2)}"' if m.group(2) in clash else m.group(0), t)
+            if n != t:
+                open(f, "w").write(n)
+                changed = True
+    return changed
+
+
 def block_info(d):
     cfg = json.load(open(os.path.join(d, "config.json")))
     bad = {k for k in set(cfg) & RTL_KEYS if cfg[k]}
@@ -332,6 +351,7 @@ def main():
     try:
         na, ma, fa = prefix_block(os.path.join(a.a, "src"), os.path.join(out, "src", "a"), "a_", ca["VERILOG_FILES"])
         nb, mb, fb = prefix_block(os.path.join(b, "src"), os.path.join(out, "src", "b"), "b_", cb["VERILOG_FILES"])
+        clash = fix_include_clashes(os.path.join(out, "src"))
         ta, tb = ca["DESIGN_NAME"], cb["DESIGN_NAME"]
         if ta not in na or tb not in nb:
             raise Reject("top module not found among defined modules")
@@ -342,7 +362,7 @@ def main():
         pa = a.pa or float(ca.get("CLOCK_PERIOD", 20)); pb = a.pb or float(cb.get("CLOCK_PERIOD", 20))
         cfg = dict(TT_TEMPLATE)
         cfg.update({"DESIGN_NAME": name, "VERILOG_FILES": [f"dir::src/{s}" for s in srcs],
-                    "VERILOG_INCLUDE_DIRS": ["dir::src/a", "dir::src/b"],
+                    "VERILOG_INCLUDE_DIRS": ["dir::src/a", "dir::src/b"] + (["dir::src"] if clash else []),
                     "CLOCK_PORT": "clk_a", "CLOCK_PERIOD": pa,
                     "DIE_AREA": die_for(a.area or 15000.0)})
         for k in CARRY:
@@ -353,7 +373,7 @@ def main():
         os.makedirs(os.path.join(out, "oracle"))
         json.dump({"PNR_SDC_FILE": "dir::ref/ref.sdc", "SIGNOFF_SDC_FILE": "dir::ref/ref.sdc"},
                   open(os.path.join(out, "oracle", "config.patch.json"), "w"), indent=1)
-        incs = "-I$(SRC_DIR)/a -I$(SRC_DIR)/b"
+        incs = "-I$(SRC_DIR)/a -I$(SRC_DIR)/b" + (" -I$(SRC_DIR)" if clash else "")
         for side, bd, top_old in (("a", a.a, ta), ("b", b, tb)):
             td = os.path.join(out, "test", side)
             shutil.copytree(os.path.join(bd, "test"), td,

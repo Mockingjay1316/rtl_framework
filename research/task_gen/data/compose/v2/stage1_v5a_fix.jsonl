@@ -1,0 +1,1 @@
+{"a": "ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip", "b": "ttcad25a__tt_um_rte_sine_synth", "ok": true, "name": "cx_rongbin99_ha_rte_sine_syn", "pa": 20.0, "pb": 20.0, "die": [0.0, 0.0, 227.38, 200.18], "rtl_tests": {"a": {"n": 4, "fail": []}, "b": {"n": 1, "fail": []}, "fifo": {"n": 2, "fail": []}}, "rtl_ok": true}
