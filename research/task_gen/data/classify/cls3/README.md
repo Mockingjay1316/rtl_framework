@@ -89,6 +89,8 @@ offline; each rerun gave the recorded values exactly.
 | closure-samyak_krish_morse_codec | 20 ns | D4R4 | D4R4 | slew (10 nets); perturbations clamped (63%), t+1..t+4 fail |
 | closure-kennanlau_beam_steer | 20 ns | R6 | R6, D4R4 | slew (8 nets), 0.87 ns setup slack |
 | closure-charlieplex | 20 ns | R4 | R4, R5, R7, D4R4 | slew (35 nets) |
+| closure-sclw_dual_lfsr | 20 ns | R1 | R1, R3, R5, R6, D4R4 | slew (8 nets) |
+| closure-tarun135678_crc16 | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (2 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
