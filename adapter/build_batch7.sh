@@ -8,9 +8,9 @@
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
-# sjsu_vga_music; default all). Re-running
+# sjsu_vga_music melody; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
-# overflow stage-B file (cls3B2) for designs that ran there.
+# overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SRC=${SRC:-/tmp/claude-1000/s/593711279443/scratchpad}
@@ -19,7 +19,7 @@ P=$SRC/tt_prep_r3
 D=research/task_gen/data/classify/cls3
 g() { python3 adapter/generate.py "$@" --out "$OUT"; }
 ORIGIN='This is the "tool-limited" class of the third classification round (`research/task_gen/README.md` §1, "Classification round 3"): the design meets setup with room to spare at its TT clock, four density perturbations of the starting config fail the same way, and a known recipe fixes it, so the'
-prov() { echo "- Classification round 3: \`$D/\` (\`stageA_flows.jsonl\`: default flows of the 237 designs; \`${PB:-stageB}_flows.jsonl\`: R1, R4, D4R4; \`stageC_flows.jsonl\`: R3, R5, SD4, D4R1, R6, R7 and the density perturbations n-2..n+2). Recipes that pass: $1.${2:+ $2}"; }
+prov() { echo "- Classification round 3: \`$D/\` (\`stageA_flows.jsonl\`: default flows of the 237 designs; \`${PB:-stageB}_flows.jsonl\`: R1, R4, D4R4; \`${PC:-stageC}_flows.jsonl\`: R3, R5, SD4, D4R1, R6, R7 and the density perturbations n-2..n+2). Recipes that pass: $1.${2:+ $2}"; }
 depr() { echo "The starting config sets the deprecated OpenLane 1 variable \`PL_TARGET_DENSITY\` ($1); LibreLane translates it and lets it override \`PL_TARGET_DENSITY_PCT\`, so the density perturbations moved that variable."; }
 ALL6="the starting config, four density perturbations and recipes R1, R3, R4, R5, R6, R7, SD4, D4R1 and D4R4"
 FOUND="It was found by the third classification round, which ran $ALL6 on this design."
@@ -122,4 +122,16 @@ t_sjsu_vga_music() { g closure --design $P/ttsky25a__tt_um_sjsu_vga_music --orac
   --oracle-note "$FOUND Every repair recipe passes; SD4 leaves 11 slew violations and the density perturbations 11-22, so the task is easy but not noise." \
   --oracle-flow-sec 67.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music}"; do for u in $t; do "t_$u"; done; done
+# Melody_Generator_JLANordhal, 20 ns (its default flow ran on amd64, and a local rerun for the slew detail gave the
+# same values)
+t_melody() { g closure --design $P/ttsky26a__tt_um_Melody_Generator_JLANordhal --oracle SD4 --controls R4 R7 R3 \
+  --passing-recipes "SD4, R1, R5, R6, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (99 pins, by up to 0.25 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R1, R5, R6, D4R1, D4R4")" \
+  --oracle-note "$FOUND SD4 passes (setup +11.72 ns), as do R1, R5, R6, D4R1 and D4R4. R4 and R7 leave 3 slew violations and R3 31; the density perturbations leave 109-120." \
+  --oracle-flow-sec 56.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included; only the density perturbations fail): LFSR and
+# advaittej_stopwatch.
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody}"; do for u in $t; do "t_$u"; done; done

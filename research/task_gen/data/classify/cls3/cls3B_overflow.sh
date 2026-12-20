@@ -2,6 +2,7 @@
 # Round 3, stage-B overflow: move designs from the back of cls3B's queue (none of their flows started) to an
 # overflow dir and run them there. round2.py reads cls3B, cls3B2, cls3B3, ... as one stage B.
 #   cls3B_overflow.sh <dst> <count|half> <slots> [wait-for-pattern]
+#   (the pattern must not match this script's own command line: write one letter as a class, e.g. cls3[l])
 #   cls3B2: 10 designs on one floating slot (0-19) when the queue first backed up
 #   cls3B3: 10 designs on one floating slot once cls3B2 was done
 #   cls3B4: half of what is left, on stage A's two slots (16-19, 4-7) once local stage A (cls3l) ends

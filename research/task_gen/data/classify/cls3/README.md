@@ -31,7 +31,9 @@ They are snapshots while the round runs, refreshed with each commit that adds ta
 designs whose flows had not started moved from the back of it to overflow directories that run on other slots
 (`cls3B_overflow.sh`): `stageB2` (10 designs, one floating slot), `stageB3` (10, one floating slot once stageB2
 was done) and `stageB4` (half of the rest, on stage A's two slots once local stage A ends). `round2.py` reads them
-together as stage B.
+together as stage B. Stage C does the same (`overflow.sh`, which moves only designs none of whose flows has
+started): `stageC2` takes half of stage C's unstarted designs onto 8-11 and 12-15 once stage B's last pass there
+ends.
 
 **Gate-level screen.** Each oracle flow is checked with `../../../classify/gl_screen.py` (the grader's
 gate-level check on the flow's final netlist, three seeds) before its task is generated, after ultra_tiny_cpu
@@ -51,8 +53,10 @@ failed that check at validation.
 | closure-simonsays | 20 ns | D4R4 | D4R1, D4R4 | slew (10 nets) |
 | closure-sjsu | 20 ns | D4R4 | D4R4 | slew (21 nets) |
 | closure-sjsu_vga_music | 20 ns | R1 | every repair recipe | slew (2 nets) |
+| closure-melody_generator_jlanordhal | 20 ns | SD4 | SD4, R1, R5, R6, D4R1, D4R4 | slew (9 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
 bit-cycles X), lcd_controller_Andres078 (a density perturbation passes), meriac_play_tune and
-rebeccargb_hardware_utf8 (duplicates).
+rebeccargb_hardware_utf8 (duplicates), LFSR and advaittej_stopwatch (no clean control: every recipe passes, SD4
+included; only the density perturbations fail).

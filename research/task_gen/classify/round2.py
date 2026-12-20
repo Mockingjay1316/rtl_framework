@@ -46,7 +46,8 @@ def stage_a(dirs):
 
 
 def b_dirs(b):
-    """A stage-B work dir and its overflow twins <B>2, <B>3, ... (designs moved there to run on extra slots)."""
+    """A stage-B (or stage-C) work dir and its overflow twins <B>2, <B>3, ... (designs moved there to run on extra
+    slots)."""
     out, i = [b], 2
     while os.path.isdir(f"{b}{i}"):
         out.append(f"{b}{i}"); i += 1
@@ -129,6 +130,9 @@ def step_stagec(c, dirs):
     os.makedirs(os.path.join(c, "var"), exist_ok=True)
     pf = os.path.join(c, "plan.json")
     plan = json.load(open(pf)) if os.path.exists(pf) else {}
+    elsewhere = set()  # designs moved to a stage-C overflow twin <C>2, <C>3, ... (see b_dirs)
+    for o in b_dirs(c)[1:]:
+        elsewhere |= set(json.load(open(os.path.join(o, "plan.json"))))
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, os.path.join(here, "..", "common"))
     from rubric import signature
@@ -137,7 +141,7 @@ def step_stagec(c, dirs):
     new = unclk = 0
     for d, rec in sorted(bf.items()):
         ok = sorted(k for k, x in rec.items() if x.get("pass"))
-        if d in plan or not ok or d in skip:
+        if d in plan or d in elsewhere or not ok or d in skip:
             continue
         # registers no clock reaches make a timing "pass" vacuous there, and the closure grader fails
         # clocks_covered: that is a constraints task, not a flow-settings one (the method's second correction)
