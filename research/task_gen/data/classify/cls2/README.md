@@ -64,6 +64,12 @@ perturbations fail):
 | `closure-leongamboa_opensilicon_submissionchapterlogo` | SD4 | D4R1, D4R4, R5 | R1, R4, R6, R7 | on AREA 0 synthesis the 1x-buffer exclusion trades slew for setup |
 | `closure-sumedh350_dot4` | D4R1 | D4R4 | SD4, R1, R6, R4 | also misses setup on input-to-register paths at the start; every AREA 0 repair recipe misses setup |
 | `closure-bennett_miller_4_bit_arc_angel_alu` | R4 | R3, R5, R7, D4R4 | R1, R6, SD4, D4R1 | the recipes that exclude 1x buffers pass |
+| `closure-howardlee_tinyscope32` | R4 | R3, R7, D4R4 | R1, R6, SD4, D4R1, R5 | weak-buffer slew |
+| `closure-phaneeswar2006_prog` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | weak-buffer slew |
+| `closure-rongbin99_happyredmapleleaf_audio_chip` | R4 | R3, R5, R7, D4R4 | R1, R6, SD4, D4R1 | the recipes that exclude 1x buffers pass |
+| `closure-strasti` | R1 | every repair recipe | SD4 | easy |
+| `closure-akim_tinydma` | R4 | R7, D4R4 | R3, R1, R6, SD4 | needs the 1x-buffer exclusion and no heuristic diodes |
+| `closure-preethi8a_adaptive_lfsr_prng` | R1 | every repair recipe | SD4 | easy; its netlist passes the RTL-vs-GL miter (its own cocotb tests fail at gate level in composites) |
 
 barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
 point at `stageB2_flows.jsonl`.
@@ -75,7 +81,8 @@ Dropped at validation: rejunity_vga_logo. Only D4R4 passes timing, but its netli
 AREA 0 netlists pass it. Stage C does not run gate-level checks, so only validation catches this.
 
 Skipped: SNPU. Only D4R4 passes, and its flow takes 30 minutes (detailed routing alone 28 min), at the stage's cap;
-too slow for a task. Also not added: ttsky26a vga_clock, the same project as the first round's closure-vga_clock.
+too slow for a task. Also not added: ttsky26a vga_clock, the same project as the first round's closure-vga_clock, and
+jjy_spi_watchdog at 20 ns, where three density perturbations pass (noise).
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind

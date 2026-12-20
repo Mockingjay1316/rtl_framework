@@ -1020,5 +1020,32 @@
   "tiles": "1x1",
   "default": "fail:slew",
   "default_setup": 6.79509534540094
+ },
+ "ttsky26d__tt_um_diego_barillas": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1432.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -4.033353321049085
+ },
+ "ttsky26d__tt_um_gregac_tiny_nn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "8144.0",
+  "tiles": "4x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -2.5886120646385185
  }
 }
