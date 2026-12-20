@@ -253,7 +253,10 @@ and bennett_miller_4_bit_arc_angel_alu (R4). Six more: howardlee_tinyscope32, ph
 rongbin99_happyredmapleleaf_audio_chip and akim_tinydma (R4), and strasti and preethi8a_adaptive_lfsr_prng (R1; easy,
 only SD4 and the density perturbations fail). Four more: alu_7bits and pro_clk (R1, easy), jonathanbytes_alu8_serial
 (R4) and digit_serial_divider (D4R4, the only passing recipe; R4 and R7 leave 18-21 slew violations and R3 and R5
-fail detailed placement). Round 2 has given 45 closure tasks so far.
+fail detailed placement). Three more: rebeccargb_hardware_utf8 (D4R4, the only passing recipe; the slew-clean
+AREA 0 recipes miss setup by 1.45-2.14 ns), arminkardovic_montenegro_securekey (D4R4; no AREA 0 recipe clears the
+slew) and poket_animal (R1, easy). sandsim_Alden_G878 was dropped like rejunity_vga_logo: its only passing netlist
+(D4R4) fails the gate-level check. Round 2 has given 48 closure tasks so far.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets

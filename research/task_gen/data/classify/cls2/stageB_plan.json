@@ -1047,5 +1047,178 @@
   "tiles": "4x2",
   "default": "fail:setup_vio,slew,cap",
   "default_setup": -2.5886120646385185
+ },
+ "ttsky26d__tt_um_peterm_weebiano": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1607.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.487826792768762
+ },
+ "ttsky26d__tt_um_siameee_alu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1036.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.5468462504270195
+ },
+ "ttsky26d__tt_um_so_reire_logic_lock": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "531.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.39272963770424
+ },
+ "ttsky26d__tt_um_tmcdonagh_guitar_pedal": {
+  "period": 40.535,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "6589.0",
+  "tiles": "2x2",
+  "default": "fail:slew,cap",
+  "default_setup": 10.829350167571517
+ },
+ "ttsky26e__tt_um_configurable_pwm": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "997.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 52.65308693634947
+ },
+ "ttsky26e__tt_um_harshilkundety_ro_trng": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "492.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.517709001433188
+ },
+ "ttsky26e__tt_um_mcap_rx_uart": {
+  "period": 69.45,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1065.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 44.39044812932411
+ },
+ "ttsky26e__tt_um_nityashah1811_snn_mnist": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.9389665977181143
+ },
+ "ttsky26e__tt_um_radmac": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1449.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.8550351779726416
+ },
+ "ttsky26e__tt_um_rohan_j_r_adaptive_adder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "664.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.999006350364859
+ },
+ "ttsky26e__tt_um_rvce_cordic": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1303.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.588434428949555
+ },
+ "ttsky26e__tt_um_rvce_uart_crc_cmd": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1261.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.305656730799441
+ },
+ "ttsky26e__tt_um_sensor_monitor": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2587.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -2.0287150311656266
+ },
+ "ttsky26e__tt_um_tinymppt": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "576.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.108947742799954
  }
 }

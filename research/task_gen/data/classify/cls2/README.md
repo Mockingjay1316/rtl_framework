@@ -74,6 +74,9 @@ perturbations fail):
 | `closure-digit_serial_divider` | D4R4 | none | R4, R7, R1, SD4, D4R1 | hard: only DELAY 4 synthesis followed by R4 passes; R3 and R5 fail detailed placement |
 | `closure-jonathanbytes_alu8_serial` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | weak-buffer slew |
 | `closure-pro_clk` | R1 | R3, R4, R5, R6, R7, D4R4 | SD4, D4R1 | easy |
+| `closure-rebeccargb_hardware_utf8` | D4R4 | none | R4, R7, R1, SD4, D4R1 | hard: the slew-clean AREA 0 recipes miss setup by 1.45-2.14 ns |
+| `closure-arminkardovic_montenegro_securekey` | D4R4 | D4R1 | R4, R7, R1, SD4 | no AREA 0 recipe clears the slew (R4 and R7 leave 3) |
+| `closure-poket_animal` | R1 | every repair recipe | SD4 | easy |
 
 barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
 point at `stageB2_flows.jsonl`.
@@ -86,7 +89,9 @@ AREA 0 netlists pass it. Stage C does not run gate-level checks, so only validat
 
 Skipped: SNPU. Only D4R4 passes, and its flow takes 30 minutes (detailed routing alone 28 min), at the stage's cap;
 too slow for a task. Also not added: ttsky26a vga_clock, the same project as the first round's closure-vga_clock, and
-jjy_spi_watchdog at 20 ns, where three density perturbations pass (noise).
+jjy_spi_watchdog at 20 ns, where three density perturbations pass (noise). Dropped after validation:
+sandsim_Alden_G878 (only D4R4 passes timing; its netlist fails the gate-level check in both oracle runs, because the
+RTL leaves 37% of checked bits X and the netlist turns 1,983 more into X).
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind
