@@ -56,8 +56,12 @@ perturbations fail):
 | `closure-chiuhanhui_bit_clock` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | one slew net at the start |
 | `closure-jadonk_boris_minsky` | R4 | R3, R7 | R1, R6, SD4 | 40 ns; D4R1/D4R4 stop at the 8 GB cap, R5 in detailed placement |
 | `closure-johnzzhang_prism` | R4 | R7 | R1, R3, R6 | 39.7 ns; DELAY 4 synthesis overflows the tile (100.9%) |
+| `closure-lmdp0411_motor_ctrl` | R4 | R7 | R1, R3, R6 | DELAY 4 fails in detailed placement or runs over 30 min; R5 stops at the 8 GB cap |
+| `closure-nguyenhuuhenry_vga_project` | R4 | R6, R7 | R1, R3, R5, SD4 | the recipes without heuristic diodes pass |
+| `closure-mastensg_ttsky26a_demo` | R4 | R3, R6, R7, D4R4 | R1, SD4, D4R1 | weak-buffer slew |
+| `closure-william_pll` | SD4 | every recipe but R5 | R5 | easy |
 
-The last seven ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
+barrylee911 through lmdp0411 (eight) ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
 
@@ -66,7 +70,7 @@ Dropped at validation: rejunity_vga_logo. Only D4R4 passes timing, but its netli
 AREA 0 netlists pass it. Stage C does not run gate-level checks, so only validation catches this.
 
 Skipped: SNPU. Only D4R4 passes, and its flow takes 30 minutes (detailed routing alone 28 min), at the stage's cap;
-too slow for a task.
+too slow for a task. Also not added: ttsky26a vga_clock, the same project as the first round's closure-vga_clock.
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind
