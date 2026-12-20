@@ -1,0 +1,19 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Electom_cla_htfab_checke	VALID	oracle_R4	68.0	4.8652	True	setup -2.4707 hold -1.2029 slew 0	tt08__tt_um_Electom_cla_4bits	ttcad25a__tt_um_htfab_checkers	20.0	20.0
+cx_Richard28277_ieee_pwd	VALID	oracle_R4	71.6	7.1892	True	setup 3.6692 hold -0.9073 slew 0	ttsky25a__tt_um_Richard28277	ttsky26b__tt_um_ieee_pwd	20.0	20.0
+cx_bartu_kripto_mcap_rx_uart	VALID	oracle_R4	111.2	2.5194	False	setup -0.0354 hold -1.9092 slew 0	ttsky26b__tt_um_bartu_kripto	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_bennett_mill_d_monteiro	VALID	oracle_R4	76.2	5.0961	True	setup -2.6272 hold -2.9925 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	ttsky26a__tt_um_d_monteiro	20.0	20.0
+cx_crissag53_cp_configurable	VALID	oracle_R4	104.8	9.3801	True	setup 7.9191 hold -0.4372 slew 0	ttsky26d__tt_um_crissag53_cpu4	ttsky26e__tt_um_configurable_pwm	20.0	100.0
+cx_ev_motor_con_sar_fms	VALID	oracle_R4	113.7	9.9984	True	setup 7.0622 hold -1.3683 slew 0	ttsky25a__tt_um_ev_motor_control	ttsky26a__tt_um_sar_fms	20.0	20.0
+cx_factory_test_program_coun	no-oracle		48.4	6.8168	True	setup 4.2289 hold -0.329 slew 0	ttsky26b__tt_um_factory_test	ttsky25a__tt_um_program_counter_top_level	20.0	20.0
+cx_jadonk_boris_MichaelBell	VALID	oracle_R4	182.5	4.0415	True	setup -2.5328 hold -3.9007 slew 0	ttsky26d__tt_um_jadonk_boris_minsky	tt09__tt_um_MichaelBell_rle_vga	40.0	25.0
+cx_javibajocero_lif_sfiguerr	VALID	oracle_R4	67.4	2.9201	True	setup 1.7513 hold -0.3178 slew 0	ttsky25a__tt_um_javibajocero_top	tt09__tt_um_lif_sfiguerr	20.0	20.0
+cx_jonathanbyte_rte_sine_syn	no-oracle		63.3	9.5765	True	setup 6.2133 hold -2.3772 slew 0	ttsky26b__tt_um_jonathanbytes_alu8_serial	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_lfsr_stevej_so_reire_log	VALID	oracle_R4	57.7	9.3419	True	setup 5.2919 hold -1.3878 slew 0	tt09__tt_um_lfsr_stevej	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_nityashah181_rvce_uart_cr	no-oracle		102.3	None	False	setup None hold None slew None	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky26e__tt_um_rvce_uart_crc_cmd	20.0	20.0
+cx_phaneeswar20_olaf8	no-oracle		76.8	-2.0905	True	setup -11.9895 hold -1.3921 slew 0	ttsky26e__tt_um_phaneeswar2006_prog	ttsky26c__tt_um_olaf8	20.0	20.0
+cx_rohan_j_r_ad_chickenwhisp	no-oracle		88.4	1.9564	True	setup -2.9977 hold -0.9152 slew 0	ttsky26e__tt_um_rohan_j_r_adaptive_adder	ttsky26d__tt_um_chickenwhisperer_bb5	20.0	20.0
+cx_strasti_pyamnihc_dum	no-oracle		74.1	-0.2487	False	setup -3.1744 hold -0.7448 slew 0	ttsky26a__tt_um_strasti	ttcad25a__tt_um_pyamnihc_dummy_counter	20.0	20.0
+cx_tinymppt_jeffadickson	VALID	oracle_R4	90.9	5.8596	True	setup 3.9233 hold -2.8222 slew 0	ttsky26e__tt_um_tinymppt	ttsky26d__tt_um_jeffadickson_tinytmr	20.0	25.0
+cx_tmkong_rgb_m_z2a_rgb_mixe	no-oracle		94.0	6.0119	False	setup 5.2899 hold -4.5675 slew 0	tt08__tt_um_tmkong_rgb_mixer	ttsky25b__tt_um_z2a_rgb_mixer	20.0	20.0
+cx_willwhang_cejmu	VALID	oracle_R4	127.7	7.1579	False	setup 5.1851 hold -1.6302 slew 0	ttsky25b__tt_um_willwhang	tt08__tt_um_cejmu	20.0	83.33

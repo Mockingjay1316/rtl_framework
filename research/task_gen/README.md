@@ -508,7 +508,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2 and v6 2 (12 of 12 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2 and v8 2 (14 of 14 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -556,7 +556,13 @@ by itself (`pairs_v5a_fix.tsv`), the pair passes stage 1 and misses the referenc
 | v7c | 14 | 14 | 10 | 0 | 10, all validate |
 
 **Ninth round (v8, 53 pairs)**: seed 20261226, offset 23, same pool; v8a and v8b locally (`queue_v8.sh`), v8c on
-the amd64 host (`remote_v8c.sh`); running.
+the amd64 host (`remote_v8c.sh`).
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
+|---|---|---|---|---|---|
+| v8a | 18 | | | | (running) |
+| v8b | 18 | 18 | 11 | 2 (factory_test + program_counter_top_level, jonathanbytes_alu8_serial + rte_sine_synth) | 13, all validate |
+| v8c (amd64) | 17 | | | | (running) |
 
 **Gaps.**
 
