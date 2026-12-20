@@ -1,0 +1,14 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_javibajocero	no-oracle		186.3	-0.3165	False	setup -0.8194 hold -2.0592 slew 9	ttsky25a__tt_um_8bitalu	ttsky25a__tt_um_javibajocero_top	20.0	20.0
+cx_MichaelBell_ieee_pwd	VALID	oracle_R4	130.1	4.0318	True	setup 4.0308 hold -0.2674 slew 0	tt09__tt_um_MichaelBell_rle_vga	ttsky26b__tt_um_ieee_pwd	25.0	20.0
+cx_Richard28277_rebeccargb_s	VALID	oracle_R4	185.1	1.5753	True	setup -9.5144 hold -2.0726 slew 0	ttsky25a__tt_um_Richard28277	ttsky25a__tt_um_rebeccargb_styler	20.0	20.0
+cx_Sumedh350_do_ross_systoli	no-oracle		176.2	1.1282	False	setup -2.6466 hold -3.145 slew 2	ttsky26e__tt_um_Sumedh350_dot4	ttsky26b__tt_um_ross_systolic	20.0	20.0
+cx_d_monteiro_dpmu	VALID	oracle_R4	129.0	3.541	False	setup -1.2047 hold -0.8176 slew 0	ttsky26a__tt_um_d_monteiro	ttcad25a__tt_um_dpmu	20.0	20.0
+cx_ev_motor_con_rte_sine_syn	no-oracle		117.0	9.2294	True	setup 5.2084 hold -4.6213 slew 0	ttsky25a__tt_um_ev_motor_control	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_haydenevans_Electom_cla	VALID	oracle_R4	154.9	2.3821	False	setup -0.5071 hold -0.8543 slew 0	ttsky26c__tt_um_haydenevans_top	tt08__tt_um_Electom_cla_4bits	20.0	20.0
+cx_nityashah181_sar_fms	VALID	oracle_R4	175.5	6.1736	False	setup -0.1112 hold -0.8168 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky26a__tt_um_sar_fms	20.0	20.0
+cx_poket_animal_olaf8	no-oracle		150.9	-0.5571	True	setup -13.2647 hold -3.3572 slew 0	ttsky26c__tt_um_poket_animal	ttsky26c__tt_um_olaf8	20.0	20.0
+cx_rebeccargb_s_keszocze_ssm	VALID	oracle_R4	154.4	2.3139	False	setup -1.2457 hold -1.7962 slew 0	tt09__tt_um_rebeccargb_styler	ttcad25a__tt_um_keszocze_ssmcl	20.0	20.0
+cx_rohan_j_r_ad_smunigan_ipv	VALID	oracle_R4	164.6	6.4115	True	setup 4.948 hold -4.0016 slew 0	ttsky26e__tt_um_rohan_j_r_adaptive_adder	ttsky26c__tt_um_smunigan_ipv4_filter	20.0	20.0
+cx_siameee_alu_bennett_mill	no-oracle		172.9	-0.1126	False	setup -1.4445 hold -1.7252 slew 9	ttsky26d__tt_um_siameee_alu	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	20.0	20.0
+cx_willwhang_ultrasage_da	VALID	oracle_R4	137.9	7.3257	True	setup 4.7369 hold -0.1169 slew 0	ttsky25b__tt_um_willwhang	ttsky26b__tt_um_ultrasage_danz	20.0	20.0

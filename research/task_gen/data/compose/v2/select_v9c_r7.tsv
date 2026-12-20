@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_ev_motor_con_rte_sine_syn	VALID	oracle_R7	68.6	9.2435	True	setup 5.2084 hold -4.6213 slew 0	ttsky25a__tt_um_ev_motor_control	ttcad25a__tt_um_rte_sine_synth	20.0	20.0

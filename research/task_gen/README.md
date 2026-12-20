@@ -544,7 +544,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3 and v9 1 (16 of 16 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3 and v9 2 (17 of 17 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -606,8 +606,11 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
 |---|---|---|---|---|---|
 | v9a | 14 | 14 | 9 | 1 (rte_sine_synth + lif_sfiguerr) | 10, all validate |
+| v9c (local) | 13 | 13 | 8 | 1 (ev_motor_control + rte_sine_synth) | 9, all validate |
 
-**Eleventh round (v10, 44 pairs)**: seed 20261228, offset 30; three local chunks (`queue_v10.sh`); queued.
+**Eleventh round (v10, 44 pairs)**: seed 20261228, offset 30; three local chunks (`queue_v10.sh`); running.
+
+**Twelfth round (v11, 51 pairs)**: seed 20261229, offset 31; three local chunks (`queue_v11.sh`); queued.
 
 **Gaps.**
 

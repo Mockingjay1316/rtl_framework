@@ -69,3 +69,7 @@ hold-only candidate).
 v10 (44 pairs, `pairs_v10.tsv`, seed 20261228, offset 30, `pairs_v9.tsv` added to `--exclude-pairs`; split 1-15,
 16-30, 31-44): v10a on 16-19 and v10b on 4-7, v10c on 0-3 (`queue_v10.sh`).
 
+v11 (51 pairs, `pairs_v11.tsv`, seed 20261229, offset 31, `pairs_v10.tsv` added to `--exclude-pairs`; split 1-17,
+18-34, 35-51): v11a on 4-7 after v10b, v11b on 0-3 after v10c, v11c on 16-19 after round 3's local stage-A rerun
+(`queue_v11.sh`).
+
