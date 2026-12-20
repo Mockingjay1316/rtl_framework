@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_rte_sine_syn_digit_serial	VALID	oracle_R7	95.6	7.6856	True	setup 2.6461 hold -2.7894 slew 0	ttcad25a__tt_um_rte_sine_synth	ttsky26b__tt_um_digit_serial_divider	20.0	20.0
