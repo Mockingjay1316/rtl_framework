@@ -41,6 +41,9 @@ failed that check at validation.
 
 ## Tasks (`adapter/build_batch7.sh`)
 
+Defaults that ran on amd64 (cls3r) were rerun locally (`rerunA`) for the per-net slew detail when the host went
+offline; each rerun gave the recorded values exactly.
+
 | task | clock | oracle | passing recipes | default flow fails on |
 |---|---|---|---|---|
 | closure-dlfloatmac | 25 ns | D4R4 | D4R4 | setup and slew |
@@ -58,9 +61,17 @@ failed that check at validation.
 | closure-chidam_secengine | 20 ns | D4R4 | D4R4 | slew (54 nets) and cap; perturbations clamped (80%), t+1..t+4 fail |
 | closure-demoscenettsky | 20 ns | D4R4 | D4R4 | slew (26 nets); perturbations clamped (67%), t+1..t+4 fail |
 | closure-present | 20 ns | D4R4 | D4R4 | slew (51 nets) and cap; perturbations clamped (75%), t+1..t+4 fail |
+| closure-dheeeraaj_sine_chirp_beacon | 20 ns | R6 | R6, R3, R4, R5, R7, D4R4 | slew (5 nets) |
+| closure-sriaxi4lite_top | 20 ns | D4R1 | D4R1, D4R4, R5 | slew (4 nets) |
+| closure-cfg_wdt | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (5 nets) |
+| closure-advun | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (13 nets) |
+| closure-amin_hong_ooo_cpu | 20 ns | D4R4 | D4R4 | slew (26 nets) |
+| closure-arfanghani_design2_top | 20 ns | R1 | every repair recipe | slew (9 nets) |
+| closure-basic_na | 20 ns | R1 | every repair recipe but R5 (memory) | slew (8 nets) |
+| closure-signal_detector | 20 ns | R1 | every repair recipe | slew (1 net) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
 bit-cycles X), lcd_controller_Andres078 (a density perturbation passes), meriac_play_tune and
-rebeccargb_hardware_utf8 (duplicates), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
+rebeccargb_hardware_utf8 (duplicates), cycho (both passing netlists fail the gate-level screen), LFSR, advaittej_stopwatch and sap_alexanderholden (no clean control: every
 recipe passes, SD4 included; only the density perturbations fail).
