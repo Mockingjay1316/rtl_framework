@@ -4,7 +4,7 @@ never constrained. The agent writes the constraints from the written specificati
 the grader re-times the layout with a hidden two-clock reference SDC and runs both blocks' and the FIFO's
 cocotb tests on the final netlist. Oracle: the reference SDC as the flow's SDC + a recipe."""
 import json, os, subprocess
-from . import recipes, texts
+from . import recipes, texts, tt
 from .common import CORES
 
 SKIP = {"results.xml", "make_rtl.log", "make_gl.log"}
@@ -13,6 +13,9 @@ SKIP = {"results.xml", "make_rtl.log", "make_gl.log"}
 def build(a):
     inst = a.instance
     meta = json.load(open(os.path.join(inst, "meta.json")))
+    la, lb = tt.require_license(a.comp_a), tt.require_license(a.comp_b)
+    lic_kind = la if la == lb else f"{la} (A), {lb} (B)"
+    lic_text = f"{la} for both" if la == lb else f"{la} for A and {lb} for B"
     cfg = json.load(open(os.path.join(inst, "config.json")))
     top = cfg["DESIGN_NAME"]
     files = {"config.json": json.dumps(cfg, indent=1) + "\n"}
@@ -115,7 +118,7 @@ with the same image and {CORES} cores, and scores 1 only if all of these hold, o
         "agent_timeout_sec": max(600, -(-int(8 * a.oracle_flow_sec) // 300) * 300), "verifier_timeout_sec": 2400,
         "timeout_reason": f"max(10 min, 8 × the oracle's {a.oracle_flow_sec:.0f} s flow), rounded up to 5 min",
         "metadata": {"family": "compose", "difficulty": "medium", "block_a": meta["a"], "block_b": meta["b"],
-                     "clock_a_ns": pa, "clock_b_ns": pb, "license": "Apache-2.0",
+                     "clock_a_ns": pa, "clock_b_ns": pb, "license": lic_kind,
                      "oracle": f"reference SDC + recipe {a.oracle}",
                      "expected_rewards": {"oracle": 1.0, "nop": 0.0, **{k: 0.0 for k in controls}}},
         "generator_cmd": a.cmd,
@@ -128,8 +131,8 @@ the flow's own signoff pass. The agent has to notice that its own reports are no
 two-clock constraints the specification implies (clocks, asynchronous clock groups, per-domain I/O delays), and
 then close the layout under them. Grading against a hidden reference SDC means a "pass" obtained with wrong
 constraints scores 0.""",
-        "provenance": f"""- Block A: {meta['a']}; block B: {meta['b']} (Tiny Tapeout projects, Apache-2.0; their licenses are in
-  `workspace/licenses/`). Repositories and commits: `research/task_supply/data/tt_sky130_projects_full.csv`.
+        "provenance": f"""- Block A: {meta['a']}; block B: {meta['b']} (Tiny Tapeout projects; licenses {lic_text}, the license
+  files are in `workspace/licenses/`). Repositories and commits: `research/task_supply/data/tt_sky130_projects_full.csv`.
 - Composed with `research/task_gen/compose/compose.py` (prefixes each block's ports `a_*` / `b_*`, adds
   `cx_async_fifo.v` and `cx_top.v`, rewires each block's own testbench to the macro, writes `ref/ref.sdc` from the
   per-pin domain map); {a.data_note}.

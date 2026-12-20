@@ -3,8 +3,9 @@
 
 An instance is valid when an oracle variant (reference SDC, with or without R4) passes the agent's own signoff,
 the reference STA and the gate-level tests, and both naive starts (base, base + R4) fail the reference STA.
-The oracle is the passing variant with the fewest changes (plain reference SDC, then SDC + R4, then SDC + R5;
-oracle_R5 runs only where oracle_R4 failed).
+The oracle is the passing variant with the fewest changes (plain reference SDC, then SDC + R4, then SDC + R7, then
+SDC + R5; oracle_R7 and oracle_R5 run only where oracle_R4 failed). R7 = R4 with post-route resizer timing back
+on, for instances where R4 leaves only a small hold violation.
 Later records override earlier ones (re-runs). Prints one line per instance and, with --tsv, writes a table.
 
 usage: select.py <stage2.jsonl> [<stage2.jsonl> ...] [--stage1 <stage1.jsonl> ...] [--tsv out.tsv]
@@ -41,7 +42,7 @@ def main():
         v = {var: r for (nn, var), r in recs.items() if nn == n}
         ok = lambda r: bool(r and r.get("own", {}).get("pass") and r.get("ref", {}).get("pass") and r.get("gl_ok"))
         ref_fail = lambda r: bool(r) and not r.get("ref", {}).get("pass")
-        oracle = next((x for x in ("oracle", "oracle_R4", "oracle_R5") if ok(v.get(x))), None)
+        oracle = next((x for x in ("oracle", "oracle_R4", "oracle_R7", "oracle_R5") if ok(v.get(x))), None)
         naive_fail = ref_fail(v.get("base")) and ref_fail(v.get("base_R4"))
         trap = bool(v.get("base_R4", {}).get("own", {}).get("pass")) and ref_fail(v.get("base_R4"))
         status = "VALID" if oracle and naive_fail else ("no-oracle" if not oracle else "naive-passes")

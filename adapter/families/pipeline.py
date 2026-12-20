@@ -15,6 +15,7 @@ def build(a):
     L = a.max_latency
     name = a.name or f"pipeline-{short}-{P:g}ns-l{L}"
     url, sha = tt.git_origin(a.design)
+    lic = tt.require_license(a.design)
     cfg = {**cfg0, "CLOCK_PERIOD": P}
     files["config.json"] = json.dumps(cfg, indent=1) + "\n"
     ref = sdc.base_sdc(cfg, f"{name} ({top})")
@@ -113,7 +114,7 @@ The grader takes your `src/` and `config.json`, and scores 1 only if all of thes
         "agent_timeout_sec": a.agent_timeout, "verifier_timeout_sec": 2400,
         "timeout_reason": a.timeout_reason,
         "metadata": {"family": "pipeline", "difficulty": "hard", "source_design": top, "source_repo": url or "",
-                     "source_commit": sha or "", "license": "Apache-2.0", "clock_period_ns": P, "max_latency": L,
+                     "source_commit": sha or "", "license": lic, "clock_period_ns": P, "max_latency": L,
                      "oracle": f"ABC-retimed L={L} + recipe {a.oracle_recipe}",
                      "expected_rewards": {"oracle": 1.0, "nop": 0.0, **{k: 0.0 for k in controls}}},
         "generator_cmd": a.cmd,
@@ -124,7 +125,7 @@ the RTL has to change. The relaxed specification allows up to {L} cycles of extr
 feasible (the oracle passes) without making it open-ended: the behaviour is pinned down cycle by cycle by
 latency-L equivalence to the original. It tests the expert loop of reading timing reports, locating the critical
 logic, inserting and balancing pipeline registers, and then closing the layout with the flow.""",
-        "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` (Apache-2.0; `LICENSE` and
+        "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` ({lic}; `LICENSE` and
   `info.yaml` kept in the workspace), prepared with `research/task_supply/prep_tt_projects.py`; the only config
   change is `CLOCK_PERIOD` {float(cfg0["CLOCK_PERIOD"]):g} → {P:g}.
 - Bound and flow results: {a.data_note}

@@ -12,6 +12,7 @@ def build(a):
     short = top.replace("tt_um_", "").lower()
     name = a.name or f"closure-{short}"
     url, sha = tt.git_origin(a.design)
+    lic = tt.require_license(a.design)
     tt_period = float(cfg["CLOCK_PERIOD"])
     if a.period:  # a tightened clock (the clock-tightening search), not the TT project's own
         cfg["CLOCK_PERIOD"] = int(a.period) if a.period == int(a.period) else a.period
@@ -96,7 +97,7 @@ The grader copies your `config.json` into a fresh copy of the design, runs the f
         "agent_timeout_sec": agent_t, "verifier_timeout_sec": 1800,
         "timeout_reason": f"max(10 min, 8 × the oracle's {a.oracle_flow_sec:.0f} s flow), rounded up to 5 min",
         "metadata": {"family": "closure", "difficulty": "medium", "source_design": top,
-                     "source_repo": url or "", "source_commit": sha or "", "license": "Apache-2.0",
+                     "source_repo": url or "", "source_commit": sha or "", "license": lic,
                      "oracle": oracle_label, "expected_rewards": {"oracle": 1.0, "nop": 0.0, **{k: 0.0 for k in controls}}},
         "generator_cmd": a.cmd,
         "tools_doc": "`flow [TAG]`, `check [TAG]` (rules + the run's reports + reference STA), `gltest [TAG]` (gate-level equivalence of the run's netlist).",
@@ -105,7 +106,7 @@ are fixed, and a LibreLane configuration with which {fail_note}. It must find fl
 pass every signoff check. {a.origin_note or ('This is the "' + a.cls + '" class of the failure classification' + chr(10) + '(`research/task_gen/README.md` §1): the design is feasible at its clock, and ' + ("a known recipe fixes it" if a.cls == "tool-limited" else "no fixed recipe fixes it but a configuration found by random search does") + ', so the')}
 task tests whether the agent can read the flow's reports, identify the failing check and the flow step that
 causes it, and pick the right knobs, rather than whether it can change the design.""",
-        "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` (Apache-2.0, `LICENSE` and
+        "provenance": f"""- Design: Tiny Tapeout project `{top}`, {url} at commit `{sha}` ({lic}, `LICENSE` and
   `info.yaml` are kept in the workspace). Prepared with `research/task_supply/prep_tt_projects.py`, which writes the
   LibreLane config TT's own hardening uses (project `src/config.json` + tile die area, pin DEF template, power
   pins, `RT_MAX_LAYER met4`).

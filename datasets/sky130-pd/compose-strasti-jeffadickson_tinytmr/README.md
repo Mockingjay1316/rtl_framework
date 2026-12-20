@@ -13,8 +13,8 @@ then close the layout under them. Grading against a hidden reference SDC means a
 constraints scores 0.
 
 ## Provenance
-- Block A: ttsky26a__tt_um_strasti; block B: ttsky26d__tt_um_jeffadickson_tinytmr (Tiny Tapeout projects, Apache-2.0; their licenses are in
-  `workspace/licenses/`). Repositories and commits: `research/task_supply/data/tt_sky130_projects_full.csv`.
+- Block A: ttsky26a__tt_um_strasti; block B: ttsky26d__tt_um_jeffadickson_tinytmr (Tiny Tapeout projects; licenses Apache-2.0 for A and MIT for B, the license
+  files are in `workspace/licenses/`). Repositories and commits: `research/task_supply/data/tt_sky130_projects_full.csv`.
 - Composed with `research/task_gen/compose/compose.py` (prefixes each block's ports `a_*` / `b_*`, adds
   `cx_async_fifo.v` and `cx_top.v`, rewires each block's own testbench to the macro, writes `ref/ref.sdc` from the
   per-pin domain map); search records `research/task_gen/data/compose/v1/` (pairs, stage 1 and 2, selection `select_c_r5.tsv`).

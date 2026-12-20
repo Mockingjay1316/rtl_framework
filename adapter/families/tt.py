@@ -24,6 +24,34 @@ def load(d):
     return cfg, files
 
 
+def license_kind(d):
+    """The license of a project dir from its LICENSE file: "Apache-2.0", "MIT", "BSD", "GPL", "CERN-OHL",
+    "see LICENSE" (a file we do not recognize) or None (no LICENSE file)."""
+    p = os.path.join(d, "LICENSE")
+    if not os.path.exists(p):
+        return None
+    t = open(p, errors="replace").read()
+    if "Apache License" in t and "2.0" in t:
+        return "Apache-2.0"
+    if "MIT License" in t or "Permission is hereby granted, free of charge" in t:
+        return "MIT"
+    if "CERN" in t and "Open Hardware" in t:
+        return "CERN-OHL"
+    if "GNU GENERAL PUBLIC LICENSE" in t.upper():
+        return "GPL"
+    if "Redistribution and use in source and binary forms" in t:
+        return "BSD"
+    return "see LICENSE"
+
+
+def require_license(d):
+    """A task redistributes the project's files, so a project without a LICENSE file is refused."""
+    k = license_kind(d)
+    if k is None:
+        raise SystemExit(f"{d}: no LICENSE file; the project's files cannot be redistributed in a task")
+    return k
+
+
 def git_origin(d):
     import subprocess
     try:

@@ -32,6 +32,10 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
     as Harbor tasks. In 33 of the 38 the generic fix passes the flow's own signoff and fails the reference.
   - Third round (65 pairs): 37 valid with R4 (v2a 14, v2b 13, v2c 10), all validated as Harbor tasks. A fourth
     round of 63 pairs is running.
+- **Licenses**: a task redistributes the TT projects' files, so the generators now refuse a project without a
+  LICENSE file. approximate_mac has none (at the submitted commit or at HEAD), and its 4 tasks (3 compose, 1
+  pipeline) were removed on 2026-12-19. jeffadickson_tinytmr is MIT, not Apache-2.0 as one task's metadata said
+  (fixed). See §2, Licenses.
 - **Pipelining** (relaxed latency, tighter clock):
   - **LH_TapeoutMultiplier at 8 ns, latency ≤ 2** is a clean task. The original RTL is provably infeasible
     (bound −2.47 ns), naive input/output registers fail (−2.2 ns, even with L=3), and the automatically retimed
@@ -41,7 +45,8 @@ This continues `../task_supply/SURVEY.md`. It covers three things:
   - Which designs qualify: `loop_check.py` (feedback vs feed-forward failing paths) and reset style (ABC moves
     only flops without async reset: 148 of 291 designs are combinational or sync/no-reset).
   - The search over 16 combinational designs gave 8 tasks (6 in a first flow round, 2 more with R3/R5). A search
-    over 68 sequential designs picked 11 and gave 2 tasks (approximate_mac, udxs). Of the other 9:
+    over 68 sequential designs picked 11 and gave 2 tasks (approximate_mac, udxs; the approximate_mac task was
+    later removed because the project has no license). Of the other 9:
     - 5 were dropped because the pipelined RTL does not fit the tile;
     - 1 was dropped because the random-stimulus check is vacuous there (outputs never depend on inputs);
     - 3 trade slew violations for setup under every generic recipe tried (R1–R7, two looser clocks).
@@ -355,7 +360,7 @@ failures:
 | willwhang + approximate_mac | **✓ / ✗ (hold −0.01)** | R4 |
 
 All 6 validate through Harbor. In every one, the generic fix passes the flow's own signoff and fails the
-reference.
+reference. The two with approximate_mac were later removed (no license; see Licenses below).
 
 The 7 without an oracle:
 - **Miss setup with the reference SDC and R4** (−0.38 to −1.22 ns): 8bitalu + phaneeswar2006_prog,
@@ -411,7 +416,7 @@ amd64.
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | R5 tried |
 |---|---|---|---|---|
 | v2a | 22 | 21 | 14 (13 trap the generic fix) | 3, none rescued |
-| v2b | 22 | 20 | 13 | 3 (running) |
+| v2b | 22 | 20 | 13 (one later removed: approximate_mac, no license) | 3 (running) |
 | v2c (amd64) | 21 | 18 | 10 | 1 (running) |
 
 **preethi8a_adder fails at gate level.** All three pairs with preethi8a_adder pass signoff and the reference
@@ -425,6 +430,24 @@ from later pools.
 - The reference SDC cuts all cross-domain paths (`set_clock_groups -asynchronous`). An expert would also bound
   Gray-pointer skew with `set_max_delay -datapath_only`. Adding that to `ref.sdc` makes a harder variant.
 - Testbenches that reach into the design hierarchy need a filter at stage 1.
+
+### Licenses (2026-12-19)
+
+Every task copies its TT projects' source files into the workspace, so each project must carry a license that
+allows redistribution. Of the 70 components in the pool, 68 have Apache-2.0 LICENSE files (the TT template's),
+jeffadickson_tinytmr has MIT, and approximate_mac (github.com/RVCE-ECE/Approximate-Mac) has no LICENSE file at
+the submitted commit or at HEAD. Over all 2,596 TT SKY130 projects, `tt_sky130_projects_full.csv` lists 73 with
+no license.
+
+- `adapter/families/tt.py` reads the license from the project's LICENSE file (`license_kind`), and the closure,
+  compose and pipeline generators refuse a project without one (`require_license`). The license goes into
+  `task.toml` and the README, per component for compose (`Apache-2.0 (A), MIT (B)`).
+- `build_batch3.sh` skips a pair with an unlicensed component, and `classify/round2.py` skips unlicensed failing
+  designs before any recipe flow.
+- Removed from the dataset: `compose-approximate_mac-jeffadickson_tinytmr`, `compose-approximate_mac-rebeccargb_styler`,
+  `compose-willwhang-approximate_mac` and `pipeline-approximate_mac-6ns-l2`. Their records stay in `data/`.
+- Fixed in place: `compose-strasti-jeffadickson_tinytmr` (README and `task.toml` now say MIT for block B; the
+  grading files are unchanged, so its validation stands).
 
 ---
 
@@ -601,7 +624,7 @@ Outcomes so far:
 
 | Design | P | Oracle (real flow) | Naive control (real flow) | Result |
 |---|---|---|---|---|
-| approximate_mac | 6 ns | ret2 + R1, +0.16 | −1.00 (R1), −1.14 (start) | **task** |
+| approximate_mac | 6 ns | ret2 + R1, +0.16 | −1.00 (R1), −1.14 (start) | **task**, later removed (no license) |
 | udxs | 8 ns | ret2 + R1, +1.51 | −2.15 (R1), −2.12 (start) | **task** |
 | strasti | 5.5, 6 ns | R1 +0.33 (ret2) / +0.81 (ret3) at 6 ns, with 22 slew vio; slew-clean recipes −0.02 to −0.17 | −1.36 (R1, 6 ns) | no: slew vs setup |
 | vga_ascii | 9 ns | R6 +1.10 (iret3) with 7 slew vio; slew-clean recipes −0.12 to −0.36 | −2.31 (R1) | no: slew vs setup |
@@ -611,8 +634,9 @@ Outcomes so far:
 | vmm_bnn | 6.5 ns | even naive2 needs 117% utilization | | dropped |
 | smunigan_ipv4_filter | 6.5 ns | vacuous equivalence check | | dropped |
 
-Both tasks use only sync-reset flops (8 and 15), so ABC retimes every register. They validate through Harbor
-(`datasets/sky130-pd/pipeline-approximate_mac-6ns-l2`, `pipeline-udxs-8ns-l2`; `adapter/build_batch4.sh`).
+Both tasks use only sync-reset flops (8 and 15), so ABC retimes every register. They validated through Harbor
+(`datasets/sky130-pd/pipeline-udxs-8ns-l2`; `adapter/build_batch4.sh`). `pipeline-approximate_mac-6ns-l2` was
+later removed because the project has no license; its generator call is kept, commented, in `build_batch4.sh`.
 
 **The slew/setup trade-off.** In three designs the retimed RTL has setup slack to spare (up to +2 ns), but
 10–120 pins exceed the 0.75 ns slew limit. The violators sit on high-fanout nets: diode-loaded nets from R1's

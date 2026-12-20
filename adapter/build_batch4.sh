@@ -16,11 +16,14 @@ bnote() { echo "its zero-wire synthesis bound at $1 ns is $2 ns (best of two syn
 DATA='`research/task_gen/data/pipeline/search_seq_v1/` (`bound.jsonl`, `flows.jsonl`, `plan.json`, `equiv.jsonl`,
   `dropped.tsv`, `report.md`; made by `research/task_gen/pipeline/pipe_search.py`) and `research/task_gen/README.md` §3.'
 g() { python3 adapter/generate.py pipeline "$@" --data-note "$DATA" --out "$OUT"; }
-g --design $P/ttsky26d__tt_um_approximate_mac --period 6 --max-latency 2 \
-  --oracle-rtl $V/approximate_mac/ret2/src/pipe.v --oracle-recipe R1 \
-  --control "naive2=$V/approximate_mac/naive2/src/pipe.v:R1" \
-  --bound-note "$(bnote 6 −0.72)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 1.00 ns with the same recipe (1.14 ns with the starting config), and the retimed RTL with the starting config misses by 0.07 ns with 44 slew violations" \
-  --slack-note "The oracle's setup slack is +0.16 ns: it shows feasibility, not a comfortable margin." --reset-note "$(seq_reset 8)" --oracle-flow-sec 44.6
+# pipeline-approximate_mac-6ns-l2 was generated here and removed from the dataset on 2026-12-19: the project
+# (github.com/RVCE-ECE/Approximate-Mac) has no LICENSE file at the submitted commit or at HEAD, so its files
+# cannot be redistributed. generate.py now refuses such a design; the call is kept commented for the record.
+# g --design $P/ttsky26d__tt_um_approximate_mac --period 6 --max-latency 2 \
+#   --oracle-rtl $V/approximate_mac/ret2/src/pipe.v --oracle-recipe R1 \
+#   --control "naive2=$V/approximate_mac/naive2/src/pipe.v:R1" \
+#   --bound-note "$(bnote 6 −0.72)" --controls-note "the naive pipeline (register all inputs and outputs, no retiming) fails setup by 1.00 ns with the same recipe (1.14 ns with the starting config), and the retimed RTL with the starting config misses by 0.07 ns with 44 slew violations" \
+#   --slack-note "The oracle's setup slack is +0.16 ns: it shows feasibility, not a comfortable margin." --reset-note "$(seq_reset 8)" --oracle-flow-sec 44.6
 g --design $P/tt09__tt_um_udxs --period 8 --max-latency 2 \
   --oracle-rtl $V/udxs/ret2/src/pipe.v --oracle-recipe R1 \
   --control "naive2=$V/udxs/naive2/src/pipe.v:R1" \

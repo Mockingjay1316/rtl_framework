@@ -14,7 +14,7 @@ block_a = "ttsky26a__tt_um_strasti"
 block_b = "ttsky26d__tt_um_jeffadickson_tinytmr"
 clock_a_ns = 20.0
 clock_b_ns = 25.0
-license = "Apache-2.0"
+license = "Apache-2.0 (A), MIT (B)"
 oracle = "reference SDC + recipe R5"
 expected_rewards = { oracle = 1.0, nop = 0.0, trap_r4 = 0.0 }
 
