@@ -833,5 +833,242 @@
   "tiles": "1x1",
   "default": "fail:slew",
   "default_setup": 2.8307392786592147
+ },
+ "ttsky26d__tt_um_samyak_krish_morse_codec": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1157.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.940705651113071
+ },
+ "ttsky26d__tt_um_sintijatretjaka_vga_paddle_ball": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1560.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.16760815432189297
+ },
+ "ttsky26d__tt_um_syverh_spi_mac": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "3157.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 18.0863773521602
+ },
+ "ttsky26e__tt_um_charlieplex": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1068.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.60121931357351
+ },
+ "ttsky26e__tt_um_cordic": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1394.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.6257999851008065
+ },
+ "ttsky26e__tt_um_franktype_dda": {
+  "period": 30,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "3007.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 8.657762751772221
+ },
+ "ttsky26e__tt_um_hybrid_crypto_sel": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1434.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 7.429039815818436
+ },
+ "ttsky26e__tt_um_izaiah_thigpen_sparse_conv": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2690.0",
+  "tiles": "1x2",
+  "default": "fail:slew,cap",
+  "default_setup": 1.765181828446335
+ },
+ "ttsky26e__tt_um_kennanlau_beam_steer": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "846.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.8725127534098003
+ },
+ "ttsky26e__tt_um_marzmmp_adama_plasticity": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1012.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.38057025275005024
+ },
+ "ttsky26e__tt_um_nitikac24_hchoi2927_pagerank": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2930.0",
+  "tiles": "2x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -2.059009021561531
+ },
+ "ttsky26e__tt_um_sclw_dual_lfsr": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "966.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.190061860518458
+ },
+ "ttsky26e__tt_um_seeded_prng": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "407.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.018392399235323
+ },
+ "ttsky26e__tt_um_strider93_lif": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1321.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 73.35965287321841
+ },
+ "ttsky26e__tt_um_tarun135678_crc16": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "472.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.668186525022929
+ },
+ "ttsky26e__tt_um_tinyfpga": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1513.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 51.00869204732792
+ },
+ "ttsky26e__tt_um_tmartins_ro_trng_12x8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2244.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.341008786416288
+ },
+ "ttsky26e__tt_um_tmr_secded_alu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1158.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.366396812149926
+ },
+ "ttsky26e__tt_um_yodalee_tinyaes": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "3906.0",
+  "tiles": "2x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -1.9304238753912286
  }
 }

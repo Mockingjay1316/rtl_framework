@@ -1,0 +1,37 @@
+schema_version = "1.4"
+# Everything the verifier needs from the agent is under /work; flow run directories are not collected.
+artifacts = [{ source = "/work", destination = "work", exclude = ["runs", "sim_build", "*.vcd", "*.fst", "__pycache__"] }]
+
+[task]
+name = "rtlbench/closure-bch_code_15_7_2"
+description = "Make the Tiny Tapeout tile tt_um_bch_code_15_7_2 pass SKY130 signoff by changing LibreLane flow-tuning settings only."
+keywords = ["sky130", "librelane", "signoff", "closure", "tinytapeout"]
+
+[metadata]
+family = "closure"
+difficulty = "medium"
+source_design = "tt_um_bch_code_15_7_2"
+source_repo = "https://github.com/yadavalu/Bose-Chaudhuri-Hocquenghem-Code"
+source_commit = "51d80b60618917d95f55d21cb56682de5f5c4474"
+license = "Apache-2.0"
+oracle = "recipe R6"
+expected_rewards = { oracle = 1.0, nop = 0.0, r1 = 0.0, r4 = 0.0, sd4 = 0.0 }
+
+[agent]
+user = "agent"
+timeout_sec = 6300.0
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "no-network"
+workdir = "/work"
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+
+[verifier]
+# Separate container built from tests/Dockerfile: the hidden files never enter the agent's container, and only
+# the declared artifact (/work) is copied in.
+environment_mode = "separate"
+user = "root"
+timeout_sec = 3968.0

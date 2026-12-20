@@ -8,7 +8,7 @@
 # fail. A design whose repo already gave a task (the same project taped out on another shuttle) is not added.
 # SRC = where the research outputs were produced.
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
-# sjsu_vga_music melody; default all). Re-running
+# sjsu_vga_music melody bch; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -131,7 +131,15 @@ t_melody() { g closure --design $P/ttsky26a__tt_um_Melody_Generator_JLANordhal -
   --oracle-note "$FOUND SD4 passes (setup +11.72 ns), as do R1, R5, R6, D4R1 and D4R4. R4 and R7 leave 3 slew violations and R3 31; the density perturbations leave 109-120." \
   --oracle-flow-sec 56.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included; only the density perturbations fail): LFSR and
-# advaittej_stopwatch.
+# Not added (no clean control: every recipe passes, SD4 included; only the density perturbations fail): LFSR,
+# advaittej_stopwatch and sap_alexanderholden.
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody}"; do for u in $t; do "t_$u"; done; done
+# bch_code_15_7_2, 20 ns (overflow stage B): the slowest closure task, 11-15 minutes a flow
+t_bch() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_bch_code_15_7_2 --oracle R6 --controls R1 R4 SD4 \
+  --passing-recipes "R6, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (35 pins, by up to 0.49 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R6, D4R4")" \
+  --oracle-note "$FOUND R6 and D4R4 pass. R1, which differs from R6 only by heuristic diode insertion, leaves 25 slew violations; the recipes that exclude 1x buffers miss setup (R3 -0.34 ns, R7 -0.37 ns, R5 -0.60 ns, R4 -0.89 ns); D4R1 leaves 26 slew violations, SD4 40, and the density perturbations 22-47. Its flows take 11-15 minutes, the longest of the closure tasks." \
+  --oracle-flow-sec 767.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch}"; do for u in $t; do "t_$u"; done; done

@@ -1,0 +1,34 @@
+{
+ "ttsky26a__tt_um_sap_alexanderholden": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "508.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.258077122532765,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_signal_detector": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "508.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.357048845040506,
+  "stage_b_pass": [
+   "R1"
+  ]
+ }
+}
