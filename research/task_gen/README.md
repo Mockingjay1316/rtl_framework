@@ -203,7 +203,7 @@ delaychain (122.7%) and dzoniss1 (100.9%), leaves gigeresk no room for antenna d
 neuropong and polite_mini. The closest miss is polite_mini with R6 (3 slew violations). The setup-limited
 group (clos4b: josenbm, raycast, 2048_vga_game, on amd64) is still running.
 
-### Classification round 2 (running)
+### Classification round 2
 
 The 300 designs prepared for the clock scan do not overlap the 39 classified above. TT's own metrics mark 211
 of them dirty: slew 200, setup 50, cap 43, antenna 32. All 211 run the default flow at their TT clock
@@ -256,7 +256,19 @@ only SD4 and the density perturbations fail). Four more: alu_7bits and pro_clk (
 fail detailed placement). Three more: rebeccargb_hardware_utf8 (D4R4, the only passing recipe; the slew-clean
 AREA 0 recipes miss setup by 1.45-2.14 ns), arminkardovic_montenegro_securekey (D4R4; no AREA 0 recipe clears the
 slew) and poket_animal (R1, easy). sandsim_Alden_G878 was dropped like rejunity_vga_logo: its only passing netlist
-(D4R4) fails the gate-level check. Round 2 has given 48 closure tasks so far.
+(D4R4) fails the gate-level check. The last ten: rowles_fedmodel (R1, easy), rtfce, smunigan_ipv4_filter,
+so_reire_logic_lock, configurable_pwm, mcap_rx_uart and ttsky26b's 8_bit_cpu (R4; a different project from
+ttsky26a's, so its task is `closure-8_bit_cpu_ttsky26b`), crissag53_cpu4 (R1), siameee_alu (D4R4 only; every AREA 0
+recipe misses setup on register-to-output paths) and rvce_uart_crc_cmd (D4R4; R4 and R7 miss setup on input paths
+by 0.33 ns).
+
+**Round 2 in numbers.** 211 default flows: 3 pass, 52 stop with an error or hit the cap, 156 complete but fail
+signoff. 147 of those reached stage B (the rest have no LICENSE file or unclocked register pins), and 67 had a
+passing recipe and reached stage C. 58 became validated closure tasks. Of the other nine: two were dropped at
+validation because the passing netlist fails the gate-level check (rejunity_vga_logo, sandsim_Alden_G878); two
+fail only to noise, since a density perturbation passes (jjy_spi_watchdog at 20 ns, rohan_j_r_adaptive_adder);
+two duplicate a task (ttsky26a vga_clock, ttsky26c rebeccargb_hardware_utf8); SNPU's only passing flow takes 30
+minutes; harshilkundety_ro_trng is a ring oscillator; and tinymppt has no clean control.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets

@@ -1016,5 +1016,52 @@
   "stage_b_pass": [
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_rohan_j_r_adaptive_adder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "664.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.999006350364859,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_rvce_uart_crc_cmd": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1261.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.305656730799441,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26e__tt_um_tinymppt": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "576.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.108947742799954,
+  "stage_b_pass": [
+   "R1",
+   "R4"
+  ]
  }
 }

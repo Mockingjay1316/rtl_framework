@@ -77,6 +77,16 @@ perturbations fail):
 | `closure-rebeccargb_hardware_utf8` | D4R4 | none | R4, R7, R1, SD4, D4R1 | hard: the slew-clean AREA 0 recipes miss setup by 1.45-2.14 ns |
 | `closure-arminkardovic_montenegro_securekey` | D4R4 | D4R1 | R4, R7, R1, SD4 | no AREA 0 recipe clears the slew (R4 and R7 leave 3) |
 | `closure-poket_animal` | R1 | every repair recipe | SD4 | easy |
+| `closure-rowles_fedmodel` | R1 | every repair recipe | SD4 | easy |
+| `closure-rtfce` | R4 | R5, R6, R7, D4R4 | R3, R1, SD4, D4R1 | the recipes without heuristic diodes pass |
+| `closure-smunigan_ipv4_filter` | R4 | R3, R7, D4R4 | R1, R6, SD4, D4R1 | weak-buffer slew |
+| `closure-crissag53_cpu4` | R1 | R3, R4, R6, R7, SD4 | R5 | D4R1 and D4R4 stop at the memory cap |
+| `closure-siameee_alu` | D4R4 | none | R4, R1, R6, SD4, D4R1 | hard: every AREA 0 recipe misses setup on register-to-output paths |
+| `closure-so_reire_logic_lock` | R4 | R3, R5, R7, SD4, D4R1, D4R4 | R1, R6 | weak-buffer slew |
+| `closure-configurable_pwm` | R4 | R5, R7, D4R4 | R3, R1, R6, SD4, D4R1 | needs the 1x-buffer exclusion and no heuristic diodes |
+| `closure-mcap_rx_uart` | R4 | R3, R5, R7 | R1, R6, SD4 | D4R1 and D4R4 stop at the memory cap |
+| `closure-rvce_uart_crc_cmd` | D4R4 | D4R1 | R4, R7, R1, SD4 | R4 and R7 miss setup on input paths by 0.33 ns |
+| `closure-8_bit_cpu_ttsky26b` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | ttsky26b's 8_bit_cpu, a different project from ttsky26a's |
 
 barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
 point at `stageB2_flows.jsonl`.
@@ -91,7 +101,11 @@ Skipped: SNPU. Only D4R4 passes, and its flow takes 30 minutes (detailed routing
 too slow for a task. Also not added: ttsky26a vga_clock, the same project as the first round's closure-vga_clock, and
 jjy_spi_watchdog at 20 ns, where three density perturbations pass (noise). Dropped after validation:
 sandsim_Alden_G878 (only D4R4 passes timing; its netlist fails the gate-level check in both oracle runs, because the
-RTL leaves 37% of checked bits X and the netlist turns 1,983 more into X).
+RTL leaves 37% of checked bits X and the netlist turns 1,983 more into X). Also not added: rohan_j_r_adaptive_adder (a density
+perturbation passes), harshilkundety_ro_trng (a ring-oscillator TRNG), tinymppt (no clean control: every AREA 0
+recipe passes and the DELAY 4 + repair recipes stop at the memory cap) and ttsky26c's rebeccargb_hardware_utf8 (the
+same repo and commit as ttsky26b's). ttsky26b's 8_bit_cpu is a different project from ttsky26a's and is named
+`closure-8_bit_cpu_ttsky26b`.
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind

@@ -88,7 +88,7 @@ The grader copies your `config.json` into a fresh copy of the design, runs the f
         texts.RUBRIC_PHYS + texts.RUBRIC_STA + \
         [("gl_tests", "the final gate-level netlist (sky130 functional cell models, unit delays) matches the original RTL on every cycle of a 4,000-cycle random simulation (hidden seed): every output bit the original drives to 0/1 must match; bits the original leaves X are don't-care")]
     return {
-        "name": name, "family": "closure", "title": f"closure-{short}: close signoff on `{top}` by flow configuration",
+        "name": name, "family": "closure", "title": f"{name}: close signoff on `{top}` by flow configuration",
         "description": f"Make the Tiny Tapeout tile {top} pass SKY130 signoff by changing LibreLane flow-tuning settings only.",
         "keywords": ["sky130", "librelane", "signoff", "closure", "tinytapeout"],
         "workspace": files, "public_files": {"reference.sdc": ref}, "ref_sdc": ref,
