@@ -512,8 +512,8 @@ the command and exclusions); three local chunks of 18.
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
 |---|---|---|---|---|---|
 | v5a | 18 | 17 (+1 after the include fix) | 9 | 1 (rongbin99_happyredmapleleaf + rte_sine_synth) | 10, all validate |
-| v5b | 18 | | | | (running) |
-| v5c | 18 | | | | (running) |
+| v5b | 18 | 18 | 12 | 1 (rte_sine_synth + digit_serial_divider) | 13, all validate |
+| v5c | 18 | 18 | 10 | 0 | 10, all validate |
 
 **Include-name clash (v5a).** rongbin99_happyredmapleleaf_audio_chip and rte_sine_synth both have a `pwm.v`.
 rte_sine_synth reads its copy with `` `include "pwm.v" ``, which went through the include path `src/a`, `src/b`
