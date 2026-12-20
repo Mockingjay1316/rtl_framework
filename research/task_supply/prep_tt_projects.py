@@ -22,12 +22,17 @@ for key in sys.argv[4:]:
         git("checkout", "-q", "FETCH_HEAD")
     except subprocess.CalledProcessError as e:
         print("CLONE_FAIL", name, e.stderr[:200]); continue
-    info = open(os.path.join(d, "info.yaml")).read()
-    top = re.search(r'^\s*top_module:\s*"?([^"#\s]+)', info, re.M).group(1)
-    blk = re.search(r'source_files:\s*\n((?:\s*-.*\n?|\s*#.*\n)+)', info)
-    srcs = [s.strip().strip('"\'') for s in re.findall(r'^\s*-\s*(.+?)\s*(?:#.*)?$', blk.group(1), re.M)]
-    tiles = re.search(r'^\s*tiles:\s*"?([0-9x]+|micro)', info, re.M).group(1)
-    cfg = json.load(open(os.path.join(d, "src", "config.json")))
+    # A repo without the TT layout this reproduces (info.yaml with top_module / source_files / tiles, and
+    # src/config.json, e.g. older shuttles' config.tcl) is skipped, not fatal
+    try:
+        info = open(os.path.join(d, "info.yaml")).read()
+        top = re.search(r'^\s*top_module:\s*"?([^"#\s]+)', info, re.M).group(1)
+        blk = re.search(r'source_files:\s*\n((?:\s*-.*\n?|\s*#.*\n)+)', info)
+        srcs = [s.strip().strip('"\'') for s in re.findall(r'^\s*-\s*(.+?)\s*(?:#.*)?$', blk.group(1), re.M)]
+        tiles = re.search(r'^\s*tiles:\s*"?([0-9x]+|micro)', info, re.M).group(1)
+        cfg = json.load(open(os.path.join(d, "src", "config.json")))
+    except (OSError, AttributeError, ValueError) as e:
+        print("LAYOUT_SKIP", name, type(e).__name__, str(e)[:120]); continue
     cfg = {k: v for k, v in cfg.items() if k != "//"}
     def_dir = os.path.join(d, "tt_def"); shutil.copytree(os.path.join(tools, "tech/sky130A/def"), def_dir, dirs_exist_ok=True)
     # Paths in the project's config are relative to src/; rebase dir:: paths onto src/

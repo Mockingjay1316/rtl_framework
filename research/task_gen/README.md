@@ -265,6 +265,14 @@ Two corrections came up on the way:
 - Unclocked registers. comm_ic_bhavuk passed D4R4 with 45 unclocked register pins, and both stages now skip
   such designs.
 
+### Classification round 3 (running, `data/classify/cls3/`)
+
+Round 2's yield (48 closure tasks from 211 dirty designs) made a fresh batch worthwhile. 240 more designs were
+drawn from the 701 dirty, licensed, eligible TT designs of at most 8,000 cells that were not prepared before
+(seed 20261220); 237 prepared. They run the same stages: the default flow (158 locally, 79 on amd64), then
+R1/R4/D4R4 on the ones that complete but fail signoff, then the remaining recipes and noise runs where one
+passes.
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is
