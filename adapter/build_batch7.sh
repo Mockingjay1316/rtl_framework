@@ -9,7 +9,7 @@
 # SRC = where the research outputs were produced.
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
 # sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na
-# signal_detector present; default all). Re-running
+# signal_detector present gen_onda terre krv8; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -238,4 +238,31 @@ t_present() { g closure --design $P/ttsky26a__tt_um_present --oracle D4R4 --cont
   --oracle-note "$FOUND Only D4R4 passes. R1, R3, R4, R5 and R7 fail detailed placement (DPL-0036); R6 leaves 128 slew violations, SD4 57 and D4R1 216. $(clamp 74.7 75 374 76-79 "369 slew violations (76%) or fail detailed placement (77-79%)")" \
   --oracle-flow-sec 118.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present}"; do for u in $t; do "t_$u"; done; done
+# Not added: cycho (D4R1 and D4R4 pass; both netlists fail the gate-level screen: 2,726 mismatches, the RTL leaves
+# about 39,800 output bit-cycles X).
+
+# gen_onda, 20 ns
+t_gen_onda() { g closure --design $P/ttsky26b__tt_um_gen_onda --oracle R1 --controls SD4 D4R4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (94 pins, by up to 0.13 ns; weak 1x repair buffers drive 8 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1")" \
+  --oracle-note "$FOUND Every repair recipe passes except D4R4, which leaves 3 slew violations; SD4 leaves 39 and the density perturbations 88-102." \
+  --oracle-flow-sec 67.0; }
+
+# jasonbrave_terre, 20 ns
+t_terre() { g closure --design $P/ttsky26b__tt_um_jasonbrave_terre --oracle R1 --controls D4R1 SD4 \
+  --passing-recipes "R1, R3, R4, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 21 nets violate max transition (219 pins, by up to 0.50 ns; weak 1x repair buffers drive 17 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R1 passes, as do R3, R4, R6, R7 and D4R4. D4R1 leaves 4 slew violations and SD4 52, and R5 runs out of memory (8 GB) in the post-placement repair; the density perturbations leave 201-223." \
+  --oracle-flow-sec 96.0; }
+
+# krv8_ieee, 20 ns
+t_krv8() { g closure --design $P/ttsky26b__tt_um_krv8_ieee --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (115 pins, by up to 0.46 ns; weak 1x repair buffers drive 9 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R3 (R7 plus heuristic diodes) leaves 28 slew violations, and R5 clears the slew but misses setup by 1.11 ns; R6 leaves 33, SD4 36, D4R1 38 and R1 55; the density perturbations leave 104-138." \
+  --oracle-flow-sec 101.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8}"; do for u in $t; do "t_$u"; done; done

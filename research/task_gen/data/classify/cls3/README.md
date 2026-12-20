@@ -69,6 +69,9 @@ offline; each rerun gave the recorded values exactly.
 | closure-arfanghani_design2_top | 20 ns | R1 | every repair recipe | slew (9 nets) |
 | closure-basic_na | 20 ns | R1 | every repair recipe but R5 (memory) | slew (8 nets) |
 | closure-signal_detector | 20 ns | R1 | every repair recipe | slew (1 net) |
+| closure-gen_onda | 20 ns | R1 | every repair recipe but D4R4 | slew (9 nets) |
+| closure-jasonbrave_terre | 20 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (21 nets) |
+| closure-krv8_ieee | 20 ns | R4 | R4, R7, D4R4 | slew (11 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
