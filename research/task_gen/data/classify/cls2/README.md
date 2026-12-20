@@ -43,12 +43,21 @@ perturbations fail):
 | `closure-scisneros29_bcr` | R4 | R5, R7, D4R4 | R1, R3, R6, SD4 | needs both the 1x-buffer exclusion and no heuristic diodes; each alone fails |
 | `closure-benpayne_ps2_decoder` | SD4 | R3, R4, R5, R6, R7, D4R4 | R1, D4R1 | easy; only the recipes with heuristic diodes and no 1x-buffer exclusion fail |
 | `closure-haydenevans_top` | D4R1 | D4R4 | SD4, R1, R6, R7, R4 | needs DELAY 4 synthesis plus repair; repair on AREA 0 synthesis trades slew for setup |
+| `closure-meriac_play_tune` | SD4 | D4R1, R4, R5, R7 | D4R4, R1, R6, R3 | SD4 keeps +9.9 ns of setup slack; the AREA 0 recipes that exclude 1x buffers pass by 0.01-0.15 ns or miss (R3) |
+| `closure-betz_morse_keyer` | R4 | R3, R5, R7 | R1, R6, SD4, D4R4 | the 1x-buffer exclusion fixes it; DELAY 4 synthesis does not |
+| `closure-tc503_countdown_timer` | R4 | R3, R7, D4R4 | R1, R6, SD4, D4R1, R5 | weak-buffer slew |
+| `closure-sai222777` | R4 | R7, D4R4 | R3, R1, R6, SD4, D4R1 | R3 (exclusion with diodes) leaves 96 slew violations; R5 fails in detailed placement |
+| `closure-felixzhou_spi_slave_ctrl` | R1 | R4, R5, R6, R7, D4R4 | R3, SD4, D4R1 | one slew net at the start |
+| `closure-rh_bf_top` | R4 | R7, D4R4 | R3, R1, R6, SD4, D4R1 | weak-buffer and logic-cell slew |
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
 
 Dropped at validation: rejunity_vga_logo. Only D4R4 passes timing, but its netlist fails the gate-level check
 (3,189 of 95,784 checked output bits differ from the RTL, which drives no X), and so do SD4's and D4R1's; the
 AREA 0 netlists pass it. Stage C does not run gate-level checks, so only validation catches this.
+
+Skipped: SNPU. Only D4R4 passes, and its flow takes 30 minutes (detailed routing alone 28 min), at the stage's cap;
+too slow for a task.
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind

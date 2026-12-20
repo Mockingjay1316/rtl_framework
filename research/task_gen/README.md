@@ -241,6 +241,8 @@ perturbations fail) and scisneros29_BCR (R4; it needs both the 1x-buffer exclusi
 Two more validate: benpayne_ps2_decoder (SD4; easy) and haydenevans_top (D4R1; DELAY 4 synthesis plus repair,
 either alone fails). rejunity_vga_logo was dropped at validation: its only passing recipe, D4R4, gives a netlist
 that fails the gate-level check (3,189 of 95,784 bits differ), as every DELAY 4 netlist of it does.
+Six more validate: meriac_play_tune (SD4), betz_morse_keyer, tc503_countdown_timer, Sai222777 and rh_bf_top
+(R4) and felixzhou_spi_slave_ctrl (R1). SNPU was skipped because its only passing flow (D4R4) takes 30 minutes.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets

@@ -48,4 +48,4 @@ pairs 45–65, run on amd64 (`remote_v2c.sh`). v3 (63 pairs) runs in three local
 done. v5 (54 pairs) runs the same way: v5a on 16-19, v5b on 0-3, v5c on 4-7 (`queue_v5.sh`). `pairs_v5a_fix.tsv` is v5a's
 rongbin99_happyredmapleleaf + rte_sine_synth, rerun alone after the `compose.py` include-clash fix
 (`local_compose.sh pairs_v5a_fix.tsv cx_v5a_fix 0-19 "0-19 0-19"`, then `local_rx.sh R7`). v6 (53 pairs): v6a on amd64
-CPUs 0-3 (`remote_v6a.sh`); v6b and v6c to follow.
+CPUs 0-3 (`remote_v6a.sh`), v6b locally on 16-19 (`queue_v6.sh`), v6c on amd64 0-3 after v6a (`remote_v6c.sh`).
