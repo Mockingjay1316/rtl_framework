@@ -46,8 +46,11 @@ def stage_a(dirs):
 
 
 def b_dirs(b):
-    """A stage-B work dir and its overflow twin <B>2 (designs moved there to run on extra slots), if it exists."""
-    return [b] + ([b + "2"] if os.path.isdir(b + "2") else [])
+    """A stage-B work dir and its overflow twins <B>2, <B>3, ... (designs moved there to run on extra slots)."""
+    out, i = [b], 2
+    while os.path.isdir(f"{b}{i}"):
+        out.append(f"{b}{i}"); i += 1
+    return out
 
 
 def verdict(r):
