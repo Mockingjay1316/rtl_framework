@@ -245,7 +245,8 @@ Six more validate: meriac_play_tune (SD4), betz_morse_keyer, tc503_countdown_tim
 (R4) and felixzhou_spi_slave_ctrl (R1). SNPU was skipped because its only passing flow (D4R4) takes 30 minutes.
 Five more validate: barrylee911_adc3542_ddr (D4R4 only, at 12.5 ns; it also misses setup at the start, and the
 repair recipes on AREA 0 synthesis stop at the 8 GB cap), rsa_simple and chiuhanhui_bit_clock (R4), and
-ucl_display and chickenwhisperer_bb5 (SD4). Round 2 has given 25 closure tasks so far.
+ucl_display and chickenwhisperer_bb5 (SD4). Two more validate: jadonk_boris_minsky and johnzzhang_prism (R4;
+DELAY 4 synthesis of johnzzhang_prism overflows the tile). Round 2 has given 27 closure tasks so far.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets
@@ -489,7 +490,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues and v5 1 (9 of 9 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2 and v6 1 (11 of 11 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -519,6 +520,16 @@ such includes to name the block's own copy (`` `include "b/pwm.v" ``) and adds `
 only when a clash exists. Without a clash the output is unchanged: a v5a pair recomposes byte-identically. Rerun
 by itself (`pairs_v5a_fix.tsv`), the pair passes stage 1 and misses the reference with R4 only on hold
 (−0.098 ns), and R7 fixes it (9 of 9 hold-only cases so far). No earlier stage-1 failure had this cause.
+
+**Seventh round (v6, 53 pairs)**: seed 20261224, offset 17, same pool. v6a and v6c ran on the amd64 host.
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
+|---|---|---|---|---|---|
+| v6a (amd64) | 18 | 18 | 15 | 0 | (validating) |
+| v6b | 18 | 18 | 10 | 1 (bennett_miller + factory_test) | 11, all validate |
+| v6c (amd64) | 17 | | | | (running) |
+
+**Eighth round (v7, 50 pairs)**: seed 20261225, offset 19, same pool; chunks v7a/v7b/v7c (running, `queue_v7.sh`).
 
 **Gaps.**
 

@@ -54,8 +54,10 @@ perturbations fail):
 | `closure-ucl_display` | SD4 | every recipe but R1 | R1 | easy |
 | `closure-chickenwhisperer_bb5` | SD4 | R3, R4, R7 | R1, R6, R5 | D4R1 and D4R4 stop at the 8 GB cap |
 | `closure-chiuhanhui_bit_clock` | R4 | R3, R5, R7, D4R1, D4R4 | R1, R6, SD4 | one slew net at the start |
+| `closure-jadonk_boris_minsky` | R4 | R3, R7 | R1, R6, SD4 | 40 ns; D4R1/D4R4 stop at the 8 GB cap, R5 in detailed placement |
+| `closure-johnzzhang_prism` | R4 | R7 | R1, R3, R6 | 39.7 ns; DELAY 4 synthesis overflows the tile (100.9%) |
 
-The last five ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
+The last seven ran stage B in the overflow dir; their READMEs point at `stageB2_flows.jsonl`.
 
 The oracle is the passing recipe with the fewest changes: SD4 (one variable) before R1/R4 (about ten).
 

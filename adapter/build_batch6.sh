@@ -8,7 +8,7 @@
 # research outputs were produced.
 # usage: build_batch6.sh [task ...]   (tasks: skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro
 # dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf
-# adc3542 rsa_simple ucl_display bb5 bit_clock;
+# adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism;
 # default all). PB=stageB2 points prov() at the overflow stage-B file for designs that ran there. Re-running regenerates a
 # task with a new hidden seed, so name only the tasks to (re)build.
 set -euo pipefail
@@ -234,4 +234,20 @@ t_bit_clock() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_chiuhanh
   --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R5, R7, D4R1 and D4R4 pass. R1 leaves 25 slew violations, R6 18 and SD4 22; the density perturbations leave 11-33." \
   --oracle-flow-sec 70.2; }
 
-for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock}"; do for u in $t; do "t_$u"; done; done
+# jadonk_boris_minsky, 40 ns (overflow stage B): only the AREA 0 recipes that exclude 1x buffers pass
+t_minsky() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_jadonk_boris_minsky --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 44 nets violate max transition (457 pins, by up to 0.50 ns; weak 1x repair buffers drive 37 of them and logic cells 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4 and R7 pass. R1 and R6 leave 32 slew violations each and SD4 148; R5 fails in detailed placement (DPL-0036), D4R1 and D4R4 stop in post-placement design repair (the 8 GB cap), and the density perturbations leave 335-385." \
+  --oracle-flow-sec 124.2; }
+
+# johnzzhang_prism, 39.7 ns (overflow stage B): DELAY 4 synthesis overflows the tile, so only AREA 0 recipes can work
+t_prism() { local PB=stageB2; g closure --design $P/ttsky26d__tt_um_johnzzhang_prism --oracle R4 --controls R1 R3 R6 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 25 nets violate max transition (267 pins, by up to 0.40 ns; weak 1x repair buffers drive 24 of them and a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R4 and R7 pass: they exclude 1x buffers and leave out heuristic diodes. R3 leaves 26 slew violations, R1 70 and R6 39; R5 fails in detailed placement (DPL-0036). DELAY 4 synthesis does not fit the tile at the starting density (global placement: utilization 100.9%), so SD4, D4R1 and D4R4 stop there. The density perturbations leave 277-308." \
+  --oracle-flow-sec 136.6; }
+
+for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism}"; do for u in $t; do "t_$u"; done; done
