@@ -238,6 +238,9 @@ The oracle is the passing recipe with the fewest changes (SD4 before the ten-var
 Four more, also validated: dff_mem (R6; every passing recipe leaves out heuristic diodes), purdue_socet_uart
 (only D4R4 passes; either half alone fails), rule30_vga (SD4; easy, most recipes pass but R3, R5 and the density
 perturbations fail) and scisneros29_BCR (R4; it needs both the 1x-buffer exclusion and no heuristic diodes).
+Two more validate: benpayne_ps2_decoder (SD4; easy) and haydenevans_top (D4R1; DELAY 4 synthesis plus repair,
+either alone fails). rejunity_vga_logo was dropped at validation: its only passing recipe, D4R4, gives a netlist
+that fails the gate-level check (3,189 of 95,784 bits differ), as every DELAY 4 netlist of it does.
 
 Two corrections came up on the way:
 - Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets

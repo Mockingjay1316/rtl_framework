@@ -269,5 +269,240 @@
    "R1",
    "R4"
   ]
+ },
+ "ttcad25a__tt_um_meriac_play_tune": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "691.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.812594126098468,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_SNPU": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1284.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.3095613852874795,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_betz_morse_keyer": {
+  "period": 75,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "903.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 41.95541810500689,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_tc503_countdown_timer": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1138.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.268708729539561,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_Sai222777": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1141.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.679935793580224,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_felixzhou_spi_slave_ctrl": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "807.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 13.308989842458239,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_rh_bf_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1167.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.487794818344748,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_rsa_simple": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "752.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.738743420679391,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_ucl_display": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "493.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.711622669822217,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_barrylee911_adc3542_ddr": {
+  "period": 12.5,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "15092.0",
+  "tiles": "6x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -0.8925660463369356,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26d__tt_um_chickenwhisperer_bb5": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "439.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.4528459957418507,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_chiuhanhui_bit_clock": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "692.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.106518352708761,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_jadonk_boris_minsky": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1167.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.859276674135877,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_johnzzhang_prism": {
+  "period": 39.7,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1432.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 19.640577720110326,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_lmdp0411_motor_ctrl": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1456.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.990701437816573,
+  "stage_b_pass": [
+   "R4"
+  ]
  }
 }
