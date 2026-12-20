@@ -528,7 +528,7 @@ by itself (`pairs_v5a_fix.tsv`), the pair passes stage 1 and misses the referenc
 
 | Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
 |---|---|---|---|---|---|
-| v6a (amd64) | 18 | 18 | 15 | 0 | (validating) |
+| v6a (amd64) | 18 | 18 | 15 | 0 | 15, all validate (on arm64) |
 | v6b | 18 | 18 | 10 | 1 (bennett_miller + factory_test) | 11, all validate |
 | v6c (amd64) | 17 | | | | (running) |
 
