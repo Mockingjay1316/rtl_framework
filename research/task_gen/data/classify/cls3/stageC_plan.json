@@ -1,0 +1,218 @@
+{
+ "tt08__tt_um_meriac_play_tune": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "691.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.812594126098468,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_dlfloatmac": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1815.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.41420379409847613,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttcad25a__tt_um_gamepad_pmod_demo": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "724.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.092060250917072,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttcad25a__tt_um_ultra_tiny_cpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "843.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.647865890383903,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "tt09__tt_um_rebeccargb_hardware_utf8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1224.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 0.8810747936178606,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_AriaMitraGames": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "430.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.224264391183096,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_lcd_controller_Andres078": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "940.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.571471885988085,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_tinytone": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "711.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.246914939927496,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_mbist": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "604.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.402090150334194,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_bad_ode_plotter_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "975.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.610924328417747,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
+ },
+ "ttsky25a__tt_um_serdes": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "618.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.43592086729737,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_simonsays": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1298.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.872118180135689,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_sjsu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "924.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.2126204827938185,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_sjsu_vga_music": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "707.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.468853302785916,
+  "stage_b_pass": [
+   "R1"
+  ]
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "ttsky25a__tt_um_td4": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "988.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.929280789732746
+ },
+ "ttsky25b__tt_um_baud_rate_cdr": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1241.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.05583267339824512
+ },
+ "ttsky25b__tt_um_rebeccargb_hardware_utf8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "1215.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 0.8810747936178606
+ },
+ "ttsky25b__tt_um_tinytone": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "711.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.246914939927496
+ },
+ "ttsky26a__tt_um_AmitChen1415": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2561.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.9836718384927434
+ },
+ "ttsky26a__tt_um_bad_ode_plotter_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "975.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.610924328417747
+ },
+ "ttsky26a__tt_um_bch_code_15_7_2": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "944.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.8846365002038925
+ },
+ "ttsky26a__tt_um_chidam_secengine": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1370.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 3.9140567450547055
+ },
+ "ttsky26a__tt_um_demoscenettsky": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1269.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.8149356975459296
+ },
+ "ttsky26a__tt_um_goose": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "1538.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -2.3805988965048956
+ }
+}
