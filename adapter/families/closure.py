@@ -94,7 +94,7 @@ The grader copies your `config.json` into a fresh copy of the design, runs the f
         "workspace": files, "public_files": {"reference.sdc": ref}, "ref_sdc": ref,
         "spec": spec, "public_spec": public, "solutions": sols,
         "instruction": instruction, "rubric": rubric, "controls": controls,
-        "agent_timeout_sec": agent_t, "verifier_timeout_sec": 1800,
+        "agent_timeout_sec": agent_t, "verifier_timeout_sec": max(1800, flow_cap + 900),  # the flow, then STA and GL sim
         "timeout_reason": f"max(10 min, 8 × the oracle's {a.oracle_flow_sec:.0f} s flow), rounded up to 5 min",
         "metadata": {"family": "closure", "difficulty": "medium", "source_design": top,
                      "source_repo": url or "", "source_commit": sha or "", "license": lic,

@@ -72,7 +72,7 @@ causes it, and pick the right knobs, rather than whether it can change the desig
   `sky130_fd_sc_hd`, Icarus, cocotb 1.9/2.0, Yosys, OpenROAD, Magic, Netgen). The agent runs as user `agent`
   in `/work`, with 4 CPUs (`_OPENLANE_MAX_CORES=4`), 8 GB RAM and no network.
 - Agent time limit 65 min (max(10 min, 8 × the oracle's 460 s flow), rounded up to 5 min); verifier limit
-  30 min, flow cap inside the verifier 30 min.
+  45 min, flow cap inside the verifier 30 min.
 - Helper commands on the agent's PATH (`/opt/task/bin`, same code as the grader): `flow [TAG]`, `check [TAG]` (rules + the run's reports + reference STA), `gltest [TAG]` (gate-level equivalence of the run's netlist).
 
 ## How the submission is verified
