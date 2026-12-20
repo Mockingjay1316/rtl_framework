@@ -474,7 +474,15 @@ The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) a
 jadonk_boris_minsky + rebeccargb_styler and Richard28277 + Sumedh350_dot4 keep 20 and 16 slew violations.
 
 **Fifth round (v4, 54 pairs)**: seed 20261222, offset 11, from 61 components (`data/compose/v2/README.md` has
-the command and exclusions); three local chunks of 18 (running).
+the command and exclusions); three local chunks of 18.
+
+| Chunk | Pairs | Reached stage 2 | Valid (R4) | R7 rescues | Tasks |
+|---|---|---|---|---|---|
+| v4a | 18 | | | | (running) |
+| v4b | 18 | 18 | 10 | 1 (factory_test + cejmu) | 11, all validate |
+| v4c | 18 | | | | (running) |
+
+**Sixth round (v5, 54 pairs)**: seed 20261223, offset 13, same pool; chunks v5a/v5b/v5c (running).
 
 **Gaps.**
 

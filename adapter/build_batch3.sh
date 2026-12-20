@@ -24,6 +24,9 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3a/select_v3a.tsv  # chunk v3a: 13 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3b/select_v3b.tsv  # chunk v3b: 10 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v3c/select_v3c.tsv  # chunk v3c: 8 tasks (bennett_miller + approximate_mac skipped: no LICENSE)
+# Fifth round (v4 pairs; records also in research/task_gen/data/compose/v2/):
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v4b/select_v4b.tsv  # chunk v4b: 10 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v4b/select_v4b_r7.tsv  # v4b R7 pass: 1 task
 # R7 pass (oracle + R7 where oracle + R4 failed on hold only; research/task_gen/compose/r7_cands.py):
 #   adapter/build_batch3.sh $SRC/compose/cx_v1c/select_v1c_r7.tsv  # 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v2b/select_v2b_r7.tsv $SRC/compose/remote_v2c/select_v2c_r7.tsv \

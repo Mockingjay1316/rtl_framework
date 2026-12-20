@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_factory_test_cejmu	VALID	oracle_R7	99.7	7.0057	False	setup 3.664 hold -2.1785 slew 0	ttsky26b__tt_um_factory_test	tt08__tt_um_cejmu	20.0	83.33
