@@ -40,7 +40,8 @@ adapter/
 ├── build_batch2.sh      # ... batch 2: pipelining tasks from research/task_gen/pipeline/pipe_search.py
 ├── build_batch3.sh      # ... batch 3: composite tasks from the later pairing rounds (compose/select.py output)
 ├── build_batch4.sh      # ... batch 4: pipelining tasks from sequential designs
-└── build_batch5.sh      # ... batch 5: closure at a tightened clock (pipeline/tighten.py)
+├── build_batch5.sh      # ... batch 5: closure at a tightened clock (pipeline/tighten.py) and unresolved designs
+└── build_batch6.sh      # ... batch 6: closure tasks from classification round 2 (classify/round2.py)
 ```
 
 ## One task directory

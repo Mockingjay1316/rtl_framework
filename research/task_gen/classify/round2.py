@@ -17,6 +17,7 @@ remaining recipes run, so a task's README can say which recipes pass and which f
 usage: round2.py stageb <B work dir> <A work dir> [<A work dir> ...]
        round2.py stagec <C work dir> <B work dir>
        round2.py table <B work dir>[,<C work dir>] <A work dir> [...]     per-design outcome table (markdown)
+       round2.py diag <flow work dir> [...]   rubric and failure signature of finished flows (for a task's fail note)
 """
 import json, os, shutil, sys
 
@@ -57,12 +58,21 @@ def step_stageb(b, dirs):
     os.makedirs(os.path.join(b, "var"), exist_ok=True)
     pf = os.path.join(b, "plan.json")
     plan = json.load(open(pf)) if os.path.exists(pf) else {}
-    new = unlic = 0
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "common"))
+    from rubric import signature
+    new = unlic = unclk = 0
     for d, r in sorted(a.items()):
         if d in plan or not verdict(r).startswith("fail"):
             continue
         if not os.path.exists(os.path.join(r["work"], "var", d, "orig", "LICENSE")):
             unlic += 1  # a task would redistribute the design: no LICENSE file, no task
+            continue
+        # unclocked registers: a constraints problem, not a flow-settings one (see stagec). Checked where the
+        # default run is local; a remote A dir's designs are checked at stage C on their stage-B runs.
+        run = os.path.join(r["work"], "flows", "work", r["job"], "runs", "ladder")
+        if os.path.isdir(run) and signature(run).get("check_setup", {}).get("unclocked register/latch pins", 0):
+            unclk += 1
             continue
         dst = os.path.join(b, "var", d, "orig")
         if not os.path.isdir(dst):
@@ -70,7 +80,8 @@ def step_stageb(b, dirs):
         plan[d] = {**r["plan"], "default": verdict(r), "default_setup": r.get("setup")}
         new += 1
     json.dump(plan, open(pf, "w"), indent=1)
-    print(f"{len(a)} default flows read, {new} designs added, {len(plan)} in stage B ({unlic} failing designs skipped: no LICENSE)")
+    print(f"{len(a)} default flows read, {new} designs added, {len(plan)} in stage B ({unlic} failing designs skipped: "
+          f"no LICENSE; {unclk}: unclocked registers)")
 
 
 def recipe_flows(work):
@@ -96,10 +107,21 @@ def step_stagec(c, dirs):
     os.makedirs(os.path.join(c, "var"), exist_ok=True)
     pf = os.path.join(c, "plan.json")
     plan = json.load(open(pf)) if os.path.exists(pf) else {}
-    new = 0
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "common"))
+    from rubric import signature
+    new = unclk = 0
     for d, rec in sorted(bf.items()):
         ok = sorted(k for k, x in rec.items() if x.get("pass"))
         if d in plan or not ok:
+            continue
+        # registers no clock reaches make a timing "pass" vacuous there, and the closure grader fails
+        # clocks_covered: that is a constraints task, not a flow-settings one (the method's second correction)
+        run = os.path.join(b, "flows", "work", rec[ok[0]]["job"], "runs", "ladder")
+        n = signature(run).get("check_setup", {}).get("unclocked register/latch pins", 0)
+        if n:
+            unclk += 1
+            print(f"  {d}: {ok[0]} passes but {n} register pins are unclocked; skipped")
             continue
         dst = os.path.join(c, "var", d, "orig")
         if not os.path.isdir(dst):
@@ -107,7 +129,7 @@ def step_stagec(c, dirs):
         plan[d] = {**bplan[d], "stage_b_pass": ok}
         new += 1
     json.dump(plan, open(pf, "w"), indent=1)
-    print(f"{len(bf)} stage-B designs read, {new} with a passing recipe added, {len(plan)} in stage C")
+    print(f"{len(bf)} stage-B designs read, {new} with a passing recipe added, {len(plan)} in stage C ({unclk} skipped: unclocked registers)")
 
 
 def step_table(b, dirs):
@@ -125,8 +147,26 @@ def step_table(b, dirs):
         print(f"| {d} | {','.join(r['plan'].get('tt_flags', []))} | {verdict(r)} | {', '.join(ok)} | {'; '.join(bad)} |")
 
 
+def step_diag(first, rest):
+    """Per flow: the signoff rubric and classify.py's hint (slew/cap nets with driver classes, diode-loaded nets)."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    sys.path.insert(0, os.path.join(here, "..", "common"))
+    sys.path.insert(0, here)
+    from rubric import load_metrics, rubric, signature
+    from classify import hint
+    for w in [first] + rest:
+        run = os.path.join(w, "runs", "ladder")
+        rub = rubric(load_metrics(run))
+        sig = signature(run)
+        keep = {k: v for k, v in rub.items() if v not in (None, 0, False)}
+        print(os.path.basename(w.rstrip("/")), json.dumps(keep))
+        print("  ", hint(sig, rub))
+
+
 def main():
     step, b, dirs = sys.argv[1], sys.argv[2], sys.argv[3:]
+    if step == "diag":
+        return step_diag(b, dirs)
     {"stageb": step_stageb, "stagec": step_stagec, "table": step_table}[step](b, dirs)
 
 

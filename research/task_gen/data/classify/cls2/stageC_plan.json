@@ -1,0 +1,65 @@
+{
+ "tt08__tt_um_NicklausThompson_SkyKing": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "933.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.105323308611257,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_uart_mvm": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1068.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.01892741572602,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_customalu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "617.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.797291810694978,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_voting_machine": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "704.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.136587967025043,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ }
+}

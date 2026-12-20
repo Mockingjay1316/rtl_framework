@@ -207,8 +207,31 @@ group (clos4b: josenbm, raycast, 2048_vga_game, on amd64) is still running.
 
 The 300 designs prepared for the clock scan do not overlap the 39 classified above. TT's own metrics mark 211
 of them dirty: slew 200, setup 50, cap 43, antenna 32. All 211 run the default flow at their TT clock
-(`pipe_search.py flows --recipes def`, half on each machine). Designs that fail signoff then get R1, R4 and D4R4.
-Any design where one of these passes gets the remaining controls and the density-noise runs.
+(`pipe_search.py flows --recipes def`, half on each machine, 30-minute cap per flow). `classify/round2.py`
+then stages the rest:
+- **Stage B** (`stageb`): every design whose default flow completes but fails signoff gets R1, R4 and D4R4.
+  Two kinds of design are skipped first: designs without a LICENSE file (a task redistributes the design), and
+  designs with register pins no clock reaches. For those, a timing pass is vacuous and the closure grader's
+  `clocks_covered` check fails even for the oracle; fixing them is a constraints task (the method's second
+  correction). comm_ic_bhavuk passed D4R4 with 45 unclocked register pins and is out for this reason.
+- **Stage C** (`stagec`): every design where a stage-B recipe passes gets R3, R5, SD4, D4R1, R6 and R7, so its
+  task can name the recipes that pass and use the ones that fail as controls.
+- `diag` prints a finished flow's rubric and failure signature (slew/cap nets by driver class, diode-loaded
+  nets), which a task's README quotes.
+
+**First tasks (`adapter/build_batch6.sh`; records `data/classify/cls2/`).** R4 passes NicklausThompson_SkyKing,
+uart_mvm and customalu, as do R3, R7, D4R1 and D4R4 (and R5 on uart_mvm). R1, R6, SD4 and all four density
+perturbations fail. The three are tool-limited and become `closure-nicklausthompson_skyking`,
+`closure-uart_mvm` and `closure-customalu`; all validate, with controls R1, R6 and SD4 (and R5 on SkyKing).
+Their default flows fail the same way as the first round's tool-limited designs: 8–18 slew nets driven by
+weak 1x repair buffers. So the second round adds more of a kind already in the dataset rather than a new kind.
+
+Two corrections came up on the way:
+- Density perturbations. 49 of the 300 configs set the deprecated `PL_TARGET_DENSITY`, which LibreLane lets
+  override `PL_TARGET_DENSITY_PCT`. The first noise runs on two designs changed nothing and were redone
+  (`pipe_search.py recipe()`). The first classification's designs do not use the old variable.
+- Unclocked registers. comm_ic_bhavuk passed D4R4 with 45 unclocked register pins, and both stages now skip
+  such designs.
 
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 

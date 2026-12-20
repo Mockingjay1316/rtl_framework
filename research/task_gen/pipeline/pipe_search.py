@@ -183,6 +183,22 @@ def step_pick(a):
     json.dump(plan, open(os.path.join(a.work, "plan.json"), "w"), indent=1)
 
 
+def recipe(recipes, r, work, s, v):
+    """A named recipe, or "n+K" / "n-K": the design's own placement density moved by K points (the
+    classification's noise runs; classify/make_jobs.py, same fallback of 60 when the config does not set it)."""
+    if r in recipes:
+        return recipes[r]
+    if r[:1] == "n" and r[1:2] in "+-" and r[2:].isdigit():
+        cfg = json.load(open(os.path.join(work, "var", s, v, "config.json")))
+        if "PL_TARGET_DENSITY" in cfg:
+            # the deprecated OpenLane 1 key (a fraction): LibreLane translates it and lets it override
+            # PL_TARGET_DENSITY_PCT, so the noise run must move this one
+            d = round(float(cfg["PL_TARGET_DENSITY"]) * 100) + int(r[1:])
+            return {"PL_TARGET_DENSITY": d / 100, "PL_TARGET_DENSITY_PCT": d}
+        return {"PL_TARGET_DENSITY_PCT": int(cfg.get("PL_TARGET_DENSITY_PCT", 60)) + int(r[1:])}
+    raise SystemExit(f"unknown recipe {r}")
+
+
 def step_flows(a):
     work = os.path.abspath(a.work)
     plan = json.load(open(os.path.join(work, "plan.json")))
@@ -205,7 +221,7 @@ def step_flows(a):
             j = f"{s}__{v}__P{pstr(p)}__{r}"
             if j in done:
                 continue
-            set_cfg(os.path.join(work, "var", s, v), os.path.join(src, j), CLOCK_PERIOD=p, **recipes[r])
+            set_cfg(os.path.join(work, "var", s, v), os.path.join(src, j), CLOCK_PERIOD=p, **recipe(recipes, r, work, s, v))
             jobs.append(j)
     print(len(jobs), "flow jobs")
     if jobs:
