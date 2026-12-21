@@ -155,9 +155,51 @@ t_favoritohjs_scroller() { local PB=stageB2 PC=stageC2; g closure --design $P/tt
   --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 and R6 leave 11 slew violations each and R1 52, and the density perturbations 46-68." \
   --oracle-flow-sec 63.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej.
+# nomuwill (tt09, nomuwill/tt_um_nomuwill), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane 3.0.17's
+# default flow leaves 23 slew violations. The design fills 62.6% of the core, so its density perturbations are clamped
+# (noise_eff/clampC20)
+t_nomuwill() { local PB=stageB2; g closure --design $P/tt09__tt_um_nomuwill --oracle R4 --controls R6 SD4 R1 \
+  --passing-recipes "R3, R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 23 nets violate max transition (247 pins, by up to 0.69 ns; weak 1x repair buffers drive all 23)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7")" \
+  --oracle-note "$FOUND R3, R4 and R7 pass. R6 leaves 27 slew violations, SD4 35 and R1 68; in post-GPL repair D4R4 reaches the 7 GiB memory cap, D4R1 is killed (exit 137) partway through repair_design, and R5 stops with an error, so they are not controls. $(clamp 62.6 60 63 247 64-67 "252-319")" \
+  --oracle-flow-sec 97.0; }
+
+# jonathan_thing_vga (ttsky25a, JonathanThing/ECE-298A-VGA-Video-Player), 20 ns (stage-B twin cls6B3, stage-C twin cls6C2):
+# TT's metrics mark it clean; LibreLane 3.0.17's default flow leaves slew and capacitance violations. Every recipe on
+# AREA 0 synthesis without DELAY 1 runs post-GPL repair into the 7 GiB memory cap; the design fills 68.6% of the core, so
+# its density perturbations are clamped (noise_eff/clampC21)
+t_jonathan_thing_vga() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_um_jonathan_thing_vga --oracle D4R4 --controls D4R1 SD4 \
+  --passing-recipes "R5, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (120 pins, by up to 0.88 ns; weak 1x repair buffers drive 3 of them, logic cells 3), and 1 pin violates max capacitance" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R5, D4R4")" \
+  --oracle-note "$FOUND R5 and D4R4 pass. SD4 leaves 26 slew violations and D4R1 62; R1, R3, R4, R6 and R7 stop at the 7 GiB memory cap in post-GPL repair (OpenROAD's repair_design), so they are not controls. $(clamp 68.6 65 69 120 70-73 "98-132, with the capacitance violation")" \
+  --oracle-flow-sec 84.0; }
+
+# systolicLif (tt09, suaislam/tt09-ece110), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane 3.0.17's
+# default flow leaves 3 slew violations. Every recipe but SD4 passes, so R1 is the oracle and SD4 the one control
+t_systoliclif() { local PB=stageB2; g closure --design $P/tt09__tt_um_systolicLif --name closure-suaislam_systoliclif --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.25 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 10 slew violations and the density perturbations 11-22." \
+  --oracle-flow-sec 57.0; }
+
+# mac_spst_tiny (ttsky25a, tapeoutcutm/array_multiplier), 20 ns (stage-B twin cls6B3, stage-C twin cls6C2): TT's metrics
+# mark it clean; LibreLane 3.0.17's default flow leaves 10 slew violations
+t_mac_spst_tiny() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_um_mac_spst_tiny --oracle R4 --controls R6 D4R1 R1 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (110 pins, by up to 0.34 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. R6 leaves 8 slew violations, D4R1 14, R1 16 and SD4 29, and the density perturbations 110-132." \
+  --oracle-flow-sec 85.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
+# Not added: rejunity_e2m0_x_i8_matmul (tt09): its RTL instantiates sky130_fd_sc_hd__dlygate4sd3_1 cells, so the grader's RTL
+# reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
+# gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny"
 for t in ${@:-$TASKS}; do "t_$t"; done

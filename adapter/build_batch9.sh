@@ -233,6 +233,30 @@ t_pump_out() { g closure --design $P/ttsky26c__tt_um_pump_out --name closure-eri
   --oracle-note "$FOUND R6 and D4R4 pass; R6 meets setup by 0.44 ns. R4 and R7 fix every slew violation but miss setup by 0.72 and 0.37 ns, R3 (R7 plus heuristic diodes) leaves 14 (-0.36 ns) and R5 6 (-0.95 ns); R1 meets setup but leaves 16, D4R1 72 and SD4 144. $(clamp 63.3 60 64 297 65-68 "275-312")" \
   --oracle-flow-sec 100.0; }
 
+# aveliz_vendingmachine (ttsky26d, aveliz1384/VendingMachine_V2), 20 ns (stage-B twin cls5B4)
+t_aveliz_vendingmachine() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um_aveliz_vendingmachine --oracle R4 --controls R6 R1 SD4 \
+  --passing-recipes "R3, R4, R5, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (22 pins, by up to 0.13 ns; weak 1x repair buffers drive both)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7")" \
+  --oracle-note "$FOUND R3, R4, R5 and R7 pass. R6 leaves 7 slew violations, R1 14 and SD4 33, and the density perturbations 30-51; D4R1 and D4R4 stop at the 7 GiB memory cap in post-GPL repair, so they are not controls." \
+  --oracle-flow-sec 57.0; }
+
+# pwmGen (ttsky26d, bastian112233/tt_pmwGen_GDS_Template), 20 ns (stage-B twin cls5B4): DELAY 4 synthesis alone passes
+t_pwmgen() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um_pwmGen --name closure-bastian_pwmgen --oracle SD4 --controls R1 R6 \
+  --passing-recipes "SD4, R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by 0.03 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND SD4, R3, R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 11 slew violations and R1 22, and the density perturbations 11 each." \
+  --oracle-flow-sec 40.0; }
+
+# richardvarens_maze (ttsky26d, RichardVarens/tt-vga-maze), 20 ns (stage-B twin cls5B4)
+t_richardvarens_maze() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um_richardvarens_maze --oracle R1 --controls SD4 D4R1 R5 \
+  --passing-recipes "R1, R3, R4, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (109 pins, by up to 0.27 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R1, R3, R4, R6, R7 and D4R4 pass. R5 leaves 2 slew violations, D4R1 10 and SD4 32, and the density perturbations 76-87." \
+  --oracle-flow-sec 78.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -247,5 +271,5 @@ t_pump_out() { g closure --design $P/ttsky26c__tt_um_pump_out --name closure-eri
 # (closure-urish_rings, batch 8): the same project.v but for tt_um_* names, the same hvsync_generator.v but for CRLF line
 # endings, the same config, and the same 0.03 ns setup miss. dup_check.py now ignores line endings and flags it as COPY.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram youweiterrylu pump_out"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram youweiterrylu pump_out aveliz_vendingmachine pwmgen richardvarens_maze"
 for t in ${@:-$TASKS}; do "t_$t"; done

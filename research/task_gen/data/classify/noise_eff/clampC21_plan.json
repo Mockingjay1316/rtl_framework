@@ -1,0 +1,16 @@
+{
+ "ttsky25a__tt_um_jonathan_thing_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 4.54326278346909,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 69
+ }
+}
