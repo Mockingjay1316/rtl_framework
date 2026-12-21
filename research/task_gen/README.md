@@ -635,6 +635,7 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v11a (local) | 17 | 17 | 11 | 1 | 12, all validate |
+| v11c (local) | 17 | 17 | 13 | 0 | 13, all validate |
 
 **Thirteenth round (v12, 42 pairs)**: seed 20261230, offset 32; three local chunks (`queue_v12.sh`).
 
