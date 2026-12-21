@@ -62,6 +62,13 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12b/select_v12b.tsv  # chunk v12b: 8 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12b/select_v12b_r7.tsv  # v12b R7 pass: 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v11b/select_v11b.tsv  # chunk v11b: 9 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v13a/select_v13a.tsv  # chunk v13a: 17 tasks, of which 2 repeat
+#     committed tasks' blocks and are not kept (compose/dedup.py; select_v13a_dedup.tsv lists the other 15)
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v13b/select_v13b_dedup.tsv  # chunk v13b: 16 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v11b/select_v11b_r7.tsv  # v11b R7 pass: 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v13a/select_v13a_r7.tsv  # v13a R7 pass: 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v13b/select_v13b_r7.tsv  # v13b R7 pass: 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12c/select_v12c_dedup.tsv  # chunk v12c: 8 tasks (9 valid, 1 repeat dropped)
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b.tsv  # chunk v8b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b_r7.tsv  # v8b R7 pass: 2 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8c/select_v8c.tsv  # chunk v8c (run on amd64): 10 tasks

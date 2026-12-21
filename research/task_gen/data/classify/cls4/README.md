@@ -22,7 +22,13 @@ floating slot, with overflow directories as composite chunks free their slots.
 **Overflow.** Once composite chunk v11c freed CPUs 16-19, half of `cls4l`'s unstarted designs (78) moved to `cls4l2`
 there (`overflow.sh`; `stageA_plan_l.json` is `cls4l`'s plan before the move, `stageA_plan_l2.json` the moved part),
 and the stage-B loop was restarted to read it. When stage B's queue backed up, half of its unstarted designs (22)
-moved to `cls4B2` on a second floating slot. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2` and `cls4m`; the
+moved to `cls4B2` on a second floating slot. Later overflows, each taking designs none of whose flows had started:
+`cls4m2` (half of `cls4m`'s, two floating slots, once `cls4l` was done), `cls4B3` (CPUs 8-11, after composite chunk
+v13a), `cls4B4` (the 70 designs that stage A's later flows added to stage B, moved there at once, two floating
+slots), `cls4B5` (half of `cls4B4`'s, CPUs 4-7, after `cls4m`), `cls4B6` (CPUs 16-19, after `cls4l2`), `cls4B7` (half
+of `cls4B`'s, two floating slots) and `cls4B8` (half of `cls4B5`'s, one floating slot). `cfeed.sh` adds the stage-B
+designs that gain a passing recipe to stage C while stage C's loop is busy and runs them in `cls4C2` on one more
+floating slot. `round2.py` reads `<dir>2`, `<dir>3`, ... with each stage dir, so no design runs twice. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2` and `cls4m`; the
 `stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
 
 **Checks before a task is made**, as in round 3: the repo has not given a task already, the density perturbations
@@ -42,6 +48,7 @@ cannot be checked at gate level and is not added.
 | closure-nlanderso_morse_code | 20 ns | R4 | R3, R4, R7, D4R4 | slew (2 nets) |
 | closure-fp_id | 20 ns | R4 | R3, R4, R5, R7 | slew (10 nets) |
 | closure-puf | 20 ns | R4 | R4, R7, D4R4 | slew (9 nets) |
+| closure-quick_cpu | 20 ns | R1 | R1, R4, R6, R7, D4R4 | slew (6 nets) |
 
 ## Not added
 

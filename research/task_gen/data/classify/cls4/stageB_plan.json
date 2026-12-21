@@ -258,5 +258,179 @@
   "tiles": "2x2",
   "default": "fail:slew,cap",
   "default_setup": 0.23804070499608146
+ },
+ "ttsky26b__tt_um_digitalclock": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1186.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.5128839720317049
+ },
+ "ttsky26b__tt_um_galois_lfsr16": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "493.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.598898725341806
+ },
+ "ttsky26b__tt_um_pmendoza_ieee_tinyscan": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "348.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.546926297509359
+ },
+ "ttsky26b__tt_um_prog_clk_router": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "507.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.421823699021195
+ },
+ "ttsky26b__tt_um_rv32_vga": {
+  "period": 13.33,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2261.0",
+  "tiles": "2x2",
+  "default": "fail:slew",
+  "default_setup": 0.23628566438911808
+ },
+ "ttsky26b__tt_um_sker": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2702.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -0.7911378442954352
+ },
+ "ttsky26b__tt_um_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "933.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7724647806715496
+ },
+ "ttsky26c__tt_um_htfab_vga_tester": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1383.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -3.9725326375047336
+ },
+ "ttsky26e__tt_um_ageorgis_aigaionpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2953.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -0.7088694276655817
+ },
+ "ttsky26e__tt_um_dinisoliv_systolic_array": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1490.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.41011151191397
+ },
+ "ttsky26e__tt_um_duarte_diamantino_lifi_tx": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "637.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.373854069394936
+ },
+ "ttsky26e__tt_um_duarte_diamantino_pid8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1323.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.411285128706494
+ },
+ "ttsky26e__tt_um_ew_iqmag": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1061.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.451081407216606
+ },
+ "ttsky26e__tt_um_fc_pong_ai": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.498581190445553
  }
 }

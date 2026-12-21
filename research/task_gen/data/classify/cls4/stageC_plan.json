@@ -109,5 +109,198 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky25b__tt_um_quick_cpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "668.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.934360060214058,
+  "stage_b_pass": [
+   "R1",
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_drum_goekce": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1053.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.0986758480633103,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26b__tt_um_traffic_ctrl": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "513.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.087917564605823,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_BNN": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "883.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.41210447332184,
+  "stage_b_pass": [
+   "R1"
+  ]
+ },
+ "ttsky26a__tt_um_bovi_cable_tester": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "424.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.505441813820257,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_jacob_kebaso_4bit_cpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "444.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.063044238280957,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_namramazhar_popcnt_shiftreg": {
+  "period": 10.0,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "366.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.2350991690091448,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_shiho_space_invaders": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1211.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.946887595133626,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_galois_lfsr16": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "493.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.598898725341806,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_pmendoza_ieee_tinyscan": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "348.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.546926297509359,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_prog_clk_router": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "507.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.421823699021195,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_janane2802_mac_unit": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "558.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.5846756577710783,
+  "stage_b_pass": [
+   "D4R4",
+   "R1"
+  ]
  }
 }

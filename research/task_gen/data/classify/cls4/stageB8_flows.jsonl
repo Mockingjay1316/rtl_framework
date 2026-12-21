@@ -1,0 +1,2 @@
+{"job": "ttsky26d__tt_um_janiss94_chipathon_logos__orig__P20__R1", "exit": 0, "wall_s": 253.3, "setup": -0.9125909175538367, "hold": 0.1104950051619821, "setup_vio": 18, "hold_vio": 0, "slew": 102, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26d__tt_um_janiss94_chipathon_logos__orig__P20__R4", "exit": 0, "wall_s": 266.3, "setup": -3.009276468744612, "hold": 0.1190866328144854, "setup_vio": 18, "hold_vio": 0, "slew": 36, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}

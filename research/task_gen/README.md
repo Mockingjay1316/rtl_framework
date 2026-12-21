@@ -557,8 +557,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 1 and v12 1 (22 of 22 so far; the R7 runs of v11b, v13a and v13b pass too, and their tasks are
-validating).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 1 and v13 2 (25 of 25 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -636,7 +635,7 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v11a (local) | 17 | 17 | 11 | 1 | 12, all validate |
-| v11b (local) | 17 | 17 | 9 | 1 | 9 validate; the R7 one is validating |
+| v11b (local) | 17 | 17 | 9 | 1 | 10, all validate |
 | v11c (local) | 17 | 17 | 13 | 0 | 13, all validate |
 
 **Thirteenth round (v12, 42 pairs)**: seed 20261230, offset 32; three local chunks (`queue_v12.sh`).
@@ -651,8 +650,8 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
-| v13a (local) | 23 | 23 | 17 | 1 | 15 validate (2 repeats dropped); the R7 one is validating |
-| v13b (local) | 22 | 22 | 16 | 1 | 16 + 1 R7; validating |
+| v13a (local) | 23 | 23 | 17 | 1 | 16, all validate (2 repeats dropped) |
+| v13b (local) | 22 | 22 | 16 | 1 | 17, all validate |
 
 **Fifteenth round (v14, 31 pairs)**: seed 20270101, offset 34, the first draw with `--dedup-by macro`; two local
 chunks (`queue_v14.sh`); running.

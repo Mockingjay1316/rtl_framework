@@ -74,10 +74,59 @@ t_puf() { g closure --design $P/ttsky26b__tt_um_puf --oracle R4 --controls R3 R6
   --oracle-note "$FOUND R4, R7 and D4R4 pass. R5 leaves 2 slew violations and R3 (R7 plus heuristic diodes) 22; R6 leaves 49, D4R1 55, R1 105 and SD4 106, and the density perturbations 74-93." \
   --oracle-flow-sec 95.0; }
 
+# quick_cpu (ttsky25b), 20 ns (stage-B overflow cls4B3)
+t_quick_cpu() { local PB=stageB3; g closure --design $P/ttsky25b__tt_um_quick_cpu --oracle R1 --controls SD4 R3 R5 D4R1 \
+  --passing-recipes "R1, R4, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (64 pins, by up to 0.20 ns; weak 1x repair buffers drive 5 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R4, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R1, R4, R6, R7 and D4R4 pass. R5 leaves 3 slew violations, R3 (R7 plus heuristic diodes) 12, SD4 14 and D4R1 26; the density perturbations leave 55-73." \
+  --oracle-flow-sec 91.0; }
+
+# drum_goekce (ttcad25a), 20 ns (stage-B overflow cls4B4): the default meets setup, but fixing its slew violations
+# costs setup on AREA 0 synthesis; only DELAY 4 synthesis with R4 passes. R5 hit the 30-minute cap: not a control.
+# The reference reads X from the 6 unbacked RAM addresses (10-15), about 12% of output bit-cycles; uo_out is checked
+# on every other read.
+t_drum_goekce() { local PB=stageB4; g closure --design $P/ttcad25a__tt_um_drum_goekce --oracle D4R4 --controls R4 R6 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 15 nets violate max transition (162 pins, by up to 0.54 ns; weak 1x repair buffers drive all 15)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND only D4R4 passes. Leaving out 1x buffers fixes slew but costs setup on AREA 0 synthesis: R4 misses setup by 1.00 ns, R7 by 0.54 ns and R3 by 0.44 ns (R3 also leaves 44 slew violations). R6 leaves 11 slew violations, R1 53, D4R1 64 and SD4 99, and R5 reached the 30-minute cap; the density perturbations leave 130-173." \
+  --oracle-flow-sec 199.0; }
+
+# save_buffer_hash_table (ttcad25a), 20 ns (stage-C overflow cls4C2)
+t_save_buffer_hash_table() { local PC=stageC2; g closure --design $P/ttcad25a__tt_um_save_buffer_hash_table --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (64 pins, by up to 0.36 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 11 slew violations, R1 22 and SD4 42, and the density perturbations 71-86." \
+  --oracle-flow-sec 95.0; }
+
+# BNN (ttsky25a), 20 ns
+t_bnn() { g closure --design $P/ttsky25a__tt_um_BNN --oracle R1 --controls SD4 D4R1 R3 \
+  --passing-recipes "R1, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (108 pins, by up to 0.57 ns; weak 1x repair buffers drive 9 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R1, R4, R5, R6, R7 and D4R4 pass. SD4 leaves 18 slew violations, D4R1 58 and R3 (R7 plus heuristic diodes) 232, and the density perturbations 99-114." \
+  --oracle-flow-sec 85.0; }
+
+# jacob_kebaso_4bit_cpu (ttsky26b), 20 ns (stage-B overflow cls4B5): an easy one; DELAY 4 synthesis alone passes, and so
+# do the repair recipes except R1 and R6
+t_jacob_kebaso_cpu() { local PB=stageB5; g closure --design $P/ttsky26b__tt_um_jacob_kebaso_4bit_cpu --oracle SD4 --controls R1 R6 \
+  --passing-recipes "SD4, R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (44 pins, by up to 0.62 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Most recipes pass: SD4, R3, R4, R5, R7, D4R1 and D4R4. R1 and R6 leave 21 slew violations each and the density perturbations 33, so the task is easy but not noise." \
+  --oracle-flow-sec 69.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
+# Not added (no clean control: every recipe passes, SD4 included; only the density perturbations fail): roy1707018,
+# traffic_ctrl, led_matrix_driver.
+# Not added: wokwi_422960078645704705 (ttcad25a; SD4 passes, R5 is the only failing recipe): the SD4 netlist fails the
+# gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
+# Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

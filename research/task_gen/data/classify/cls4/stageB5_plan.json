@@ -1,0 +1,235 @@
+{
+ "ttsky26b__tt_um_datiuemm": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2254.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 9.073938302018197
+ },
+ "ttsky26b__tt_um_eml_gate": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "3145.0",
+  "tiles": "1x2",
+  "default": "fail:slew,cap",
+  "default_setup": 3.2165009344192352
+ },
+ "ttsky26b__tt_um_erika24": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1635.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 3.8711674961328155
+ },
+ "ttsky26b__tt_um_happy_birthday": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "639.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.458564421636515
+ },
+ "ttsky26b__tt_um_jacob_kebaso_4bit_cpu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "444.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.063044238280957
+ },
+ "ttsky26b__tt_um_lstm_wakeword": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "711.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.480995812349654
+ },
+ "ttsky26c__tt_um_pratibha_munnangi_qkt_mac": {
+  "period": 10,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1303.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.4509956979966802
+ },
+ "ttsky26c__tt_um_siliconsonics": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "5447.0",
+  "tiles": "2x2",
+  "default": "fail:slew",
+  "default_setup": 6.614224022362557
+ },
+ "ttsky26c__tt_um_snn_lif_neuron": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2664.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -3.681849596084199
+ },
+ "ttsky26c__tt_um_synapticrw_lif_neuron": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "384.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.657251160988006
+ },
+ "ttsky26c__tt_um_urish_rings": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "589.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio",
+  "default_setup": -0.029594105781386645
+ },
+ "ttsky26d__tt_um_SpiralBL0CK_rot13_encoder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "819.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.549813543588856
+ },
+ "ttsky26d__tt_um_alu_secuencial": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1167.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.515494883592558
+ },
+ "ttsky26d__tt_um_audris123_4_bit_binary_counter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1142.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.055495720700741
+ },
+ "ttsky26d__tt_um_cesarJHF_CalcuChiquita": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "501.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.6617128143832507
+ },
+ "ttsky26d__tt_um_emerson_pepa": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1111.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.872095753629957
+ },
+ "ttsky26d__tt_um_ervinsg_game_test": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1601.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 15.427563663243145
+ },
+ "ttsky26d__tt_um_fabianpg3_comb_filter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "997.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.513047507887856
+ },
+ "ttsky26d__tt_um_fernandodli_jumpgame": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1633.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -0.569725616143265
+ }
+}
