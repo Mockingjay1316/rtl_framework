@@ -368,5 +368,21 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_aesa_brain": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1154.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.3243839733084615,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }

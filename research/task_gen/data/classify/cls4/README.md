@@ -66,6 +66,8 @@ cannot be checked at gate level and is not added.
 | closure-ojas_sharma_imperial_ttcpu | 20 ns | R4 | R3, R4, R7, D4R4 | slew (6 nets) |
 | closure-fabianpg3_comb_filter | 20 ns | R4 | R4, R5, R7, D4R4 | slew (9 nets) |
 | closure-rowantylerr_rc_tdc | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (19 nets) |
+| closure-project_fpu | 40 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (5 nets) |
+| closure-erika24 | 20 ns | D4R4 | D4R4 | slew (26 nets); fixing it costs setup on AREA 0 synthesis |
 
 ## Not added
 

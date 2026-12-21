@@ -306,6 +306,9 @@ are noise (a density perturbation passes) and 2 are duplicates. Per design: `dat
 The next 240 of round 3's shuffled candidate list, after dropping designs whose repo was prepared already (84 of
 the 461 left); all 240 prepared. Stage A runs locally (160 designs on two floating slots, 80 on CPUs 4-7), with
 stages B and C following as in round 3.
+Stage A is done (all 240 ran a default flow); stages B and C ran on overflow twins as slots freed
+(`data/classify/cls4/README.md`), and stage C is finishing. The tasks so far, and the designs not added with the
+reason, are listed there and in `adapter/build_batch8.sh`.
 
 **Gate-level screen (`classify/gl_screen.py`).** Three designs reached validation with an oracle netlist that fails
 the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny_cpu); stage C does not simulate.
@@ -321,6 +324,12 @@ closure task found 15 committed tasks (rounds 1-3) with fewer than four perturba
 Each ran more perturbations above the clamp (n+3..n+5, or the new recipe t+K: K points above the target placement
 used) until it had four that change the placement; all of them fail, so no task changes, and the 15 READMEs now say
 so. noise_check runs on each candidate from now on.
+
+
+### Classification round 5 (running, `data/classify/cls5/`)
+
+The last 137 designs of the same order (the distinct-repo designs round 4 left), 134 prepared. Stage A runs on CPUs
+8-11 and 12-15 (89 designs) and 4-7 (45), with stages B and C following as in round 4.
 
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 

@@ -251,6 +251,24 @@ t_skykey() { local PB=stageB7; g closure --design $P/ttsky26e__tt_um_reyhaha999_
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. R6 leaves 7 slew violations, R1 14, SD4 31 and D4R1 46, and the density perturbations 132-174." \
   --oracle-flow-sec 91.0; }
 
+# lstm_wakeword (ttsky26b), 20 ns (overflows cls4B5 and cls4C2): an easy one; DELAY 4 synthesis alone passes, and so do
+# the repair recipes except R1 and R6
+t_lstm_wakeword() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26b__tt_um_lstm_wakeword --oracle SD4 --controls R1 R6 \
+  --passing-recipes "SD4, R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (110 pins, by up to 0.17 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Most recipes pass: SD4, R3, R4, R5, R7, D4R1 and D4R4. R6 leaves 8 slew violations and R1 16, and the density perturbations 108-141, so the task is easy but not noise." \
+  --oracle-flow-sec 66.0; }
+
+# hdc_classifier (ttsky26c, RVCE-ECE), 20 ns (overflows cls4B2 and cls4C2): an easy one; DELAY 4 synthesis alone passes,
+# and so do the repair recipes except R1 and D4R1
+t_hdc_classifier() { local PB=stageB2 PC=stageC2; g closure --design $P/ttsky26c__tt_um_hdc_classifier --oracle SD4 --controls R1 D4R1 \
+  --passing-recipes "SD4, R3, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (42 pins, by up to 0.11 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND Most recipes pass: SD4, R3, R4, R5 (with 0.36 ns of setup slack), R6, R7 and D4R4. D4R1 leaves 12 slew violations and R1 14, and the density perturbations 37-47, so the task is easy but not noise." \
+  --oracle-flow-sec 54.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -261,6 +279,6 @@ t_skykey() { local PB=stageB7; g closure --design $P/ttsky26e__tt_um_reyhaha999_
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

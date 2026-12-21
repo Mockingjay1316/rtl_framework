@@ -1,0 +1,17 @@
+{
+ "ttsky26c__tt_um_manasvibhat_bloom_filter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "885.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.876784447640159,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ }
+}
