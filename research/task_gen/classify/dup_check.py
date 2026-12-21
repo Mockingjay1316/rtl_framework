@@ -6,13 +6,16 @@ same 14 RTL files but for the top module's name, and ttsky26b's 8_bit_cpu (IsaiS
 (wentansu/ECE298A-8-bit-CPU) file for file. So this also hashes the candidate's RTL files (.v/.sv over 200 bytes,
 outside test/), with every tt_um_* name replaced by one placeholder, and reports each closure task whose workspace/src
 holds at least half of them. Designs built from one template (the VGA playground's hvsync_generator.v and palette.v)
-share a file or two; a repeat shares all or nearly all.
+share a file or two; a repeat shares all or nearly all, and a task that holds every one of them is reported as COPY.
+Line endings and trailing whitespace are ignored: ttsky26b's theandelope_checkers is ttsky26c's urish_rings
+(closure-urish_rings) but for the top's name and CRLF line endings in hvsync_generator.v.
 usage: dup_check.py [--tasks datasets/sky130-pd] <prepared design dir> [...]
 """
 import argparse, glob, hashlib, os, re, subprocess
 
 
 def norm(b):
+    b = re.sub(rb"[ \t]+\n", b"\n", b.replace(b"\r", b"")).rstrip()
     return hashlib.sha256(re.sub(rb"tt_um_\w+", b"tt_um_X", b)).hexdigest()
 
 
@@ -40,8 +43,10 @@ def main():
         hits = sorted(known.get(u.removesuffix(".git").lower(), ()))
         mine = rtl(os.path.join(d, "src"))
         same = sorted(((len(mine & h), t) for t, h in content.items() if mine and len(mine & h) >= max(1, len(mine) // 2)), reverse=True)
+        copy = [t for n, t in same if n == len(mine)]
         print(name, u or "NO REMOTE", ("DUP " + ",".join(hits)) if hits else "new",
-              f"| content: {len(mine)} RTL files" + ("; shared with " + ", ".join(f"{t} ({n})" for n, t in same) if same else "; no task shares half"))
+              f"| content: {len(mine)} RTL files" + ("; shared with " + ", ".join(f"{t} ({n})" for n, t in same) if same else "; no task shares half")
+              + (" | COPY of " + ", ".join(copy) if copy else ""))
 
 
 if __name__ == "__main__":

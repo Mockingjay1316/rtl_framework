@@ -1,0 +1,154 @@
+{
+ "ttcad25a__tt_um_favoritohjs_scroller": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "841.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.629954772843366,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_jonathan_thing_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 4.54326278346909,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_kishorenetheti_tt16_mips": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "835.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.342066384899456,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_mac_spst_tiny": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "697.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.0973412489276635,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_markgarnold_pdp8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "659.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.274604569078578,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_marxkar_jtag": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "382.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.122489688525812,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_minirisc": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "337.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.804152545091988,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_murmann_group": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "779.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.973545493998745,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_myprocessor": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "444.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.561534834525139,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_sc_bipolar_qif_neuron": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "422.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.730188818965807,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_snn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1165.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.263136297976763,
+  "stage_b_pass": [
+   "R4"
+  ]
+ }
+}

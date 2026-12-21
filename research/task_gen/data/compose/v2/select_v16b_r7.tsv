@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_factory_test_htfab_checke	VALID	oracle_R7	86.0	5.4814	True	setup -1.4034 hold -0.8588 slew 0	ttsky26b__tt_um_factory_test	ttcad25a__tt_um_htfab_checkers	20.0	20.0

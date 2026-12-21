@@ -196,6 +196,23 @@ t_bn_lif_evan() { g closure --design $P/ttsky26b__tt_um_bn_lif_evan --name closu
   --oracle-note "$FOUND D4R1 and D4R4 pass. R4, R5 and R7 fix every slew violation but miss setup by 0.25-0.27 ns, and R3 (R7 plus heuristic diodes) leaves 40 (-0.25 ns); R6, R1 and SD4 meet setup but leave 8, 40 and 52 slew violations, and the density perturbations 143-162." \
   --oracle-flow-sec 92.0; }
 
+# snn_afib_detector (ttsky26b, AdvaittejPS/vspace-snn-afib-detector), 20 ns: the design fills 62.4% of the core, so its
+# density perturbations are clamped (noise_eff/clampC18)
+t_snn_afib_detector() { g closure --design $P/ttsky26b__tt_um_snn_afib_detector --oracle R4 --controls D4R1 R5 R6 SD4 \
+  --passing-recipes "R3, R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (55 pins, by up to 0.31 ns; weak 1x repair buffers drive 4 of them, logic cells 2)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R7 and D4R4 pass. D4R1 and R5 leave 12 slew violations each, R6 59, SD4 63 and R1 112. $(clamp 62.4 60 63 55 64-67 "44-74")" \
+  --oracle-flow-sec 61.0; }
+
+# vedam_dual_port_ram (ttsky26c, yoyo1203/Dual-Port-Ram), 20 ns (stage-B twin cls5B4)
+t_vedam_dual_port_ram() { local PB=stageB4; g closure --design $P/ttsky26c__tt_um_vedam_dual_port_ram --oracle R4 --controls R3 SD4 R6 D4R1 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 19 nets violate max transition (186 pins, by up to 0.69 ns; weak 1x repair buffers drive 18 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. SD4 leaves 100 slew violations, R3 (R7 plus heuristic diodes) 130, R6 143, D4R1 166 and R1 376, and the density perturbations 148-202; R5 stops with an error in post-CTS timing repair." \
+  --oracle-flow-sec 92.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -206,6 +223,9 @@ t_bn_lif_evan() { g closure --design $P/ttsky26b__tt_um_bn_lif_evan --name closu
 # Not added: ttsky26b's morse_code (IsaiSHL/IEEE_NanoIPN_D3) is a copy of nlanderso_morse_code (closure-nlanderso_morse_code,
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
 # Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer, uart (ttsky25a).
+# Not added: ttsky26b's theandelope_checkers (TheAndelope/tt_um_theandelope_checkers) is a copy of ttsky26c's urish_rings
+# (closure-urish_rings, batch 8): the same project.v but for tt_um_* names, the same hvsync_generator.v but for CRLF line
+# endings, the same config, and the same 0.03 ns setup miss. dup_check.py now ignores line endings and flags it as COPY.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram"
 for t in ${@:-$TASKS}; do "t_$t"; done

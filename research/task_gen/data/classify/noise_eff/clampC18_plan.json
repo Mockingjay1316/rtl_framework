@@ -1,0 +1,18 @@
+{
+ "ttsky26b__tt_um_snn_afib_detector": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1184.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.945059834916493,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 63
+ }
+}

@@ -109,9 +109,36 @@ t_delta_liafn() { local PB=stageB2; g closure --design $P/tt09__tt_um_delta_liaf
   --oracle-note "$FOUND SD4, R3, R4, R5 and R7 pass. R6 leaves 11 slew violations and R1 22, and the density perturbations 10 each; D4R1 and D4R4 stop at the 7 GiB memory cap in post-GPL repair, so they are not controls." \
   --oracle-flow-sec 68.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist.
+# idann (tt09, arheidar/tt09-chip-tapeout-110), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 8 slew violations
+t_idann() { local PB=stageB2; g closure --design $P/tt09__tt_um_idann --name closure-arheidar_idann --oracle R4 --controls R6 SD4 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 8 nets violate max transition (87 pins, by up to 0.19 ns; weak 1x repair buffers drive all 8)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 21 slew violations, SD4 36 and R1 45, and the density perturbations 43-66." \
+  --oracle-flow-sec 100.0; }
+
+# kailinsley (tt09, kalinsley/tt09-verilog), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane 3.0.17's
+# default flow leaves 5 slew violations. Every recipe but SD4 passes, so R1 is the oracle and SD4 the one control
+t_kailinsley() { local PB=stageB2; g closure --design $P/tt09__tt_um_kailinsley --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (53 pins, by up to 0.28 ns; weak 1x repair buffers drive all 5)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 30 slew violations and the density perturbations 53-65." \
+  --oracle-flow-sec 109.0; }
+
+# lif_tk (tt09, kergsy/tt09-ece-210-tk), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane 3.0.17's
+# default flow leaves 7 slew violations
+t_lif_tk() { local PB=stageB2; g closure --design $P/tt09__tt_um_lif_tk --name closure-kergsy_lif_tk --oracle R4 --controls R6 R3 D4R1 SD4 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (74 pins, by up to 0.20 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R6 leaves 9 slew violations, R3 (R7 plus heuristic diodes) 14, D4R1 22, R5 24, SD4 27 and R1 36, and the density perturbations 74-79." \
+  --oracle-flow-sec 94.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk"
 for t in ${@:-$TASKS}; do "t_$t"; done

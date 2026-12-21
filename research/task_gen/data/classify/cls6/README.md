@@ -57,7 +57,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1 | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
 
