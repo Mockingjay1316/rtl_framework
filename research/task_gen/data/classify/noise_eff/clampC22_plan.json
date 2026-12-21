@@ -1,0 +1,18 @@
+{
+ "ttsky26d__tt_um_sparkypaz_viterbi": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1158.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 57.12137058368534,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 60
+ }
+}

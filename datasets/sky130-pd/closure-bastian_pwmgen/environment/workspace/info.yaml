@@ -1,0 +1,54 @@
+
+# Tiny Tapeout project information
+project:
+  title:        "PWM Generator"      # Project title
+  author:       "Sebastian Rivas"      # Your name
+  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "PWM generator with 8 selectable fixed duty cycles (15% to 95%) and a selectable clock divider (/1, /8, /64, /512)"      # One line description of what your project does
+  language:     "SystemVerilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     25000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_pwmGen"
+  
+  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
+  source_files:
+    - "tt_um_pwmGen.sv"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+pinout:
+  # Inputs
+  ui[0]: "Duty 15%"
+  ui[1]: "Duty 25%"
+  ui[2]: "Duty 35%"
+  ui[3]: "Duty 50%"
+  ui[4]: "Duty 65%"
+  ui[5]: "Duty 75%"
+  ui[6]: "Duty 85%"
+  ui[7]: "Duty 95%"
+
+  # Outputs
+  uo[0]: "PWM"
+  uo[1]: "PWM inverted"
+  uo[2]: "End of period pulse"
+  uo[3]: "Divider tick"
+  uo[4]: "Enable (synchronized)"
+  uo[5]: "Counter MSB"
+  uo[6]: "Duty selected (any input active)"
+  uo[7]: "Multiple duty inputs active (flag)"
+
+  # Bidirectional pins
+  uio[0]: "EN (input)"
+  uio[1]: "SEL0 (input)"
+  uio[2]: "SEL1 (input)"
+  uio[3]: "PWM"
+  uio[4]: "PWM inverted"
+  uio[5]: "End of period pulse"
+  uio[6]: "Counter MSB"
+  uio[7]: "Divider tick"
+
+# Do not change!
+yaml_version: 6

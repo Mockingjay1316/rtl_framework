@@ -223,6 +223,24 @@ t_two_lif_stdp() { local PB=stageB2; g closure --design $P/tt09__tt_um_two_lif_s
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. D4R1 leaves 5 slew violations, SD4 11, R6 25 and R1 78, and the density perturbations 209-235." \
   --oracle-flow-sec 78.0; }
 
+# flummer_ltc (ttcad25a, flummer/tt-um-flummer-ltc), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 12 slew violations
+t_flummer_ltc() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_flummer_ltc --oracle R6 --controls R1 SD4 R3 R5 \
+  --passing-recipes "R4, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 12 nets violate max transition (127 pins, by up to 0.35 ns; weak 1x repair buffers drive 11 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R6, R7, D4R1 and D4R4 pass. R1 and R3 (R7 plus heuristic diodes) leave 14 slew violations each and SD4 33, R5 fixes the slew but misses setup by 0.11 ns, and the density perturbations leave 72-109." \
+  --oracle-flow-sec 76.0; }
+
+# sc_bipolar_qif_neuron (ttsky25a, CL-123-abc/tt_um_sc_bipolar_qif_neuron), 20 ns (stage-B twin cls6B3, stage-C twin cls6C2):
+# TT's metrics mark it clean; LibreLane 3.0.17's default flow leaves 2 slew violations
+t_sc_bipolar_qif_neuron() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_um_sc_bipolar_qif_neuron --oracle R1 --controls SD4 D4R1 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (22 pins, by up to 0.07 ns; weak 1x repair buffers drive both)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 and D4R1 passes; both leave 11 slew violations, and the density perturbations 11-22." \
+  --oracle-flow-sec 76.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
@@ -230,6 +248,9 @@ t_two_lif_stdp() { local PB=stageB2; g closure --design $P/tt09__tt_um_two_lif_s
 # but for its copyright comment.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
+# Not added: uart_mvm_sys (tt09, SkillSurf/tt09-matmul-system) is a copy of closure-uart_mvm (all 7 RTL files).
+# Not added: myprocessor (ttsky25a): the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
+# bit-cycles X where the reference is 0 or 1).
 # Not added: tommythorn_workshop (tt09): the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
 # bit-cycles X where the reference is 0 or 1).
 # Not added: markgarnold_pdp8 (ttsky25a): SD4 passes, and every other recipe either passes or stops at the 7 GiB memory cap, so
@@ -238,5 +259,5 @@ t_two_lif_stdp() { local PB=stageB2; g closure --design $P/tt09__tt_um_two_lif_s
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron"
 for t in ${@:-$TASKS}; do "t_$t"; done

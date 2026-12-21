@@ -70,6 +70,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | ttcad25a MAC_Accelerator_OnSachinSharma | no failing recipe, and n+2 passes |
 | ttcad25a atomNPU | every recipe and n-1..n+2 pass |
 | ttsky25a murmann_group (andreamurillomtz/tt09-decimation_filter) | a copy of tt09's (closure-bmurmann_decimation_filter) but for its copyright comment; `dup_check.py` now ignores comments |
+| tt09 uart_mvm_sys (SkillSurf/tt09-matmul-system) | a copy of closure-uart_mvm (all 7 RTL files) |
+| ttsky25a myprocessor | the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | tt09 tommythorn_workshop | the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttsky25a markgarnold_pdp8 | no clean control: SD4 passes, and every other recipe passes or stops at the 7 GiB memory cap |
 | tt09 rejunity_e2m0_x_i8_matmul | its RTL instantiates `sky130_fd_sc_hd__dlygate4sd3_1` cells, so the grader's RTL reference simulation cannot elaborate it |

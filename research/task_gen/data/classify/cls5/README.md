@@ -56,6 +56,9 @@ The stage-B loop reads new stage-A results only between its flow runs; when one 
 | closure-snn_afib_detector | 20 ns | R4 | R3, R4, R7, D4R4 | slew (6 nets); fills 62.4% of the core, t+1..t+4 for the noise test |
 | closure-vedam_dual_port_ram | 20 ns | R4 | R4, R7, D4R4 | slew (19 nets) |
 | closure-jackthoene_nuplace3 | 20 ns | R1 | R1, R6, D4R4 | slew (2 nets); macro youweiterrylu, named after its repo |
+| closure-ericpearson_pump_out | 20 ns | R6 | R6, D4R4 | slew (29 nets), setup met by only 1.32 ns; fills 63.3% of the core, t+1..t+4 for the noise test |
+| closure-aveliz_vendingmachine | 20 ns | R4 | R3, R4, R5, R7 | slew (2 nets); D4R1 and D4R4 reach the 7 GiB memory cap |
+| closure-bastian_pwmgen | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (1 net); controls R1 and R6 |
 
 ## Not added
 

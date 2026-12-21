@@ -257,6 +257,31 @@ t_richardvarens_maze() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um
   --oracle-note "$FOUND R1, R3, R4, R6, R7 and D4R4 pass. R5 leaves 2 slew violations, D4R1 10 and SD4 32, and the density perturbations 76-87." \
   --oracle-flow-sec 78.0; }
 
+# sparkypaz_viterbi (ttsky26d, SparkyPaz/Project_TinyTapeout), 100 ns (stage-B twin cls5B4): the design fills 59.5% of the
+# core, so global placement raises n-1 and n-2 to the configured 60%; two perturbations above n+2 (noise_eff/clampC22)
+t_sparkypaz_viterbi() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um_sparkypaz_viterbi --oracle R4 --controls R6 D4R4 D4R1 R1 SD4 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 14 nets violate max transition (134 pins, by up to 0.55 ns; weak 1x repair buffers drive 12 of them, logic cells 2)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. D4R4 leaves 4 slew violations, R6 6, D4R1 14, R1 26, R3 (R7 plus heuristic diodes) 56, R5 61 and SD4 70. The design fills 59.5% of the core, so global placement raises n-1 and n-2 (59% and 58%) to the configured 60% and they place exactly as the starting config does (134 slew violations each); n+1 and n+2 (61% and 62%) leave 112 and 110, and two perturbations above them (63% and 64%, \`research/task_gen/data/classify/noise_eff/\`) 99 and 115." \
+  --oracle-flow-sec 197.0; }
+
+# vaishnavipatil5_configurable_cam (ttsky26c, RVCE-ECE/Configurable-Cam-TinyTapeout), 20 ns: only D4R4 passes
+t_configurable_cam() { g closure --design $P/ttsky26c__tt_um_vaishnavipatil5_configurable_cam --oracle D4R4 --controls R7 R4 D4R1 SD4 R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (39 pins, by up to 0.20 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R7 leaves 5 slew violations, R4 11, D4R1 22, R5 and R6 23, SD4 33, R1 58 and R3 (R7 plus heuristic diodes) 120, and the density perturbations 52-82." \
+  --oracle-flow-sec 78.0; }
+
+# joeycastillo_lcd (ttsky26e, joeycastillo/tt-lcd-driver), 20 ns (stage-B twin cls5B4)
+t_joeycastillo_lcd() { local PB=stageB4; g closure --design $P/ttsky26e__tt_um_joeycastillo_lcd --oracle R4 --controls SD4 R3 R6 R1 \
+  --passing-recipes "R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.72 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 11 slew violations, R3 (R7 plus heuristic diodes) 14, R6 29 and R1 69, and the density perturbations 66-94." \
+  --oracle-flow-sec 74.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -271,5 +296,5 @@ t_richardvarens_maze() { local PB=stageB4; g closure --design $P/ttsky26d__tt_um
 # (closure-urish_rings, batch 8): the same project.v but for tt_um_* names, the same hvsync_generator.v but for CRLF line
 # endings, the same config, and the same 0.03 ns setup miss. dup_check.py now ignores line endings and flags it as COPY.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram youweiterrylu pump_out aveliz_vendingmachine pwmgen richardvarens_maze"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram youweiterrylu pump_out aveliz_vendingmachine pwmgen richardvarens_maze sparkypaz_viterbi configurable_cam joeycastillo_lcd"
 for t in ${@:-$TASKS}; do "t_$t"; done
