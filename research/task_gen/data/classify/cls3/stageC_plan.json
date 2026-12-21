@@ -849,5 +849,69 @@
   "stage_b_pass": [
    "D4R4"
   ]
+ },
+ "ttsky26d__tt_um_delariveragustavo_Proyecto002": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "705.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.034829251579763,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_surchechil_synth": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "404.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.6376895858523834,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_vga_diiegofp": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "596.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.077293840182724,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_priyaasuti_sea": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1265.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.717666391072297,
+  "stage_b_pass": [
+   "D4R4"
+  ]
  }
 }

@@ -1,0 +1,3 @@
+{"job": "ttsky26c__tt_um_colbywonn_poly_synth__orig__P20__t+3", "exit": 0, "wall_s": 141.4, "setup": 2.892067112095558, "hold": 0.10425072211683122, "setup_vio": 0, "hold_vio": 0, "slew": 350, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26c__tt_um_colbywonn_poly_synth__orig__P20__t+2", "exit": 0, "wall_s": 152.0, "setup": 2.0208528755720843, "hold": 0.10381124032010396, "setup_vio": 0, "hold_vio": 0, "slew": 380, "cap": 1, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26c__tt_um_colbywonn_poly_synth__orig__P20__t+4", "exit": 0, "wall_s": 125.5, "setup": 2.964865770146746, "hold": 0.10619372348717954, "setup_vio": 0, "hold_vio": 0, "slew": 335, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}

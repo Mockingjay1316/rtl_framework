@@ -95,6 +95,9 @@ offline; each rerun gave the recorded values exactly.
 | closure-dsp_top | 20 ns | R1 | R1, R3, R5, R6, R7 | slew (3 nets), 0.77 ns setup slack |
 | closure-okforth_ieee | 20 ns | R4 | R4, R5, R7, D4R4 | slew (14 nets) |
 | closure-trinity_nano | 20 ns | D4R1 | D4R1, D4R4, R5 (R1, R3, R4, R6, R7 out of memory) | slew (10 nets); perturbations clamped (47%), t+1..t+4 fail |
+| closure-dilip951_cpu_systolic_array | 20 ns | R4 | R3, R4, R7 (D4R1, D4R4 out of memory) | slew (5 nets) |
+| closure-multi_precision_mult | 20 ns | D4R4 | D4R4, R5 | slew (27 nets) |
+| closure-colbywonn_poly_synth | 20 ns | R4 | R4, R7 (D4R4 out of memory) | slew (35 nets); three perturbations vacuous (61%), n+2 and t+2..t+4 fail |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output

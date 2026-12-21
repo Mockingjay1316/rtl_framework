@@ -414,4 +414,52 @@ t_trinity() { g closure --design $P/ttsky26b__tt_um_trinity_nano --oracle D4R1 -
   --oracle-note "$FOUND D4R1, D4R4 and R5 pass. R1, R3, R4, R6 and R7 run out of memory (8 GB) in the post-placement repair (RepairDesignPostGPL), and SD4 leaves 22 slew violations. $(clamp 46.3 45 47 105 48-51 "76-115 slew violations")" \
   --oracle-flow-sec 72.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity}"; do for u in $t; do "t_$u"; done; done
+# dilip951_cpu_systolic_array, 20 ns (default from cls3l2). D4R1 and D4R4 reach the memory cap: not controls.
+t_systolic() { g closure --design $P/ttsky26c__tt_um_dilip951_cpu_systolic_array --oracle R4 --controls R5 R6 R1 SD4 \
+  --passing-recipes "R3, R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (53 pins, by up to 0.10 ns; weak 1x repair buffers drive all 5)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7")" \
+  --oracle-note "$FOUND R3, R4 and R7 pass. R5 clears the slew but misses setup by 0.56 ns; R6 leaves 33 slew violations, R1 and SD4 49; D4R1 and D4R4 run out of memory (8 GB) in the post-placement repair; the density perturbations leave 42-54." \
+  --oracle-flow-sec 73.0; }
+
+# multi_precision_mult, 20 ns (default from cls3l2)
+t_mpmult() { g closure --design $P/ttsky26c__tt_um_multi_precision_mult --oracle D4R4 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R4, R5" --cls tool-limited \
+  --fail-note "the flow finishes but 27 nets violate max transition (279 pins, by up to 0.32 ns; weak 1x repair buffers drive all 27)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4, R5")" \
+  --oracle-note "$FOUND D4R4 and R5 pass. The other recipes that exclude 1x buffers miss setup (R7 -0.37 ns, R4 -0.61, R3 -0.69 with 40 slew violations left); D4R1 leaves 12 slew violations, SD4 18, R6 33 and R1 88, and the density perturbations 242-289." \
+  --oracle-flow-sec 81.0; }
+
+# colbywonn_poly_synth, 20 ns (default from cls3l2). D4R4 reaches the memory cap: not a control.
+t_poly_synth() { g closure --design $P/ttsky26c__tt_um_colbywonn_poly_synth --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 35 nets violate max transition (357 pins, by up to 0.50 ns; weak 1x repair buffers drive 34 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. R3 (R7 plus heuristic diodes) leaves 66 slew violations and R5 misses setup by 0.92 ns; D4R1 leaves 56, SD4 116, R6 133 and R1 365, and D4R4 runs out of memory (8 GB) in the post-placement repair. The design fills 60.1% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 (which asks for exactly 61%) place as the starting config does, and only n+2 (62%) changes the placement (332 slew violations); three perturbations above it (63-65%, \`research/task_gen/data/classify/noise_eff/\`) leave 335-380." \
+  --oracle-flow-sec 117.0; }
+
+# delariveragustavo_Proyecto002, 20 ns (default from cls3l2)
+t_proyecto002() { g closure --design $P/ttsky26d__tt_um_delariveragustavo_Proyecto002 --oracle R4 --controls R1 R6 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (121 pins, by up to 0.19 ns; weak 1x repair buffers drive all 11)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 10 slew violations, SD4 19 and R1 32; the density perturbations leave 87-133." \
+  --oracle-flow-sec 82.0; }
+
+# surchechil_synth, 20 ns (default from cls3l2)
+t_surchechil() { g closure --design $P/ttsky26d__tt_um_surchechil_synth --oracle SD4 --controls R1 R6 \
+  --passing-recipes "SD4, R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by up to 0.03 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND SD4 passes, as do R3, R4, R5, R7, D4R1 and D4R4. R6 leaves 11 slew violations and R1 22, and the density perturbations 11 each." \
+  --oracle-flow-sec 68.0; }
+
+# vga_diiegofp, 20 ns (default from cls3l2)
+t_vga_diiegofp() { g closure --design $P/ttsky26d__tt_um_vga_diiegofp --oracle SD4 --controls D4R1 R3 \
+  --passing-recipes "SD4, R1, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 16 nets violate max transition (176 pins, by up to 0.32 ns; weak 1x repair buffers drive all 16)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R1, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND SD4 passes, as do R1, R4, R5, R6, R7 and D4R4. D4R1 leaves 14 slew violations and R3 (R7 plus heuristic diodes) 26; the density perturbations leave 143-187." \
+  --oracle-flow-sec 65.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity systolic mpmult poly_synth proyecto002 surchechil vga_diiegofp}"; do for u in $t; do "t_$u"; done; done

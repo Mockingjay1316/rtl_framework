@@ -1,0 +1,18 @@
+{
+ "ttsky26c__tt_um_colbywonn_poly_synth": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2329.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 2.452612404810863,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 61
+ }
+}
