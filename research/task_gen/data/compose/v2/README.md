@@ -86,6 +86,10 @@ once; split 1-16, 17-31): v14a on 12-15 after v13b, v14b on 0-3 after v12c (`que
 leaves out the two pairs `compose/dedup.py` dropped from v13a. From v12c on, each select file is filtered by
 `compose/dedup.py` before generation (`select_<chunk>_dedup.tsv`).
 
+v15 (34 pairs, `pairs_v15.tsv`, seed 20270102, offset 35, `pairs_v14.tsv` added to `--exclude-pairs`, `--dedup-by
+macro`; split 1-17, 18-34): v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`
+(`queue_v15.sh`).
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reran locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`): `stage1_v9b.jsonl`, `stage2_v9b.jsonl`,
 `select_v9b.tsv`, `select_v9b_r7.tsv`.

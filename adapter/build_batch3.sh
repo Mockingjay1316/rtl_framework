@@ -71,6 +71,8 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12c/select_v12c_dedup.tsv  # chunk v12c: 8 tasks (9 valid, 1 repeat dropped)
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v14a/select_v14a_dedup.tsv  # chunk v14a: 8 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12c/select_v12c_r7.tsv  # v12c R7 passes: 2 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v14a/select_v14a_r7.tsv  # v14a R7 pass: 1 task
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v14b/select_v14b_dedup.tsv  # chunk v14b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b.tsv  # chunk v8b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b_r7.tsv  # v8b R7 pass: 2 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8c/select_v8c.tsv  # chunk v8c (run on amd64): 10 tasks

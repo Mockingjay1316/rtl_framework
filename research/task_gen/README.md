@@ -654,7 +654,15 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 | v13b (local) | 22 | 22 | 16 | 1 | 17, all validate |
 
 **Fifteenth round (v14, 31 pairs)**: seed 20270101, offset 34, the first draw with `--dedup-by macro`; two local
-chunks (`queue_v14.sh`); running.
+chunks (`queue_v14.sh`).
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v14a (local) | 16 | 16 | 8 | 1 | 8 validate; the R7 one is validating |
+| v14b (local) | 15 | 15 | 11 | 1 candidate, running | 11; validating |
+
+**Sixteenth round (v15, 34 pairs)**: seed 20270102, offset 35, `--dedup-by macro`; two local chunks (`queue_v15.sh`):
+v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a
