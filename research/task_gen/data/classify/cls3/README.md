@@ -45,6 +45,13 @@ ends.
 gate-level check on the flow's final netlist, three seeds) before its task is generated, after ultra_tiny_cpu
 failed that check at validation.
 
+**Outcome (round complete, 2026-12-20).** 234 of the 237 designs drawn ran a default flow (the three left are in
+`skip.txt` and were not rerun when amd64 went offline). 3 passed signoff, 54 stopped with a flow error and 2 at the
+30-minute cap; the other 175 finished but failed signoff (109 on max transition alone, the rest on slew with setup
+or capacitance, and 2 on setup only). Of those 175, 23 have unclocked registers and 2 more are in `skip.txt`; the
+other 150 ran stage B (5 of them in `skip.txt`, staged before the list was). 66 had a stage-B recipe that passes
+and ran stage C. 51 became tasks (the table below) and 15 did not (the list after it).
+
 ## Tasks (`adapter/build_batch7.sh`)
 
 Defaults that ran on amd64 (cls3r) were rerun locally (`rerunA`) for the per-net slew detail when the host went
@@ -102,6 +109,7 @@ offline; each rerun gave the recorded values exactly.
 | closure-surchechil_synth | 20 ns | SD4 | SD4 and every repair recipe but R1, R6 | slew (1 net) |
 | closure-vga_diiegofp | 20 ns | SD4 | SD4 and every repair recipe but R3, D4R1 | slew (16 nets) |
 | closure-priyaasuti_sea | 20 ns | D4R4 | D4R4 | slew (21 nets); perturbations clamped (67%), t+1..t+4 fail |
+| closure-enjimneering_spi_mem | 20 ns | D4R4 | D4R4, R5, R7 | slew (5 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output

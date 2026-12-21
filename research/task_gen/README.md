@@ -277,7 +277,7 @@ Two corrections came up on the way:
 - Unclocked registers. comm_ic_bhavuk passed D4R4 with 45 unclocked register pins, and both stages now skip
   such designs.
 
-### Classification round 3 (running, `data/classify/cls3/`)
+### Classification round 3 (`data/classify/cls3/`)
 
 Round 2's yield (48 closure tasks from 211 dirty designs) made a fresh batch worthwhile. 240 more designs were
 drawn from the 701 dirty, licensed, eligible TT designs of at most 8,000 cells that were not prepared before
@@ -293,6 +293,13 @@ sjsu and sjsu_vga_music (10 tasks so far; table in `data/classify/cls3/README.md
 out enjimneering_tts_top, whose passing netlists fail the grader's gate-level check. ultra_tiny_cpu was dropped at validation: its
 R4 netlist drives X on `uo_out` from cycle 12 where the RTL drives 0. Two other stage-C designs repeat a round-2 project on another
 shuttle, which the draw did not exclude; `round2.py` now skips such designs (`skip.txt`, 22 of the 237).
+
+The round finished on 2026-12-20 with **51 closure tasks** from 237 designs (round 2: 48 from 211). The amd64 host
+went offline with 35 of its stage-A designs unreported, and they reran locally. Of the 234 default flows, 175 finish
+but fail signoff; 150 of those (no unclocked registers, not duplicates) ran stage B, 66 had a passing recipe, and
+51 became tasks. Of the 15 left out, 6 fail the gate-level screen or (tmartins_ro_trng_12x8, with ring oscillators
+built from cell instances) cannot be simulated as the reference, 5 have no clean control (every recipe passes), 2
+are noise (a density perturbation passes) and 2 are duplicates. Per design: `data/classify/cls3/README.md`.
 
 **Gate-level screen (`classify/gl_screen.py`).** Three designs reached validation with an oracle netlist that fails
 the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny_cpu); stage C does not simulate.
