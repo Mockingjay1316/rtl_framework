@@ -42,6 +42,9 @@ Stage A is done: all 134 ran a default flow.
 | closure-fibonacci_joaobortolace | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (10 nets) |
 | closure-katomata | 20 ns | R4 | R4 | slew (39 nets); fills 64.6% of the core, t+1..t+4 for the noise test |
 | closure-median_mad | 20 ns | D4R4 | R5, D4R4 | slew (10 nets); R1, R3, R4, R6 and R7 reach the 7 GiB memory cap in post-GPL repair |
+| closure-costinemanuelv_gps_daily_trigger | 20 ns | R4 | R4, R7 | slew (9 nets); fills 70.1% of the core, t+1..t+4 for the noise test |
+| closure-gina_env_monitor | 20 ns | R7 | R7, D4R4 | slew (26 nets) and capacitance (1 pin); fills 70.9% of the core, t+1..t+4 for the noise test |
+| closure-lukasdragoste_vga_patterns | 20 ns | D4R4 | D4R4 | setup on input-to-output paths (-0.73 ns) and slew (6 nets) |
 
 ## Not added
 
@@ -50,5 +53,5 @@ Stage A is done: all 134 ran a default flow.
 | tt09 Nishanth_RISCV (Nishanth2969/TT_RISCV) | a copy: KoushikCSN_RISCV's 14 RTL files but for the top module's name (`closure-koushikcsn_riscv`, round 4), with the same failure (`classify/dup_check.py`) |
 | tt09 riscv_mini (RickGao/RISC-V-Mini) | the same design again: its top includes KoushikCSN_RISCV's `alu2.v` and `register2.v` (as `alu.v`, `register.v`), the only files that top uses, and every recipe gives the same result |
 | ttsky26b morse_code (IsaiSHL/IEEE_NanoIPN_D3) | a copy: nlanderso_morse_code's 4 RTL files but for `tt_um_*` names (`closure-nlanderso_morse_code`, round 4); the same account's IEEE_NanoIPN_D1 was the copy of 8_bit_cpu removed earlier |
-| ttsky26a cfar_nobuzzer | no clean control: every recipe passes, SD4 included |
+| ttsky26a cfar_nobuzzer, ttsky25a uart | no clean control: every recipe passes, SD4 included |
 | ttsky26b isalopez9_memory_game | every recipe but SD4 passes, but the R1, R4, R6 and D4R1 netlists all fail the gate-level screen the same way (seed 1: an X on `uo_out` at cycle 24 where the reference has 0) |

@@ -280,5 +280,68 @@
   "stage_b_pass": [
    "D4R4"
   ]
+ },
+ "ttsky25a__tt_um_uart": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "483.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.30741920990088,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_lukasdragoste_vga_patterns": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "817.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.726098313138191,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25b__tt_um_markr_transientshaper": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "580.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.131769376917285,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25b__tt_um_morse": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "532.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.7492214838375393,
+  "stage_b_pass": [
+   "R4"
+  ]
  }
 }

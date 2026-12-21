@@ -39,12 +39,16 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | task | part | clock | oracle | passing recipes | failure |
 |---|---|---|---|---|---|
 | closure-crispy_vga | clean | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (16 nets) |
+| closure-yuri_panchul_sea_battle | clean | 20 ns | D4R4 | R3, R5, D4R4 | slew (20 nets), setup met by only 0.37 ns; R4 and R7 fix the slew but miss setup |
+| closure-adder_accumulator_sathworld | clean | 20 ns | D4R1 | R5, D4R1, D4R4 | slew (2 nets) |
+| closure-alf19185_alu | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (5 nets); one control (SD4) |
 
 ## Not added
 
 | design | why |
 |---|---|
 | tt08 dpmunit | no clean control: every recipe passes, SD4 included |
+| tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 
 ## Files
 

@@ -1,0 +1,19 @@
+{
+ "ttsky26c__tt_um_gina_env_monitor": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1311.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 5.817580359887685,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 71
+ }
+}

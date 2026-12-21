@@ -38,6 +38,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampC13_*` | justice_lif (61.0%; configured 60%, raised to 62%): round 4, before its task was made | t+1..t+4 (63-66%) |
 | `clampC14_*` | katomata (64.6%; configured 60%, raised to 65%): round 5, before its task was made | t+1..t+4 (66-69%) |
 | `clampC15_*` | costinemanuelv_gps_daily_trigger (70.1%; configured 60%, raised to 71%): round 5, before its task was made | t+1..t+4 (72-75%) |
+| `clampC16_*` | gina_env_monitor (70.9%; configured 60%, raised to 71%): round 5, before its task was made | t+1..t+4 (72-75%) |
 | `noise4a_*` | I2C (tt09; 59.5% against a configured 60%, so n-2 and n-1 are raised to 60%): round 4, before its task was made | n+3, n+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 

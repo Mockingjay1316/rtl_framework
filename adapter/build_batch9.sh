@@ -130,6 +130,42 @@ t_gps_daily_trigger() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_
   --oracle-note "$FOUND R4 and R7 pass. D4R4 leaves 6 slew violations, R3 (R7 plus heuristic diodes) 28, R6 32, SD4 50, D4R1 64 and R1 80; R5 stops with an error in post-CTS timing repair. $(clamp 70.1 60 71 99 72-75 "127-158")" \
   --oracle-flow-sec 90.0; }
 
+# gina_env_monitor (ttsky26c, gfergusonQA/ttsky-gferguson-environmental-mapper), 20 ns (stage-B overflow cls5B2): only R7
+# and D4R4 pass; the design fills 70.9% of the core, so its density perturbations are clamped (noise_eff/clampC16)
+t_gina_env_monitor() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_gina_env_monitor --oracle R7 --controls R4 R6 R3 R1 \
+  --passing-recipes "R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 26 nets violate max transition (272 pins, by up to 0.77 ns; weak 1x repair buffers drive 25 of them, a logic cell 1), and 1 pin violates max capacitance" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R7, D4R4")" \
+  --oracle-note "$FOUND R7 and D4R4 pass. R4 leaves 6 slew violations, R6 57, R3 (R7 plus heuristic diodes) 104, R1 130, SD4 131 and D4R1 269; R5 stops with an error in post-CTS timing repair. $(clamp 70.9 60 71 272 72-75 "282-294")" \
+  --oracle-flow-sec 137.0; }
+
+# lukasdragoste_vga_patterns (ttsky25b, LukasDragoste/TinyTapeout), 20 ns: the default misses setup on input-to-output
+# paths and leaves slew violations; only D4R4 fixes both
+t_lukasdragoste_vga_patterns() { g closure --design $P/ttsky25b__tt_um_lukasdragoste_vga_patterns --oracle D4R4 --controls D4R1 SD4 R4 R6 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup on input-to-output paths (-0.73 ns, 4 endpoints), and 6 nets violate max transition (65 pins, by up to 0.59 ns; weak 1x repair buffers drive 5 of them, a hold delay cell 1)" \
+  --origin-note 'This comes from the fifth classification round (`research/task_gen/README.md` §1, "Classification round 5"): the starting config misses setup on input-to-output paths and leaves slew violations, four density perturbations fail too, and of the library recipes only D4R4 (DELAY 4 synthesis with R4'"'"'s repair) fixes both, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R6 meets setup (by 0.08 ns) but leaves 7 slew violations; R1 leaves 7 and misses setup by 0.07 ns, R4 and R7 leave 7 and miss it by 0.40 and 0.39 ns, R3 (R7 plus heuristic diodes) leaves 24 (-0.36 ns) and R5 15 (-1.66 ns); SD4 and D4R1 meet setup but leave 34 and 58; the density perturbations leave 35-78 and miss setup by 0.76-1.17 ns." \
+  --oracle-flow-sec 78.0; }
+
+# markr_transientshaper (ttsky25b, mark-renker/transient_shaper), 20 ns
+t_markr_transientshaper() { g closure --design $P/ttsky25b__tt_um_markr_transientshaper --oracle R4 --controls R6 R1 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (28 pins, by up to 0.09 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 10 slew violations, R1 32 and SD4 39, and the density perturbations 27-32." \
+  --oracle-flow-sec 46.0; }
+
+# morse (ttsky25b, yphoenixs/morse_code_tto), 20 ns; named after its repo (tt_um_morse is generic, and other morse-code
+# designs have tasks)
+t_yphoenixs_morse() { g closure --design $P/ttsky25b__tt_um_morse --name closure-yphoenixs_morse --oracle R4 --controls R6 D4R4 SD4 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (95 pins, by up to 0.21 ns; weak 1x repair buffers drive 8 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R1 pass. D4R4 leaves 6 slew violations, R6 19, SD4 49 and R1 66, and the density perturbations 44-73." \
+  --oracle-flow-sec 103.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -139,7 +175,7 @@ t_gps_daily_trigger() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_
 # gate-level screen the same way (seed 1: an X on uo_out at cycle 24 where the reference has 0).
 # Not added: ttsky26b's morse_code (IsaiSHL/IEEE_NanoIPN_D3) is a copy of nlanderso_morse_code (closure-nlanderso_morse_code,
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
-# Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer.
+# Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer, uart (ttsky25a).
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse"
 for t in ${@:-$TASKS}; do "t_$t"; done
