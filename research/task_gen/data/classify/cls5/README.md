@@ -68,5 +68,5 @@ The stage-B loop reads new stage-A results only between its flow runs; when one 
 | tt09 riscv_mini (RickGao/RISC-V-Mini) | the same design again: its top includes KoushikCSN_RISCV's `alu2.v` and `register2.v` (as `alu.v`, `register.v`), the only files that top uses, and every recipe gives the same result |
 | ttsky26b morse_code (IsaiSHL/IEEE_NanoIPN_D3) | a copy: nlanderso_morse_code's 4 RTL files but for `tt_um_*` names (`closure-nlanderso_morse_code`, round 4); the same account's IEEE_NanoIPN_D1 was the copy of 8_bit_cpu removed earlier |
 | ttsky26b theandelope_checkers (TheAndelope/tt_um_theandelope_checkers) | a copy of `closure-urish_rings` (round 4): the same `project.v` but for `tt_um_*` names, the same `hvsync_generator.v` but for CRLF line endings, the same config and the same 0.03 ns setup miss; `dup_check.py` now ignores line endings |
-| ttsky26a cfar_nobuzzer, ttsky25a uart | no clean control: every recipe passes, SD4 included |
+| ttsky26a cfar_nobuzzer, ttsky25a uart, ttsky26e rvce_2ff_sync | no clean control: every recipe passes, SD4 included |
 | ttsky26b isalopez9_memory_game | every recipe but SD4 passes, but the R1, R4, R6 and D4R1 netlists all fail the gate-level screen the same way (seed 1: an X on `uo_out` at cycle 24 where the reference has 0) |

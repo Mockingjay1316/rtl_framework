@@ -291,7 +291,7 @@ t_joeycastillo_lcd() { local PB=stageB4; g closure --design $P/ttsky26e__tt_um_j
 # gate-level screen the same way (seed 1: an X on uo_out at cycle 24 where the reference has 0).
 # Not added: ttsky26b's morse_code (IsaiSHL/IEEE_NanoIPN_D3) is a copy of nlanderso_morse_code (closure-nlanderso_morse_code,
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
-# Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer, uart (ttsky25a).
+# Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer, uart (ttsky25a), rvce_2ff_sync.
 # Not added: ttsky26b's theandelope_checkers (TheAndelope/tt_um_theandelope_checkers) is a copy of ttsky26c's urish_rings
 # (closure-urish_rings, batch 8): the same project.v but for tt_um_* names, the same hvsync_generator.v but for CRLF line
 # endings, the same config, and the same 0.03 ns setup miss. dup_check.py now ignores line endings and flags it as COPY.

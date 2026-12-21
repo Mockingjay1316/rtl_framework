@@ -241,6 +241,15 @@ t_sc_bipolar_qif_neuron() { local PB=stageB3 PC=stageC2; g closure --design $P/t
   --oracle-note "$FOUND Every recipe but SD4 and D4R1 passes; both leave 11 slew violations, and the density perturbations 11-22." \
   --oracle-flow-sec 76.0; }
 
+# gcd_stephan (ttcad25a, StephanAAU/tt10-verilog), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 8 slew violations
+t_gcd_stephan() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_gcd_stephan --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 8 nets violate max transition (87 pins, by up to 0.38 ns; weak 1x repair buffers drive all 8)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 7 slew violations, R6 24 and R1 34, and the density perturbations 75-96." \
+  --oracle-flow-sec 75.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
@@ -259,5 +268,5 @@ t_sc_bipolar_qif_neuron() { local PB=stageB3 PC=stageC2; g closure --design $P/t
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan"
 for t in ${@:-$TASKS}; do "t_$t"; done

@@ -59,6 +59,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-kergsy_lif_tk | clean | 20 ns | R4 | R4, R7, D4R4 | slew (7 nets) |
 | closure-bmurmann_decimation_filter | clean | 20 ns | D4R1 | D4R1, D4R4 | slew (7 nets); R4, R5, R7 and R3 fix the slew but miss setup |
 | closure-favoritohjs_scroller | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
+| closure-nomuwill | clean | 20 ns | R4 | R3, R4, R7 | slew (23 nets); fills 62.6% of the core, t+1..t+4 for the noise test |
+| closure-jonathan_thing_vga | clean | 20 ns | D4R4 | R5, D4R4 | slew (6 nets) and 1 capacitance violation; R1, R3, R4, R6 and R7 reach the 7 GiB memory cap; fills 68.6% of the core, t+1..t+4 for the noise test |
 
 ## Not added
 
