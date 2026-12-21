@@ -1,0 +1,18 @@
+{
+ "ttsky26c__tt_um_pump_out": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2394.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 1.3219825608382805,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 64
+ }
+}

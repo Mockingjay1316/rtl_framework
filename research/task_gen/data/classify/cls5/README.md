@@ -22,6 +22,9 @@ for `cls5C_loop2.sh`, which also waits for `cls5B2`. After composite chunk v16a,
 designs (7) moved to `cls5B3` on CPUs 16-19, and the stage-C loop was swapped again for `cls5C_loop3.sh`, which waits
 for every stage-B twin.
 Stage A is done: all 134 ran a default flow.
+The stage-B loop reads new stage-A results only between its flow runs; when one run that had lasted from 06:25 to
+10:02 ended, it added the last 39 stage-B designs, and half of them (19) moved to `cls5B4` on a floating slot
+(`../cls4/overflow.sh`). Stage B is done (`CLS5B_DONE`, and every twin's log ends `<name>_DONE`).
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
@@ -48,6 +51,7 @@ Stage A is done: all 134 ran a default flow.
 | closure-markr_transientshaper | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (3 nets) |
 | closure-yphoenixs_morse | 20 ns | R4 | R3, R4, R5, R7, D4R1 | slew (9 nets); ttsky25b's tt_um_morse, named after its repo |
 | closure-sollysle_mac_8bits | 20 ns | R4 | R4 | slew (28 nets); fills 70.3% of the core, t+1..t+4 for the noise test; the DELAY recipes fail detailed placement |
+| closure-salihomerongun_basic8 | 20 ns | D4R4 | D4R4 | slew (27 nets), setup met by only 1.07 ns; R4 and R7 miss setup by about 1 ns |
 
 ## Not added
 

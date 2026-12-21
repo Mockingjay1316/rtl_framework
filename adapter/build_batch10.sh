@@ -136,9 +136,28 @@ t_lif_tk() { local PB=stageB2; g closure --design $P/tt09__tt_um_lif_tk --name c
   --oracle-note "$FOUND R4, R7 and D4R4 pass. R6 leaves 9 slew violations, R3 (R7 plus heuristic diodes) 14, D4R1 22, R5 24, SD4 27 and R1 36, and the density perturbations 74-79." \
   --oracle-flow-sec 94.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1.
+# murmann_group (tt09, bmurmann/tt09-decimation_filter), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 7 slew violations. Only DELAY 4 synthesis with repair passes: the recipes that
+# leave out 1x buffers on AREA 0 synthesis fix the slew but miss setup
+t_murmann_group() { local PB=stageB2; g closure --design $P/tt09__tt_um_murmann_group --name closure-bmurmann_decimation_filter --oracle D4R1 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.17 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. R4, R5, R7 and R3 (R7 plus heuristic diodes) fix every slew violation but miss setup by 1.12, 0.44, 0.80 and 0.62 ns; SD4, R6 and R1 meet setup but leave 20, 22 and 52, and the density perturbations 44-87." \
+  --oracle-flow-sec 87.0; }
+
+# favoritohjs_scroller (ttcad25a, FavoritoHJS/tt08-favoritohjs-scroller), 20 ns (stage-B twin cls6B2, stage-C twin cls6C2):
+# TT's metrics mark it clean; LibreLane 3.0.17's default flow leaves 4 slew violations
+t_favoritohjs_scroller() { local PB=stageB2 PC=stageC2; g closure --design $P/ttcad25a__tt_um_favoritohjs_scroller --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (43 pins, by up to 0.14 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 and R6 leave 11 slew violations each and R1 52, and the density perturbations 46-68." \
+  --oracle-flow-sec 63.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller"
 for t in ${@:-$TASKS}; do "t_$t"; done

@@ -52,12 +52,14 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-andrewsmith_alif | clean | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (14 nets); tt09's tt_um_alif, named after its repo's owner |
 | closure-anislam | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (6 nets); R5 fixes the slew but misses setup |
 | closure-fangameempire_cdc_test | clean | 20 ns | R4 | R3, R4, R7, D4R4 | slew (18 nets) |
+| closure-chip4lyfe | clean | 20 ns | R6 | every recipe but SD4 and R1 | slew (1 net) |
+| closure-katrogacheva_delta_liafn | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7 | slew (1 net); D4R1 and D4R4 reach the 7 GiB memory cap |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1 | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
 

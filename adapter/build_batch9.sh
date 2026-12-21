@@ -213,6 +213,26 @@ t_vedam_dual_port_ram() { local PB=stageB4; g closure --design $P/ttsky26c__tt_u
   --oracle-note "$FOUND R4, R7 and D4R4 pass. SD4 leaves 100 slew violations, R3 (R7 plus heuristic diodes) 130, R6 143, D4R1 166 and R1 376, and the density perturbations 148-202; R5 stops with an error in post-CTS timing repair." \
   --oracle-flow-sec 92.0; }
 
+# youweiterrylu (ttsky26b, jackthoene/ttsky-tt_um_NUPlace3), 20 ns: R1, R6 and D4R4 pass; the recipes that leave out 1x
+# buffers leave a few slew violations
+t_youweiterrylu() { g closure --design $P/ttsky26b__tt_um_youweiterrylu --name closure-jackthoene_nuplace3 --oracle R1 --controls SD4 D4R1 R4 R5 \
+  --passing-recipes "R1, R6, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (22 pins, by up to 0.37 ns; weak 1x repair buffers drive both)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R6, D4R4")" \
+  --oracle-note "$FOUND R1, R6 and D4R4 pass. R5 leaves 2 slew violations, R3, R4 and R7 3 each, D4R1 14 and SD4 22, and the density perturbations 22-32." \
+  --oracle-flow-sec 75.0; }
+
+# pump_out (ttsky26c, ericpearson1313/tt_pump_out_chip), 20 ns: the default meets setup by only 1.32 ns and leaves slew
+# violations; the recipes that leave out 1x buffers miss setup, and only R6 and D4R4 pass. The design fills 63.3% of the
+# core, so its density perturbations are clamped (noise_eff/clampC19)
+t_pump_out() { g closure --design $P/ttsky26c__tt_um_pump_out --name closure-ericpearson_pump_out --oracle R6 --controls R1 R7 R4 SD4 \
+  --passing-recipes "R6, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 29 nets violate max transition (297 pins, by up to 0.32 ns; weak 1x repair buffers drive 27 of them, logic cells 2), and setup is met by only 1.32 ns" \
+  --origin-note 'This comes from the fifth classification round (`research/task_gen/README.md` §1, "Classification round 5"): the starting config meets setup by only 1.32 ns and leaves slew violations, four density perturbations fail too, the library recipes that leave out 1x buffers on AREA 0 synthesis miss setup, and R6 (post-GRT repair without diodes) and D4R4 fix both, so the' \
+  --provenance-note "$(prov "R6, D4R4")" \
+  --oracle-note "$FOUND R6 and D4R4 pass; R6 meets setup by 0.44 ns. R4 and R7 fix every slew violation but miss setup by 0.72 and 0.37 ns, R3 (R7 plus heuristic diodes) leaves 14 (-0.36 ns) and R5 6 (-0.95 ns); R1 meets setup but leaves 16, D4R1 72 and SD4 144. $(clamp 63.3 60 64 297 65-68 "275-312")" \
+  --oracle-flow-sec 100.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -227,5 +247,5 @@ t_vedam_dual_port_ram() { local PB=stageB4; g closure --design $P/ttsky26c__tt_u
 # (closure-urish_rings, batch 8): the same project.v but for tt_um_* names, the same hvsync_generator.v but for CRLF line
 # endings, the same config, and the same 0.03 ns setup miss. dup_check.py now ignores line endings and flags it as COPY.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan snn_afib_detector vedam_dual_port_ram youweiterrylu pump_out"
 for t in ${@:-$TASKS}; do "t_$t"; done

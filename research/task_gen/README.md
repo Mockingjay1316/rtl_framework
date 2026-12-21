@@ -590,7 +590,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2 and v16 1 (30 of 30 so far, v16b's still validating).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2 and v16 1 (30 of 30 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -708,7 +708,7 @@ v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`.
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v16a (local) | 20 | 20 | 15 | 0 (no hold-only case: of the 5 without an oracle, 4 miss setup or hold by 3.3-13.1 ns, beyond `r7_cands.py`'s 0.3 ns, and in 1 R4's post-GPL repair stops with an error) | 15, all validate |
-| v16b (local) | 20 | 20 | 12 | 1 (factory_test + htfab_checkers, hold −0.14 ns with R4; of the other 7, 4 miss setup by 0.41-11.0 ns, 2 leave 3 and 11 slew violations, and in 1 R4's flow stops with an error) | 12, all validate; the R7 rescue is validating |
+| v16b (local) | 20 | 20 | 12 | 1 (factory_test + htfab_checkers, hold −0.14 ns with R4; of the other 7, 4 miss setup by 0.41-11.0 ns, 2 leave 3 and 11 slew violations, and in 1 R4's flow stops with an error) | 13, all validate |
 
 **Eighteenth round (v17, 42 pairs)**: seed 20270104, offset 37, `--dedup-by macro`; two local chunks
 (`queue_v17.sh`): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`; running.
