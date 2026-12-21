@@ -1,0 +1,97 @@
+{
+ "tt09__tt_um_I2C": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1106.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.993114174561926,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_KoushikCSN_RISCV": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "836.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7916174606556378,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_digital_clock_example": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "951.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.569933893988575,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_nlanderso_morse_code": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "985.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.986054821260193,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_fp_id": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2456.0",
+  "tiles": "2x2",
+  "default": "fail:slew",
+  "default_setup": 9.410366974239162,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_puf": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1116.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.712951495797972,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ }
+}

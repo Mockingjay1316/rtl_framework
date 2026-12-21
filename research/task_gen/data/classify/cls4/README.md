@@ -18,3 +18,21 @@ work copies leave out committed virtualenvs (`.venv*`, one repo's has dangling l
 30-minute cap, all local: 160 designs on two slots floating over all CPUs (`cls4l`) and 80, every third by cell
 count, on CPUs 4-7 (`cls4m`). Stages B and C (`cls4B_loop.sh`, `cls4C_loop.sh`) follow as in round 3, each on one
 floating slot, with overflow directories as composite chunks free their slots.
+
+**Overflow.** Once composite chunk v11c freed CPUs 16-19, half of `cls4l`'s unstarted designs (78) moved to `cls4l2`
+there (`overflow.sh`; `stageA_plan_l.json` is `cls4l`'s plan before the move, `stageA_plan_l2.json` the moved part),
+and the stage-B loop was restarted to read it. When stage B's queue backed up, half of its unstarted designs (22)
+moved to `cls4B2` on a second floating slot. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2` and `cls4m`; the
+`stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
+
+**Checks before a task is made**, as in round 3: the repo has not given a task already, the density perturbations
+change the placement (`noise_check.py`; where some do not, more perturbations above the raised target, kept in
+`../noise_eff/`), the oracle netlist passes the grader's gate-level check (`gl_screen.py`), and the oracle flow's
+peak memory is far from the 8 GB cap.
+
+## Tasks (`adapter/build_batch8.sh`)
+
+| task | clock | oracle | passing recipes | default flow fails on |
+|---|---|---|---|---|
+| closure-koushikcsn_riscv | 20 ns | D4R1 | D4R1, D4R4 | setup on an input-to-output path (-0.79 ns) and slew (11 nets) |
+| closure-i2c | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (13 nets); n-2, n-1 vacuous (60%), n+1..n+4 fail |
