@@ -341,6 +341,10 @@ Round 5's theandelope_checkers is round 4's urish_rings (`closure-urish_rings`) 
 endings in `hvsync_generator.v`, so only one of its two files matched; `dup_check.py` now also ignores line endings and
 trailing whitespace, and flags as COPY a task that holds every one of a candidate's files. Rerun over the 201
 committed closure tasks with that normalization, it finds no task whose RTL another holds.
+Round 6's ttsky25a murmann_group (andreamurillomtz/tt09-decimation_filter) is tt09's (`closure-bmurmann_decimation_filter`)
+with one copyright comment changed, so its one file did not match; `dup_check.py` now also strips comments and
+collapses whitespace. Rerun over the 215 closure tasks then built (committed or validating), it again finds no task
+whose RTL another holds.
 
 
 ### Classification round 5 (running, `data/classify/cls5/`)
@@ -711,7 +715,12 @@ v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`.
 | v16b (local) | 20 | 20 | 12 | 1 (factory_test + htfab_checkers, hold −0.14 ns with R4; of the other 7, 4 miss setup by 0.41-11.0 ns, 2 leave 3 and 11 slew violations, and in 1 R4's flow stops with an error) | 13, all validate |
 
 **Eighteenth round (v17, 42 pairs)**: seed 20270104, offset 37, `--dedup-by macro`; two local chunks
-(`queue_v17.sh`): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`; running.
+(`queue_v17.sh`): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`. v17b is done: 21
+pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues; they are validating. v17a is running.
+
+**Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
+`--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,
+split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

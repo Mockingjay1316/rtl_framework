@@ -214,9 +214,20 @@ t_minirisc() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_u
   --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 22 slew violations and the density perturbations 11-22." \
   --oracle-flow-sec 58.0; }
 
+# two_lif_stdp (tt09, jhern424/tt09-sebastianhernandez), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 23 slew violations
+t_two_lif_stdp() { local PB=stageB2; g closure --design $P/tt09__tt_um_two_lif_stdp --name closure-jhern424_two_lif_stdp --oracle R4 --controls D4R1 SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 23 nets violate max transition (239 pins, by up to 0.33 ns; weak 1x repair buffers drive all 23)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. D4R1 leaves 5 slew violations, SD4 11, R6 25 and R1 78, and the density perturbations 209-235." \
+  --oracle-flow-sec 78.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag.
-# Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma.
+# Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
+# Not added: ttsky25a's murmann_group (andreamurillomtz/tt09-decimation_filter) is tt09's (closure-bmurmann_decimation_filter)
+# but for its copyright comment.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
 # Not added: tommythorn_workshop (tt09): the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
@@ -227,5 +238,5 @@ t_minirisc() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_u
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp"
 for t in ${@:-$TASKS}; do "t_$t"; done

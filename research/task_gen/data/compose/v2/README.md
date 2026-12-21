@@ -97,6 +97,10 @@ v17 (42 pairs, `pairs_v17.tsv`, seed 20270104, offset 37, `pairs_v16.tsv` added 
 macro`; split 1-21, 22-42): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`
 (`queue_v17.sh`). The same command with v16's seed, offset and exclusions reproduces `pairs_v16.tsv` byte for byte.
 
+v18 (32 pairs, `pairs_v18.tsv`, seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`, `--dedup-by
+macro`; split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a (`queue_v18.sh`). The same command with
+v17's seed, offset and exclusions reproduces `pairs_v17.tsv` byte for byte.
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reran locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`): `stage1_v9b.jsonl`, `stage2_v9b.jsonl`,
 `select_v9b.tsv`, `select_v9b_r7.tsv`.

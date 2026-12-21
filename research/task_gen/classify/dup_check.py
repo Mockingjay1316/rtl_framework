@@ -7,15 +7,17 @@ same 14 RTL files but for the top module's name, and ttsky26b's 8_bit_cpu (IsaiS
 outside test/), with every tt_um_* name replaced by one placeholder, and reports each closure task whose workspace/src
 holds at least half of them. Designs built from one template (the VGA playground's hvsync_generator.v and palette.v)
 share a file or two; a repeat shares all or nearly all, and a task that holds every one of them is reported as COPY.
-Line endings and trailing whitespace are ignored: ttsky26b's theandelope_checkers is ttsky26c's urish_rings
-(closure-urish_rings) but for the top's name and CRLF line endings in hvsync_generator.v.
+Comments and whitespace are ignored: ttsky26b's theandelope_checkers is ttsky26c's urish_rings (closure-urish_rings)
+but for the top's name and CRLF line endings in hvsync_generator.v, and ttsky25a's murmann_group
+(andreamurillomtz/tt09-decimation_filter) is tt09's (closure-bmurmann_decimation_filter) but for its copyright comment.
 usage: dup_check.py [--tasks datasets/sky130-pd] <prepared design dir> [...]
 """
 import argparse, glob, hashlib, os, re, subprocess
 
 
 def norm(b):
-    b = re.sub(rb"[ \t]+\n", b"\n", b.replace(b"\r", b"")).rstrip()
+    b = re.sub(rb"//[^\n]*", b"", re.sub(rb"/\*.*?\*/", b" ", b, flags=re.S))
+    b = re.sub(rb"\s+", b" ", b).strip()
     return hashlib.sha256(re.sub(rb"tt_um_\w+", b"tt_um_X", b)).hexdigest()
 
 

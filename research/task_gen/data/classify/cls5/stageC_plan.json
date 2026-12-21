@@ -528,5 +528,53 @@
   "stage_b_pass": [
    "R4"
   ]
+ },
+ "ttsky26c__tt_um_vaishnavipatil5_configurable_cam": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "786.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.917206669909258,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26e__tt_um_joeycastillo_lcd": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "881.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.463710749590411,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_rvce_2ff_sync": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "386.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.503102573841213,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
  }
 }
