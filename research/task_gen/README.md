@@ -301,6 +301,12 @@ but fail signoff; 150 of those (no unclocked registers, not duplicates) ran stag
 built from cell instances) cannot be simulated as the reference, 5 have no clean control (every recipe passes), 2
 are noise (a density perturbation passes) and 2 are duplicates. Per design: `data/classify/cls3/README.md`.
 
+### Classification round 4 (running, `data/classify/cls4/`)
+
+The next 240 of round 3's shuffled candidate list, after dropping designs whose repo was prepared already (84 of
+the 461 left); all 240 prepared. Stage A runs locally (160 designs on two floating slots, 80 on CPUs 4-7), with
+stages B and C following as in round 3.
+
 **Gate-level screen (`classify/gl_screen.py`).** Three designs reached validation with an oracle netlist that fails
 the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny_cpu); stage C does not simulate.
 `gl_screen.py` runs the grader's own check (`latency.check_gl`, L = 0, 4,000 cycles) on a finished flow's netlist
