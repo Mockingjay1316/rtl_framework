@@ -33,7 +33,18 @@ slot, with a 60-minute cap for the large designs.
 
 ## Tasks
 
-None yet.
+`adapter/build_batch10.sh`. TT's metrics mark a clean-part design as passing; for the clean-part tasks below,
+LibreLane 3.0.17's default flow at the TT clock does not pass.
+
+| task | part | clock | oracle | passing recipes | failure |
+|---|---|---|---|---|---|
+| closure-crispy_vga | clean | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (16 nets) |
+
+## Not added
+
+| design | why |
+|---|---|
+| tt08 dpmunit | no clean control: every recipe passes, SD4 included |
 
 ## Files
 

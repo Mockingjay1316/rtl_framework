@@ -699,7 +699,11 @@ v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`.
 | v15b (local) | 17 | 17 | 16 | 0 (the one pair without an oracle stops in R4's post-GPL repair) | 16, all validate |
 
 **Seventeenth round (v16, 40 pairs)**: seed 20270103, offset 36, `--dedup-by macro`; two local chunks
-(`queue_v16.sh`): v16a on 16-19 after v15b, v16b on 0-3 after v15a; running.
+(`queue_v16.sh`): v16a on 16-19 after v15b, v16b on 0-3 after v15a. v16b is running.
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v16a (local) | 20 | 20 | 15 | 0 (no hold-only case: of the 5 without an oracle, 4 miss setup or hold by 3.3-13.1 ns, beyond `r7_cands.py`'s 0.3 ns, and in 1 R4's post-GPL repair stops with an error) | 15, all validate |
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

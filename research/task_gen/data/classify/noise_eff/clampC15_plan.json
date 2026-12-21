@@ -1,0 +1,18 @@
+{
+ "ttsky26c__tt_um_costinemanuelv_gps_daily_trigger": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1255.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.721394298049815,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 71
+ }
+}

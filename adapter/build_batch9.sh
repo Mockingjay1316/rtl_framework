@@ -121,6 +121,15 @@ t_median_mad() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_Median_
   --oracle-note "$FOUND R5 and D4R4 pass. D4R1 leaves 15 slew violations and SD4 64, and the density perturbations 104-117. R1, R3, R4, R6 and R7 stop at the 7 GiB memory cap in post-GPL repair (OpenROAD's repair_design), so they are not controls." \
   --oracle-flow-sec 88.0; }
 
+# costinemanuelv_gps_daily_trigger (ttsky26c, costinemanuelv/ttsky-verilog-gps_daily_trigger), 20 ns (stage-B overflow
+# cls5B2): only R4 and R7 pass; the design fills 70.1% of the core, so its density perturbations are clamped (noise_eff/clampC15)
+t_gps_daily_trigger() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_costinemanuelv_gps_daily_trigger --oracle R4 --controls D4R4 R3 R6 SD4 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (99 pins, by up to 0.28 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. D4R4 leaves 6 slew violations, R3 (R7 plus heuristic diodes) 28, R6 32, SD4 50, D4R1 64 and R1 80; R5 stops with an error in post-CTS timing repair. $(clamp 70.1 60 71 99 72-75 "127-158")" \
+  --oracle-flow-sec 90.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -132,5 +141,5 @@ t_median_mad() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_Median_
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
 # Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger"
 for t in ${@:-$TASKS}; do "t_$t"; done

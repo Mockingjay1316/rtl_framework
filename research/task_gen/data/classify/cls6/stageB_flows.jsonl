@@ -22,3 +22,4 @@
 {"job": "tt09__tt_um_anislam__orig__P20__R1", "exit": 0, "wall_s": 56.7, "setup": 7.711145717997349, "hold": 0.110017498225586, "setup_vio": 0, "hold_vio": 0, "slew": 0, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": true}
 {"job": "tt09__tt_um_anislam__orig__P20__R4", "exit": 0, "wall_s": 49.1, "setup": 4.4770179941622255, "hold": 0.12668499940991645, "setup_vio": 0, "hold_vio": 0, "slew": 0, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": true}
 {"job": "tt09__tt_um_anislam__orig__P20__D4R4", "exit": 0, "wall_s": 49.6, "setup": 8.87351905958778, "hold": 0.11608347944793937, "setup_vio": 0, "hold_vio": 0, "slew": 0, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": true}
+{"job": "tt09__tt_um_urish_sic1__orig__P20__R1", "exit": 0, "wall_s": 429.5, "setup": -0.42003202105338183, "hold": 0.11561041340376736, "setup_vio": 3, "hold_vio": 0, "slew": 3586, "cap": 16, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}

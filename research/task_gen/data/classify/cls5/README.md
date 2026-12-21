@@ -41,6 +41,7 @@ Stage A is done: all 134 ran a default flow.
 | closure-bfd100_logic | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
 | closure-fibonacci_joaobortolace | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (10 nets) |
 | closure-katomata | 20 ns | R4 | R4 | slew (39 nets); fills 64.6% of the core, t+1..t+4 for the noise test |
+| closure-median_mad | 20 ns | D4R4 | R5, D4R4 | slew (10 nets); R1, R3, R4, R6 and R7 reach the 7 GiB memory cap in post-GPL repair |
 
 ## Not added
 
