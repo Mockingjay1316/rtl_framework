@@ -58,6 +58,7 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v9b/select_v9b.tsv  # chunk v9b (local rerun): 9 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v9b/select_v9b_r7.tsv  # v9b R7 pass: 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v12a/select_v12a.tsv  # chunk v12a: 9 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v11c/select_v11c.tsv  # chunk v11c: 13 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b.tsv  # chunk v8b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b_r7.tsv  # v8b R7 pass: 2 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8c/select_v8c.tsv  # chunk v8c (run on amd64): 10 tasks
