@@ -82,8 +82,36 @@ t_anislam() { g closure --design $P/tt09__tt_um_anislam --oracle R1 --controls S
   --oracle-note "$FOUND R1, R3, R4, R6, R7, D4R1 and D4R4 pass. SD4 leaves 11 slew violations, R5 fixes every one but misses setup by 0.34 ns, and the density perturbations leave 33-66." \
   --oracle-flow-sec 57.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included): dpmunit.
-# Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
+# cdc_test (tt09, FangameEmpire/tt09-CDC-test), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 18 slew violations
+t_cdc_test() { local PB=stageB2; g closure --design $P/tt09__tt_um_cdc_test --name closure-fangameempire_cdc_test --oracle R4 --controls R5 D4R1 SD4 R6 \
+  --passing-recipes "R3, R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 18 nets violate max transition (195 pins, by up to 0.36 ns; weak 1x repair buffers drive 17 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R7 and D4R4 pass. R5 leaves 6 slew violations, SD4 17, D4R1 36, R1 75 and R6 76, and the density perturbations 195-217." \
+  --oracle-flow-sec 74.0; }
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam"
+# chip4lyfe (tt09, bluemeaniez/tt09-chip4lyfe), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 1 slew violation. SD4 and R1 fail, everything else passes
+t_chip4lyfe() { local PB=stageB2; g closure --design $P/tt09__tt_um_chip4lyfe --oracle R6 --controls SD4 R1 \
+  --passing-recipes "R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by 0.10 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R6, R7, D4R1 and D4R4 pass. R1 leaves 7 slew violations and SD4 22, and the density perturbations 11 each." \
+  --oracle-flow-sec 59.0; }
+
+# delta_liafn (tt09, katrogacheva/tt09-LIAFN-chip-design), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 1 slew violation. DELAY 4 synthesis alone passes
+t_delta_liafn() { local PB=stageB2; g closure --design $P/tt09__tt_um_delta_liafn --name closure-katrogacheva_delta_liafn --oracle SD4 --controls R1 R6 \
+  --passing-recipes "SD4, R3, R4, R5, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (10 pins, by 0.08 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7")" \
+  --oracle-note "$FOUND SD4, R3, R4, R5 and R7 pass. R6 leaves 11 slew violations and R1 22, and the density perturbations 10 each; D4R1 and D4R4 stop at the 7 GiB memory cap in post-GPL repair, so they are not controls." \
+  --oracle-flow-sec 68.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist.
+# Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
+# Not added (noise: n+2 and n-1 pass): flyingfish800.
+
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn"
 for t in ${@:-$TASKS}; do "t_$t"; done

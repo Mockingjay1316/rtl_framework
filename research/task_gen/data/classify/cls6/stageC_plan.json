@@ -139,5 +139,427 @@
    "R1",
    "R4"
   ]
+ },
+ "tt09__tt_um_chip4lyfe": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "396.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.258978179565034,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_delta_liafn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "392.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.564680540532079,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "tt09__tt_um_flyingfish800": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "343.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.36502835121107,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_idann": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "738.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.269845708971236,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_kailinsley": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1015.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.097521771196573,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_lif1": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "394.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 13.607331646608452,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_lif_tk": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "727.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.694657351303108,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_lrc_stevej": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "346.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.73830921244218,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_murmann_group": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "779.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.973545493998745,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_nomuwill": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1209.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.885359810524893,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "tt09__tt_um_rejunity_e2m0_x_i8_matmul": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "2715.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 4.31936276749298,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "tt09__tt_um_senolgulgonul": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "291.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.94980848097172,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_systolicLif": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "540.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.809882739351046,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_tobimckellar_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "472.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.069076635255866,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_tommythorn_workshop": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "849.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.16489299281608,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_two_lif_stdp": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "745.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.652683037201688,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_uart_mvm_sys": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1050.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 11.01892741572602,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_MAC_Accelerator_OnSachinSharma": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "390.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.928503966660446,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_atomNPU": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "394.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.395866572949037,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_favoritohjs_scroller": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "841.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.629954772843366,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_jonathan_thing_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 4.54326278346909,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_kishorenetheti_tt16_mips": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "835.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.342066384899456,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_mac_spst_tiny": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "697.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.0973412489276635,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_markgarnold_pdp8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "659.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.274604569078578,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_marxkar_jtag": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "382.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.122489688525812,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_minirisc": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "337.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.804152545091988,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_murmann_group": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "779.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.973545493998745,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_myprocessor": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "444.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.561534834525139,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_sc_bipolar_qif_neuron": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "422.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 12.730188818965807,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky25a__tt_um_snn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1165.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.263136297976763,
+  "stage_b_pass": [
+   "R4"
+  ]
  }
 }

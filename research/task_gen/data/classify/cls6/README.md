@@ -51,13 +51,15 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-alf19185_alu | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (5 nets); one control (SD4) |
 | closure-andrewsmith_alif | clean | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (14 nets); tt09's tt_um_alif, named after its repo's owner |
 | closure-anislam | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (6 nets); R5 fixes the slew but misses setup |
+| closure-fangameempire_cdc_test | clean | 20 ns | R4 | R3, R4, R7, D4R4 | slew (18 nets) |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
+| tt09 flyingfish800 | noise: n+2 and n-1 pass |
 
 ## Files
 

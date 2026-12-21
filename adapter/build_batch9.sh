@@ -166,6 +166,36 @@ t_yphoenixs_morse() { g closure --design $P/ttsky25b__tt_um_morse --name closure
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R1 pass. D4R4 leaves 6 slew violations, R6 19, SD4 49 and R1 66, and the density perturbations 44-73." \
   --oracle-flow-sec 103.0; }
 
+# SollysLe_mac_8bits (ttsky26b, sollys2/tt-mac-8bit), 20 ns: only R4 passes; the design fills 70.3% of the core, so its
+# density perturbations are clamped (noise_eff/clampC17), and the DELAY recipes fail detailed placement
+t_sollysle_mac_8bits() { g closure --design $P/ttsky26b__tt_um_SollysLe_mac_8bits --oracle R4 --controls R7 R6 R1 R3 \
+  --passing-recipes "R4" --cls tool-limited \
+  --fail-note "the flow finishes but 28 nets violate max transition (291 pins, by up to 0.38 ns; weak 1x repair buffers drive all 28)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4")" \
+  --oracle-note "$FOUND Only R4 passes, with 0.31 ns of setup slack. R7 leaves 3 slew violations, R6 13, R1 26 and R3 (R7 plus heuristic diodes) 102; D4R1, D4R4 and R5 stop with detailed placement errors (DPL-0036) and SD4 reaches the 30-minute cap in detailed routing, so they are not controls. $(clamp 70.3 60 71 291 72-75 "238-264")" \
+  --oracle-flow-sec 184.0; }
+
+# basic8 (ttsky26b, SalihOmerOngun/tt-basic-processor-project), 20 ns: the default meets setup by only 1.07 ns and leaves
+# slew violations; the recipes that leave out 1x buffers fix most of the slew but miss setup, and only D4R4 fixes both
+t_basic8() { g closure --design $P/ttsky26b__tt_um_basic8 --name closure-salihomerongun_basic8 --oracle D4R4 --controls R4 R7 R6 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 27 nets violate max transition (232 pins, by up to 0.38 ns; weak 1x repair buffers drive 20 of them, logic cells 7), and setup is met by only 1.07 ns" \
+  --origin-note 'This comes from the fifth classification round (`research/task_gen/README.md` §1, "Classification round 5"): the starting config meets setup by only 1.07 ns and leaves slew violations, four density perturbations fail too, the library recipes that leave out 1x buffers on AREA 0 synthesis miss setup, and only D4R4 fixes both, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R4 and R7 leave 5 slew violations each and miss setup by 1.02 and 0.98 ns, R3 (R7 plus heuristic diodes) leaves 176 (-0.91 ns) and R5 44 (-1.09 ns); R6, SD4, D4R1 and R1 meet setup but leave 26, 51, 96 and 126 slew violations; the density perturbations leave 203-227." \
+  --oracle-flow-sec 142.0; }
+
+# bn_lif_evan (ttsky26b, EvanGibsonSmith/ttsky-verilog-egs), 20 ns: the default meets setup by only 0.50 ns and leaves
+# slew violations; the recipes that leave out 1x buffers fix the slew but miss setup, and only DELAY 4 synthesis with
+# repair fixes both
+t_bn_lif_evan() { g closure --design $P/ttsky26b__tt_um_bn_lif_evan --name closure-evangibsonsmith_bn_lif --oracle D4R1 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (118 pins, by up to 0.34 ns; weak 1x repair buffers drive all 11), and setup is met by only 0.50 ns" \
+  --origin-note 'This comes from the fifth classification round (`research/task_gen/README.md` §1, "Classification round 5"): the starting config meets setup by only 0.50 ns and leaves slew violations, four density perturbations fail too, the library recipes that leave out 1x buffers on AREA 0 synthesis fix the slew but miss setup, and only the two with DELAY 4 synthesis and repair fix both, so the' \
+  --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. R4, R5 and R7 fix every slew violation but miss setup by 0.25-0.27 ns, and R3 (R7 plus heuristic diodes) leaves 40 (-0.25 ns); R6, R1 and SD4 meet setup but leave 8, 40 and 52 slew violations, and the density perturbations 143-162." \
+  --oracle-flow-sec 92.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -177,5 +207,5 @@ t_yphoenixs_morse() { g closure --design $P/ttsky25b__tt_um_morse --name closure
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
 # Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer, uart (ttsky25a).
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad gps_daily_trigger gina_env_monitor lukasdragoste_vga_patterns markr_transientshaper yphoenixs_morse sollysle_mac_8bits basic8 bn_lif_evan"
 for t in ${@:-$TASKS}; do "t_$t"; done

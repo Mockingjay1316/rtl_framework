@@ -1,0 +1,18 @@
+{
+ "ttsky26b__tt_um_SollysLe_mac_8bits": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1247.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.706469902574596,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 71
+ }
+}
