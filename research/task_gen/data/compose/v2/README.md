@@ -76,6 +76,9 @@ v11 (51 pairs, `pairs_v11.tsv`, seed 20261229, offset 31, `pairs_v10.tsv` added 
 v12 (42 pairs, `pairs_v12.tsv`, seed 20261230, offset 32, `pairs_v11.tsv` added to `--exclude-pairs`; split 1-14,
 15-28, 29-42): v12a on 4-7, v12b on floating cores after the local v9b rerun, v12c on 0-3 after v11b (`queue_v12.sh`).
 
+v13 (45 pairs, `pairs_v13.tsv`, seed 20261231, offset 33, `pairs_v12.tsv` added to `--exclude-pairs`; split 1-23,
+24-45): v13a on 8-11 and v13b on 12-15, once round 3's stage B is done there (`queue_v13.sh`).
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reruns locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`).
 

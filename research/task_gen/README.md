@@ -619,6 +619,8 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 
 **Thirteenth round (v12, 42 pairs)**: seed 20261230, offset 32; three local chunks (`queue_v12.sh`); running.
 
+**Fourteenth round (v13, 45 pairs)**: seed 20261231, offset 33; two local chunks (`queue_v13.sh`); running.
+
 **Gaps.**
 
 - The reference SDC cuts all cross-domain paths (`set_clock_groups -asynchronous`). An expert would also bound
