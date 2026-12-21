@@ -1,0 +1,2 @@
+{"job": "ttsky26d__tt_um_jfcolmenarest_jfct__orig__P20__R1", "exit": 0, "wall_s": 545.7, "setup": 3.2155843342641814, "hold": 0.11916912238754801, "setup_vio": 0, "hold_vio": 0, "slew": 683, "cap": 2, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26d__tt_um_jfcolmenarest_jfct__orig__P20__D4R4", "exit": 1, "wall_s": 108.6, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls3B6/flows/work/ttsky26d__tt_um_jfcol"}

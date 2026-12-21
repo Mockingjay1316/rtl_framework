@@ -1294,5 +1294,79 @@
   "tiles": "1x1",
   "default": "fail:slew",
   "default_setup": 10.034829251579763
+ },
+ "ttsky26d__tt_um_surchechil_synth": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "404.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.6376895858523834
+ },
+ "ttsky26d__tt_um_vga_diiegofp": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "596.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.077293840182724
+ },
+ "ttsky26e__tt_um_mnist8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1130.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.24353497685573505
+ },
+ "ttsky26e__tt_um_priyaasuti_sea": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1265.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.717666391072297
+ },
+ "ttsky26e__tt_um_sul_tan1_nanogpu": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "3037.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 54.18979196529354
+ },
+ "ttsky26e__tt_um_systolic_mm": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2698.0",
+  "tiles": "1x2",
+  "default": "fail:slew,cap",
+  "default_setup": 20.921860391893194
  }
 }
