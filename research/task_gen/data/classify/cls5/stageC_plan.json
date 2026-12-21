@@ -343,5 +343,81 @@
   "stage_b_pass": [
    "R4"
   ]
+ },
+ "ttsky26b__tt_um_SollysLe_mac_8bits": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1247.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.706469902574596,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_basic8": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1476.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 1.0738343851401528,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26b__tt_um_bn_lif_evan": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "837.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 0.49978866904128577,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26b__tt_um_snn_afib_detector": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1184.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.945059834916493,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_vedam_dual_port_ram": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "987.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.690504450939743,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }

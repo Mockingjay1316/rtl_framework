@@ -110,5 +110,34 @@
    "R1",
    "R4"
   ]
+ },
+ "tt09__tt_um_cdc_test": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "941.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.920123003832823,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_cellular_alchemist": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "723.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.265732221526359,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
  }
 }

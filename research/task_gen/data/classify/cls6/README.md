@@ -29,6 +29,13 @@ dangling editor lock link (`src/.#project.v` in ttsky25a's brent_kung); the link
 `cls6c` again. Stages B and C (`cls6B_loop.sh`, `cls6C_loop.sh`) follow as in rounds 4 and 5, each on one floating
 slot, with a 60-minute cap for the large designs.
 
+**Overflow.** The stage-B loop reads new stage-A results only between its flow runs, and its first run (11 designs)
+was still going when `cls6c` finished. `cls6B2_split.sh` then ran `round2.py stageb` on `cls6B` and moved the 77
+designs it added, none of them started, to the twin `cls6B2` (CPUs 16-19 and one floating slot); `../cls4/overflow.sh`
+moved half of those (38) to `cls6B3` on two floating slots. `overflow.sh` runs its flows with a 30-minute cap and
+`cls6B3` holds 4 large designs, so that run was stopped a minute in, its 4 started jobs were cleared, and
+`cls6B3_run.sh` runs `cls6B3` with the 60-minute cap.
+
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
 ## Tasks
@@ -42,6 +49,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-yuri_panchul_sea_battle | clean | 20 ns | D4R4 | R3, R5, D4R4 | slew (20 nets), setup met by only 0.37 ns; R4 and R7 fix the slew but miss setup |
 | closure-adder_accumulator_sathworld | clean | 20 ns | D4R1 | R5, D4R1, D4R4 | slew (2 nets) |
 | closure-alf19185_alu | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (5 nets); one control (SD4) |
+| closure-andrewsmith_alif | clean | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (14 nets); tt09's tt_um_alif, named after its repo's owner |
+| closure-anislam | clean | 20 ns | R1 | every recipe but SD4 and R5 | slew (6 nets); R5 fixes the slew but misses setup |
 
 ## Not added
 
@@ -57,6 +66,6 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | `draw.json`, `set.txt` | the draw: design, TT failure flags, cells, tiles, part; and the prep arguments |
 | `prep.log` | `prep_tt_projects.py`'s output |
 | `stageA_plan_g.json`, `stageA_plan_c.json` | stage A's plans (large, clean) |
-| `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh` | the drivers |
+| `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh`, `cls6B2_split.sh`, `cls6B3_run.sh` | the drivers |
 | `cls6_snapshot.sh` | copies the flow records and plans here before each commit |
 | `stage*_flows.jsonl`, `stage*_plan.json` | the flow records and plans of stages A, B and C |

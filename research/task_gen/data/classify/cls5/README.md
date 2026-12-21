@@ -45,6 +45,8 @@ Stage A is done: all 134 ran a default flow.
 | closure-costinemanuelv_gps_daily_trigger | 20 ns | R4 | R4, R7 | slew (9 nets); fills 70.1% of the core, t+1..t+4 for the noise test |
 | closure-gina_env_monitor | 20 ns | R7 | R7, D4R4 | slew (26 nets) and capacitance (1 pin); fills 70.9% of the core, t+1..t+4 for the noise test |
 | closure-lukasdragoste_vga_patterns | 20 ns | D4R4 | D4R4 | setup on input-to-output paths (-0.73 ns) and slew (6 nets) |
+| closure-markr_transientshaper | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (3 nets) |
+| closure-yphoenixs_morse | 20 ns | R4 | R3, R4, R5, R7, D4R1 | slew (9 nets); ttsky25b's tt_um_morse, named after its repo |
 
 ## Not added
 
