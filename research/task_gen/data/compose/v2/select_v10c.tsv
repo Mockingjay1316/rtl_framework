@@ -1,0 +1,15 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_bartu_kripto_rsa_simple	VALID	oracle_R4	162.7	2.221	False	setup -0.0578 hold -2.5591 slew 0	ttsky26b__tt_um_bartu_kripto	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_cejmu_Richard28277	VALID	oracle_R4	179.8	4.5871	True	setup 6.6648 hold -0.2904 slew 0	tt08__tt_um_cejmu	ttsky25a__tt_um_Richard28277	83.33	20.0
+cx_cfib_demo_ultrasage_da	VALID	oracle_R4	144.6	6.4436	True	setup 3.7907 hold -0.1225 slew 0	ttcad25a__tt_um_cfib_demo	ttsky26b__tt_um_ultrasage_danz	20.0	20.0
+cx_chiuhanhui_b_javibajocero	VALID	oracle_R4	143.6	4.3145	True	setup 1.3974 hold -2.9876 slew 0	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky25a__tt_um_javibajocero_top	20.0	20.0
+cx_factory_test_MichaelBell	no-oracle		166.5	4.3096	True	setup -0.8737 hold -3.9385 slew 0	ttsky26b__tt_um_factory_test	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_ieee_pwd_chickenwhisp	no-oracle		90.6	1.9589	True	setup -0.7196 hold -0.5952 slew 0	ttsky26b__tt_um_ieee_pwd	ttsky26d__tt_um_chickenwhisperer_bb5	20.0	20.0
+cx_lfsr_stevej_olaf8	no-oracle		123.5	-0.387	True	setup -9.2814 hold -3.2902 slew 0	tt09__tt_um_lfsr_stevej	ttsky26c__tt_um_olaf8	20.0	20.0
+cx_poket_animal_tc503_countd	VALID	oracle_R4	150.0	5.7774	True	setup 3.8137 hold -4.4829 slew 0	ttsky26c__tt_um_poket_animal	ttsky25a__tt_um_tc503_countdown_timer	20.0	20.0
+cx_rongbin99_ha_htfab_checke	VALID	oracle_R4	153.5	5.0198	True	setup -3.5385 hold -0.9421 slew 0	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	ttcad25a__tt_um_htfab_checkers	20.0	20.0
+cx_rowles_fedmo_rvce_uart_cr	VALID	oracle_R4	188.0	8.2848	True	setup 4.8857 hold -2.8141 slew 0	ttsky26c__tt_um_rowles_fedmodel	ttsky26e__tt_um_rvce_uart_crc_cmd	20.0	20.0
+cx_rte_sine_syn_so_reire_log	no-oracle		178.4	8.797	True	setup 5.9813 hold -1.9048 slew 0	ttcad25a__tt_um_rte_sine_synth	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_rtfce_tmkong_rgb_m	VALID	oracle_R4	148.0	6.979	True	setup 2.9781 hold -3.1193 slew 0	ttsky26c__tt_um_rtfce	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_tinymppt_Lukasseirl	VALID	oracle_R4	125.8	9.6131	True	setup 6.8416 hold -3.1331 slew 0	ttsky26e__tt_um_tinymppt	ttsky25b__tt_um_Lukasseirl	20.0	1000000.0
+cx_z2a_rgb_mixe_Electom_cla	VALID	oracle_R4	116.2	6.4473	True	setup 5.0388 hold -0.1427 slew 0	ttsky25b__tt_um_z2a_rgb_mixer	tt08__tt_um_Electom_cla_4bits	20.0	20.0

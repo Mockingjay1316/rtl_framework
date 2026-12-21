@@ -1,0 +1,18 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_lfsr_stevej	no-oracle		83.5	-0.4473	False	setup -0.7379 hold -0.8508 slew 0	ttsky25a__tt_um_8bitalu	tt09__tt_um_lfsr_stevej	20.0	20.0
+cx_Electom_cla_javibajocero	VALID	oracle_R4	103.4	7.9062	True	setup 1.1781 hold -3.2864 slew 0	tt08__tt_um_Electom_cla_4bits	ttsky25a__tt_um_javibajocero_top	20.0	20.0
+cx_bennett_mill_Richard28277	VALID	oracle_R4	71.2	5.0951	True	setup 0.6295 hold -0.3502 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	tt08__tt_um_Richard28277	20.0	20.0
+cx_crissag53_cp_tmkong_rgb_m	VALID	oracle_R4	76.8	8.4468	True	setup 5.8337 hold -2.8535 slew 0	ttsky26d__tt_um_crissag53_cpu4	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_factory_test_siameee_alu	no-oracle		108.4	-0.9178	False	setup -13.5085 hold -3.2587 slew 3	ttsky26b__tt_um_factory_test	ttsky26d__tt_um_siameee_alu	20.0	20.0
+cx_haydenevans_rebeccargb_h	VALID	oracle_R4	141.9	0.8566	False	setup -7.4493 hold -4.0262 slew 12	ttsky26c__tt_um_haydenevans_top	ttsky26c__tt_um_rebeccargb_hardware_utf8	20.0	20.0
+cx_htfab_checke_jeffadickson	no-oracle		128.1	4.3487	False	setup 1.83 hold -1.9212 slew 7	ttcad25a__tt_um_htfab_checkers	ttsky26d__tt_um_jeffadickson_tinytmr	20.0	25.0
+cx_jadonk_boris_digit_serial	no-oracle		100.7	None	False	setup None hold None slew None	ttsky26d__tt_um_jadonk_boris_minsky	ttsky26b__tt_um_digit_serial_divider	40.0	20.0
+cx_jonathanbyte_chickenwhisp	VALID	oracle_R4	71.6	2.1272	True	setup -0.8275 hold -1.8497 slew 0	ttsky26b__tt_um_jonathanbytes_alu8_serial	ttsky26d__tt_um_chickenwhisperer_bb5	20.0	20.0
+cx_lif_sfiguerr_tinymppt	VALID	oracle_R4	59.4	9.0794	True	setup 5.4786 hold -2.115 slew 0	tt09__tt_um_lif_sfiguerr	ttsky26e__tt_um_tinymppt	20.0	20.0
+cx_nityashah181_MichaelBell	VALID	oracle_R4	104.0	1.3299	False	setup -0.7806 hold -2.9868 slew 7	ttsky26e__tt_um_nityashah1811_snn_mnist	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_olaf8_alu_7bits	no-oracle		85.0	-0.1698	False	setup -2.0288 hold -0.6473 slew 7	ttsky26c__tt_um_olaf8	ttsky26b__tt_um_alu_7bits	20.0	20.0
+cx_rebeccargb_s_rohan_j_r_ad	VALID	oracle_R4	87.7	1.9954	False	setup -0.6342 hold -1.6159 slew 0	ttsky25a__tt_um_rebeccargb_styler	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
+cx_rongbin99_ha_mcap_rx_uart	VALID	oracle_R4	102.4	9.6165	True	setup 3.0132 hold -2.5772 slew 0	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_rte_sine_syn_sar_fms	no-oracle		66.1	9.2017	True	setup 6.7921 hold -0.8533 slew 0	ttcad25a__tt_um_rte_sine_synth	ttsky26a__tt_um_sar_fms	20.0	20.0
+cx_smunigan_ipv_poket_animal	VALID	oracle_R4	94.3	1.5346	False	setup -1.4122 hold -1.6964 slew 0	ttsky26c__tt_um_smunigan_ipv4_filter	ttsky26c__tt_um_poket_animal	20.0	20.0
+cx_tc503_countd_willwhang	VALID	oracle_R4	75.2	7.6299	True	setup 4.5005 hold -3.3577 slew 0	ttsky25a__tt_um_tc503_countdown_timer	ttsky25b__tt_um_willwhang	20.0	20.0
