@@ -25,6 +25,11 @@ Stage A is done: all 134 ran a default flow.
 The stage-B loop reads new stage-A results only between its flow runs; when one run that had lasted from 06:25 to
 10:02 ended, it added the last 39 stage-B designs, and half of them (19) moved to `cls5B4` on a floating slot
 (`../cls4/overflow.sh`). Stage B is done (`CLS5B_DONE`, and every twin's log ends `<name>_DONE`).
+Stage C is done: the 37 designs with a passing stage-B recipe ran its ten recipes (370 runs). `cls5C_loop3.sh`'s
+twin test (`ls -d cls5B[0-9]*`) also matched the twins' log files (`cls5B2.log`, ...), whose `<name>_DONE` line never
+comes, so the loop could not stop by itself; it was stopped by hand at 16:00 on 2026-12-21, after its stage-C step had
+read all 85 stage-B designs and added none for an hour, and `CLS5C_DONE` was written to its log then. Every one of
+the 37 is a task (`adapter/build_batch9.sh`) or is listed under "Not added".
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
@@ -59,6 +64,7 @@ The stage-B loop reads new stage-A results only between its flow runs; when one 
 | closure-ericpearson_pump_out | 20 ns | R6 | R6, D4R4 | slew (29 nets), setup met by only 1.32 ns; fills 63.3% of the core, t+1..t+4 for the noise test |
 | closure-aveliz_vendingmachine | 20 ns | R4 | R3, R4, R5, R7 | slew (2 nets); D4R1 and D4R4 reach the 7 GiB memory cap |
 | closure-bastian_pwmgen | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (1 net); controls R1 and R6 |
+| closure-richardvarens_maze | 20 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (10 nets) |
 
 ## Not added
 

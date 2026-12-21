@@ -250,8 +250,27 @@ t_gcd_stephan() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_gcd_st
   --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 7 slew violations, R6 24 and R1 34, and the density perturbations 75-96." \
   --oracle-flow-sec 75.0; }
 
+# huffman_coder (ttcad25a, MarvinBrth/tt10-huffman-coder), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 3 slew violations. Every recipe but SD4 passes, so R1 is the oracle and SD4 the one
+# control
+t_huffman_coder() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_huffman_coder --name closure-marvinbrth_huffman_coder --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.15 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 10 slew violations and the density perturbations 33-44." \
+  --oracle-flow-sec 66.0; }
+
+# kentrane_tinyspectrum (ttcad25a, kentrane/tt-tiny_spectrum), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 3 slew violations
+t_kentrane_tinyspectrum() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_kentrane_tinyspectrum --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.12 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R1 pass. SD4 and R6 leave 18 slew violations each and R1 36, and the density perturbations 22-44; D4R4 stops at the 7 GiB memory cap in post-GPL repair, so it is not a control." \
+  --oracle-flow-sec 84.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
-# marxkar_jtag.
+# marxkar_jtag, mattvenn_rgb_mixer.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
 # Not added: ttsky25a's murmann_group (andreamurillomtz/tt09-decimation_filter) is tt09's (closure-bmurmann_decimation_filter)
 # but for its copyright comment.
@@ -268,5 +287,5 @@ t_gcd_stephan() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_gcd_st
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum"
 for t in ${@:-$TASKS}; do "t_$t"; done

@@ -35,6 +35,15 @@ designs it added, none of them started, to the twin `cls6B2` (CPUs 16-19 and one
 moved half of those (38) to `cls6B3` on two floating slots. `overflow.sh` runs its flows with a 30-minute cap and
 `cls6B3` holds 4 large designs, so that run was stopped a minute in, its 4 started jobs were cleared, and
 `cls6B3_run.sh` runs `cls6B3` with the 60-minute cap.
+When floating slots and concurrent task validations took the load to 47-62 (20 cores), the
+unstarted jobs of `cls6B2` (14) and `cls6B3` (84) were taken out of their queues; `cls6B2_pin.sh` then reran `cls6B2`
+on CPUs 16-19 only, and `r6_more.sh`, once the 15-minute load was below 32, moved half of stage C's unstarted
+designs (11) to `cls6C2` on one floating slot and later reran `cls6B3` on one floating slot (`pipe_search.py` rebuilds
+a queue from the plan and skips jobs with results). `overflow60.sh` is `../cls4/overflow.sh` with a 60-minute cap.
+Once `cls6g` was done, `r6_c3.sh` moved half of stage C's unstarted designs to `cls6C3` on CPUs 4-7 and 8-11; there
+were only 2 then, and when they were done half of the designs then unstarted (10) moved to `cls6C4` on the same CPUs. `cls6C_loop.sh`'s twin
+test also matches files such as `cls6B2.log`, so it would never stop; `swapC6.sh` replaces it, between two of its
+iterations, with `cls6C_loop2.sh`, whose test skips them.
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
@@ -61,12 +70,16 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-favoritohjs_scroller | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
 | closure-nomuwill | clean | 20 ns | R4 | R3, R4, R7 | slew (23 nets); fills 62.6% of the core, t+1..t+4 for the noise test |
 | closure-jonathan_thing_vga | clean | 20 ns | D4R4 | R5, D4R4 | slew (6 nets) and 1 capacitance violation; R1, R3, R4, R6 and R7 reach the 7 GiB memory cap; fills 68.6% of the core, t+1..t+4 for the noise test |
+| closure-suaislam_systoliclif | clean | 20 ns | R1 | every recipe but SD4 | slew (3 nets); one control (SD4) |
+| closure-mac_spst_tiny | clean | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (10 nets) |
+| closure-tobimckellar_led_driver | clean | 20 ns | SD4 | every recipe but D4R1 | slew (1 net); one control (D4R1) |
+| closure-arfanghani_minirisc | clean | 20 ns | R1 | every recipe but SD4 | slew (2 nets); one control (SD4) |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag, ttcad25a mattvenn_rgb_mixer | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
 | ttcad25a MAC_Accelerator_OnSachinSharma | no failing recipe, and n+2 passes |
@@ -86,6 +99,6 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | `draw.json`, `set.txt` | the draw: design, TT failure flags, cells, tiles, part; and the prep arguments |
 | `prep.log` | `prep_tt_projects.py`'s output |
 | `stageA_plan_g.json`, `stageA_plan_c.json` | stage A's plans (large, clean) |
-| `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh`, `cls6B2_split.sh`, `cls6B3_run.sh` | the drivers |
+| `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh`, `cls6C_loop2.sh`, `swapC6.sh`, `cls6B2_split.sh`, `cls6B3_run.sh`, `cls6B2_pin.sh`, `r6_more.sh`, `r6_c3.sh`, `overflow60.sh` | the drivers |
 | `cls6_snapshot.sh` | copies the flow records and plans here before each commit |
 | `stage*_flows.jsonl`, `stage*_plan.json` | the flow records and plans of stages A, B and C |
