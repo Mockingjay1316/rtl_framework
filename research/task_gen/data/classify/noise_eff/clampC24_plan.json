@@ -1,0 +1,16 @@
+{
+ "ttsky25b__tt_um_attention_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1206.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.353287187282084,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 62
+ }
+}

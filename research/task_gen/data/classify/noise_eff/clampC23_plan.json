@@ -1,0 +1,16 @@
+{
+ "ttsky25b__tt_um_Max00Ker_Traffic_Light": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1166.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.14053936190374,
+  "stage_b_pass": [
+   "R1"
+  ],
+  "gpl_target_pct": 66
+ }
+}

@@ -278,8 +278,47 @@ t_mattvenn_spi_test() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_
   --oracle-note "$FOUND SD4, R3, R4, R5, R7 and D4R4 pass. R6 leaves 8 slew violations, R1 16 and D4R1 18, and the density perturbations 33-44." \
   --oracle-flow-sec 56.0; }
 
+# Max00Ker_Traffic_Light (ttsky25b, Max00Ker/TinyTapeoutV1), 20 ns (stage-B twin cls6B3, stage-C twin cls6C4): TT's metrics
+# mark it clean; LibreLane 3.0.17's default flow leaves 7 slew violations. The design fills 65.9% of the core, so its density
+# perturbations are clamped (noise_eff/clampC23)
+t_traffic_light() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky25b__tt_um_Max00Ker_Traffic_Light --name closure-max00ker_traffic_light --oracle R1 --controls R4 R7 D4R4 SD4 D4R1 \
+  --passing-recipes "R1, R6" --cls tool-limited \
+  --fail-note "the flow finishes but 7 nets violate max transition (77 pins, by up to 0.24 ns; weak 1x repair buffers drive all 7)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R6")" \
+  --oracle-note "$FOUND R1 and R6 pass. R4 and R7 leave 4 slew violations each, D4R4 13, R3 (R7 plus heuristic diodes) 16, D4R1 112 and SD4 125; R5 stops with an error in post-CTS timing repair, so it is not a control. $(clamp 65.9 60 66 77 67-70 "77-118")" \
+  --oracle-flow-sec 80.0; }
+
+# attention_top (ttsky25b, tarik-ibrahimovic/transformer_attention_engine), 20 ns (stage-B twin cls6B3, stage-C twin cls6C4):
+# TT's metrics mark it clean; LibreLane 3.0.17's default flow misses setup and leaves 16 slew violations. Only D4R4 passes.
+# The design fills 61.7% of the core, so its density perturbations are clamped (noise_eff/clampC24)
+t_attention_top() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky25b__tt_um_attention_top --name closure-tarik_attention_engine --oracle D4R4 --controls R4 R7 D4R1 R6 SD4 R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup by 0.35 ns (4 register-to-register endpoints), and 16 nets violate max transition (172 pins, by up to 0.38 ns; weak 1x repair buffers drive 14 of them, a logic cell and a hold delay cell 1 each)" \
+  --origin-note 'This comes from the sixth classification round (`research/task_gen/README.md` §1, "Classification round 6"): the starting config misses setup by 0.35 ns and leaves slew violations, four density perturbations fail too, the library recipes that leave out 1x buffers on AREA 0 synthesis fix the slew but miss setup, and DELAY 4 synthesis with repair (D4R4) fixes both, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R4, R7 and R3 (R7 plus heuristic diodes) fix every slew violation but miss setup by 0.60, 0.42 and 0.40 ns, and R5 misses it by 2.9 ns with 103 left; D4R1 leaves 14 slew violations, R6 22, SD4 55 and R1 77. $(clamp 61.7 60 62 172 63-66 "165-183 and miss setup by 0.31-0.65 ns")" \
+  --oracle-flow-sec 139.0; }
+
+# vga_cbtest (ttcad25a, AniruddhaRanade/TT08_VGA_CBTest), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 23 slew violations
+t_vga_cbtest() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_vga_cbtest --name closure-aniruddharanade_vga_cbtest --oracle R4 --controls SD4 R3 D4R1 R6 R1 \
+  --passing-recipes "R4, R5, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 23 nets violate max transition (244 pins, by up to 0.44 ns; weak 1x repair buffers drive 21 of them, logic cells 2)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7")" \
+  --oracle-note "$FOUND R4, R5 and R7 pass. SD4 leaves 14 slew violations, R3 (R7 plus heuristic diodes) 40, D4R1 44, R6 94 and R1 117, and the density perturbations 244-299; D4R4 stops at the 7 GiB memory cap in post-GPL repair, so it is not a control." \
+  --oracle-flow-sec 142.0; }
+
+# axc1271_tinypong (ttsky25b, AxC1271/TinyPong), 20 ns (stage-B twin cls6B3, stage-C twin cls6C4): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 9 slew violations
+t_tinypong() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky25b__tt_um_axc1271_tinypong --oracle R1 --controls SD4 D4R1 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (98 pins, by up to 0.33 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 and D4R1 passes; D4R1 leaves 3 slew violations and SD4 55, and the density perturbations 98-131." \
+  --oracle-flow-sec 95.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
-# marxkar_jtag, mattvenn_rgb_mixer.
+# marxkar_jtag, mattvenn_rgb_mixer, zedulo_spitest1, b2nch_DreiMann_top.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
 # Not added: ttsky25a's murmann_group (andreamurillomtz/tt09-decimation_filter) is tt09's (closure-bmurmann_decimation_filter)
 # but for its copyright comment.
@@ -299,5 +338,5 @@ t_mattvenn_spi_test() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong"
 for t in ${@:-$TASKS}; do "t_$t"; done

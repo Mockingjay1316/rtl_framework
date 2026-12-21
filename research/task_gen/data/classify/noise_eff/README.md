@@ -45,6 +45,8 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampC20_*` | nomuwill (62.6%; configured 60%, raised to 63%): round 6, before its task was made | t+1..t+4 (64-67%) |
 | `clampC21_*` | jonathan_thing_vga (68.6%; configured 65%, raised to 69%): round 6, before its task was made | t+1..t+4 (70-73%) |
 | `clampC22_*` | sparkypaz_viterbi (59.5%; configured 60%, so n-1 and n-2 are raised to 60% and only n+1 and n+2 change the placement): round 5, before its task was made | t+3, t+4 (63-64%) |
+| `clampC23_*` | Max00Ker_Traffic_Light (65.9%; configured 60%, raised to 66%): round 6, before its task was made | t+1..t+4 (67-70%) |
+| `clampC24_*` | attention_top (61.7%; configured 60%, raised to 62%): round 6, before its task was made | t+1..t+4 (63-66%) |
 | `noise4a_*` | I2C (tt09; 59.5% against a configured 60%, so n-2 and n-1 are raised to 60%): round 4, before its task was made | n+3, n+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 

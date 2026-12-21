@@ -65,6 +65,9 @@ the 37 is a task (`adapter/build_batch9.sh`) or is listed under "Not added".
 | closure-aveliz_vendingmachine | 20 ns | R4 | R3, R4, R5, R7 | slew (2 nets); D4R1 and D4R4 reach the 7 GiB memory cap |
 | closure-bastian_pwmgen | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (1 net); controls R1 and R6 |
 | closure-richardvarens_maze | 20 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (10 nets) |
+| closure-sparkypaz_viterbi | 100 ns | R4 | R4, R7 | slew (14 nets); fills 59.5% of the core, so n-1 and n-2 place as the default; n+1, n+2 and t+3, t+4 fail |
+| closure-vaishnavipatil5_configurable_cam | 20 ns | D4R4 | D4R4 | slew (4 nets) |
+| closure-joeycastillo_lcd | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (7 nets) |
 
 ## Not added
 

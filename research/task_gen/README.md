@@ -347,12 +347,12 @@ collapses whitespace. Rerun over the 215 closure tasks then built (committed or 
 whose RTL another holds.
 
 
-### Classification round 5 (stages done, `data/classify/cls5/`)
+### Classification round 5 (done, `data/classify/cls5/`)
 
 The last 137 designs of the same order (the distinct-repo designs round 4 left), 134 prepared. Stage A ran on CPUs
 8-11 and 12-15 (89 designs) and 4-7 (45), with stages B and C following as in round 4. All three stages are done. Of
-the 85 designs stage B ran, 37 had a passing recipe and went through stage C: 29 became tasks (26 committed, 3
-validating) and 8 were not added. Both are listed in `data/classify/cls5/README.md` and `adapter/build_batch9.sh`.
+the 85 designs stage B ran, 37 had a passing recipe and went through stage C: 29 became tasks and 8 were not
+added. Both are listed in `data/classify/cls5/README.md` and `adapter/build_batch9.sh`.
 
 ### Classification round 6 (running, `data/classify/cls6/`)
 

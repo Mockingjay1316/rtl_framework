@@ -75,12 +75,15 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-tobimckellar_led_driver | clean | 20 ns | SD4 | every recipe but D4R1 | slew (1 net); one control (D4R1) |
 | closure-arfanghani_minirisc | clean | 20 ns | R1 | every recipe but SD4 | slew (2 nets); one control (SD4) |
 | closure-jhern424_two_lif_stdp | clean | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (23 nets) |
+| closure-flummer_ltc | clean | 20 ns | R6 | R4, R6, R7, D4R1, D4R4 | slew (12 nets) |
+| closure-sc_bipolar_qif_neuron | clean | 20 ns | R1 | every recipe but SD4 and D4R1 | slew (2 nets) |
+| closure-marvinbrth_huffman_coder | clean | 20 ns | R1 | every recipe but SD4 | slew (3 nets); one control (SD4) |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag, ttcad25a mattvenn_rgb_mixer | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag, ttcad25a mattvenn_rgb_mixer, ttcad25a zedulo_spitest1, ttsky25b b2nch_DreiMann_top | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
 | ttcad25a MAC_Accelerator_OnSachinSharma | no failing recipe, and n+2 passes |
