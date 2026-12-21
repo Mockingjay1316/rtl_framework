@@ -1,0 +1,250 @@
+{
+ "ttsky26c__tt_um_morse_converter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "852.0",
+  "tiles": "1x1"
+ },
+ "ttsky26c__tt_um_nikita_face_detect": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1477.0",
+  "tiles": "1x1"
+ },
+ "ttsky26c__tt_um_nkanderson_lut_snn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "2505.0",
+  "tiles": "1x2"
+ },
+ "ttsky26c__tt_um_noahzperez29_riscv_core": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "5704.0",
+  "tiles": "3x2"
+ },
+ "ttsky26c__tt_um_sirajmuhammad_bpsk_mod": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "813.0",
+  "tiles": "1x1"
+ },
+ "ttsky26c__tt_um_tamagotchi": {
+  "period": 39.72,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "5337.0",
+  "tiles": "2x2"
+ },
+ "ttsky26d__tt_um_XzT07_VGAPLAY": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "930.0",
+  "tiles": "1x1"
+ },
+ "ttsky26d__tt_um_brago_pomodoro": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "998.0",
+  "tiles": "1x1"
+ },
+ "ttsky26d__tt_um_cnn_accel": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "6246.0",
+  "tiles": "2x2"
+ },
+ "ttsky26d__tt_um_filthyfil_hack": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1164.0",
+  "tiles": "1x1"
+ },
+ "ttsky26d__tt_um_kaursome10_run_nn": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2579.0",
+  "tiles": "1x2"
+ },
+ "ttsky26d__tt_um_mihail_ivan_ov_multiply_accumulate_mac_unit": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1363.0",
+  "tiles": "1x1"
+ },
+ "ttsky26d__tt_um_nikodemetrashvili20_ro_puf": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "2155.0",
+  "tiles": "2x2"
+ },
+ "ttsky26d__tt_um_pcm_bigint": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2634.0",
+  "tiles": "1x2"
+ },
+ "ttsky26d__tt_um_pcm_ternary_mlp": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "3587.0",
+  "tiles": "2x2"
+ },
+ "ttsky26e__tt_um_htfab_presenter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1029.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_kennanlau_aesa_brain_v2": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1969.0",
+  "tiles": "1x2"
+ },
+ "ttsky26e__tt_um_lrama_spatial_sd": {
+  "period": 50,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1275.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_pranavhegdee_sparse_lif": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1293.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_sofiainacio_adpll": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1645.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_space_brain": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1109.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_sphatika11_minitage": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "894.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_vaishnavipatil5_configurable_multiplier_mac": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "980.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_vikaskumart176_fp16_nr_div": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1554.0",
+  "tiles": "1x1"
+ }
+}

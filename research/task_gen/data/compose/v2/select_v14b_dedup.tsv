@@ -1,0 +1,16 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_tc503_countd	no-oracle		171.8	-1.7364	False	setup -1.9528 hold -3.2274 slew 3	ttsky25a__tt_um_8bitalu	ttsky25a__tt_um_tc503_countdown_timer	20.0	20.0
+cx_Electom_cla_nityashah181	no-oracle		160.7	6.4079	True	setup -2.4783 hold -2.5707 slew 0	tt08__tt_um_Electom_cla_4bits	ttsky26e__tt_um_nityashah1811_snn_mnist	20.0	20.0
+cx_alu_7bits_d_monteiro	VALID	oracle_R4	127.7	7.8573	True	setup -3.4655 hold -3.834 slew 0	ttsky26b__tt_um_alu_7bits	ttsky26a__tt_um_d_monteiro	20.0	20.0
+cx_bartu_kripto_lfsr_stevej	VALID	oracle_R4	139.5	4.6021	True	setup 0.084 hold -1.4947 slew 0	ttsky26b__tt_um_bartu_kripto	tt09__tt_um_lfsr_stevej	20.0	20.0
+cx_chiuhanhui_b_willwhang	VALID	oracle_R4	482.1	7.7583	True	setup 2.5968 hold -3.2095 slew 0	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky25b__tt_um_willwhang	20.0	20.0
+cx_crissag53_cp_ross_systoli	VALID	oracle_R4	213.4	5.5678	True	setup 0.337 hold -2.7476 slew 0	ttsky26d__tt_um_crissag53_cpu4	ttsky26b__tt_um_ross_systolic	20.0	20.0
+cx_digit_serial_MichaelBell	no-oracle		193.2	4.0689	True	setup -2.6262 hold -5.1988 slew 0	ttsky26b__tt_um_digit_serial_divider	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_dpmu_factory_test	no-oracle		88.0	2.373	True	setup 2.3673 hold -0.2789 slew 0	ttcad25a__tt_um_dpmu	ttsky26b__tt_um_factory_test	20.0	20.0
+cx_jadonk_boris_rohan_j_r_ad	VALID	oracle_R4	176.1	8.6051	True	setup 1.3715 hold -3.0992 slew 0	ttsky26d__tt_um_jadonk_boris_minsky	ttsky26e__tt_um_rohan_j_r_adaptive_adder	40.0	20.0
+cx_jeffadickson_sar_fms	VALID	oracle_R4	139.3	4.9973	True	setup 3.3064 hold -1.9482 slew 0	ttsky26d__tt_um_jeffadickson_tinytmr	ttsky26a__tt_um_sar_fms	25.0	20.0
+cx_mcap_rx_uart_ultrasage_da	VALID	oracle_R4	117.2	11.5627	True	setup 7.6804 hold -0.0142 slew 0	ttsky26e__tt_um_mcap_rx_uart	ttsky26b__tt_um_ultrasage_danz	69.45	20.0
+cx_rowles_fedmo_rongbin99_ha	VALID	oracle_R4	131.6	8.7576	True	setup 4.719 hold -3.1446 slew 0	ttsky26c__tt_um_rowles_fedmodel	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	20.0	20.0
+cx_rvce_uart_cr_Sumedh350_do	VALID	oracle_R4	218.2	0.6181	False	setup -6.4175 hold -2.7914 slew 3	ttsky26e__tt_um_rvce_uart_crc_cmd	ttsky26e__tt_um_Sumedh350_dot4	20.0	20.0
+cx_so_reire_log_smunigan_ipv	VALID	oracle_R4	121.7	6.8092	True	setup 6.314 hold -2.5618 slew 0	ttsky26d__tt_um_so_reire_logic_lock	ttsky26c__tt_um_smunigan_ipv4_filter	20.0	20.0
+cx_strasti_rtfce	VALID	oracle_R4	163.9	7.8419	True	setup 3.4245 hold -3.1299 slew 0	ttsky26a__tt_um_strasti	ttsky26c__tt_um_rtfce	20.0	20.0

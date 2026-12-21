@@ -28,7 +28,8 @@ v13a), `cls4B4` (the 70 designs that stage A's later flows added to stage B, mov
 slots), `cls4B5` (half of `cls4B4`'s, CPUs 4-7, after `cls4m`), `cls4B6` (CPUs 16-19, after `cls4l2`), `cls4B7` (half
 of `cls4B`'s, two floating slots) and `cls4B8` (half of `cls4B5`'s, one floating slot). `cfeed.sh` adds the stage-B
 designs that gain a passing recipe to stage C while stage C's loop is busy and runs them in `cls4C2` on one more
-floating slot. `round2.py` reads `<dir>2`, `<dir>3`, ... with each stage dir, so no design runs twice. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2` and `cls4m`; the
+floating slot. `round2.py` reads `<dir>2`, `<dir>3`, ... with each stage dir, so no design runs twice. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2`, `cls4m` and `cls4m2` (`stageA_plan_m2.json` is the part
+moved to `cls4m2`; before this commit it left out `cls4m2`'s 24 flows, none of them a task's design); the
 `stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
 
 **Checks before a task is made**, as in round 3: the repo has not given a task already, the density perturbations
@@ -68,6 +69,10 @@ cannot be checked at gate level and is not added.
 | closure-rowantylerr_rc_tdc | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (19 nets) |
 | closure-project_fpu | 40 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (5 nets) |
 | closure-erika24 | 20 ns | D4R4 | D4R4 | slew (26 nets); fixing it costs setup on AREA 0 synthesis |
+| closure-reyhaha999_skykey | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (18 nets) |
+| closure-lstm_wakeword | 20 ns | SD4 | all but R1, R6 | slew (10 nets); an easy one |
+| closure-hdc_classifier | 20 ns | SD4 | all but R1, D4R1 | slew (6 nets); an easy one |
+| closure-manasvibhat_bloom_filter | 20 ns | R7 | R7, D4R4 | slew (31 nets) |
 
 ## Not added
 

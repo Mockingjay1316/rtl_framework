@@ -269,6 +269,51 @@ t_hdc_classifier() { local PB=stageB2 PC=stageC2; g closure --design $P/ttsky26c
   --oracle-note "$FOUND Most recipes pass: SD4, R3, R4, R5 (with 0.36 ns of setup slack), R6, R7 and D4R4. D4R1 leaves 12 slew violations and R1 14, and the density perturbations 37-47, so the task is easy but not noise." \
   --oracle-flow-sec 54.0; }
 
+# manasvibhat_bloom_filter (ttsky26c, RVCE-ECE), 20 ns (overflows cls4B2 and cls4C3): R7 (R4 with post-GRT resizer
+# timing) passes with 1.34 ns of setup slack, and D4R4
+t_bloom_filter() { local PB=stageB2 PC=stageC3; g closure --design $P/ttsky26c__tt_um_manasvibhat_bloom_filter --oracle R7 --controls R4 R3 SD4 D4R1 \
+  --passing-recipes "R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 31 nets violate max transition (332 pins, by up to 0.66 ns; weak 1x repair buffers drive all 31)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R7, D4R4")" \
+  --oracle-note "$FOUND R7 and D4R4 pass. R5 leaves 2 slew violations and R4 6 (R7 adds post-GRT resizer timing to R4), D4R1 28, SD4 33, R3 (R7 plus heuristic diodes) 80, R6 154 and R1 332; the density perturbations leave 299-361." \
+  --oracle-flow-sec 90.0; }
+
+# joram200 (ttsky26c, a Kalman filter accelerator), 20 ns (overflows cls4B2 and cls4C2): the design fills 78% of the
+# core; only R4 passes, and DELAY 4 synthesis does not fit
+t_joram200() { local PB=stageB2 PC=stageC2; g closure --design $P/ttsky26c__tt_um_joram200 --oracle R4 --controls R7 R6 R1 R3 \
+  --passing-recipes "R4" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (115 pins, by up to 0.23 ns; weak 1x repair buffers drive 10 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4")" \
+  --oracle-note "$FOUND Only R4 passes, with 0.43 ns of setup slack. R7 (R4 plus post-GRT resizer timing) leaves 4 slew violations, R6 42, R1 99 and R3 116. DELAY 4 synthesis does not fit: D4R4 exceeds 100% utilization at global placement, and SD4 and D4R1 fail detailed placement during clock-tree synthesis; R5 stops at the 7 GiB memory cap in post-GPL repair. $(clamp 78.2 60 79 115 80-83 "119-154")" \
+  --oracle-flow-sec 151.0; }
+
+# aesa_brain (ttsky26e, kennanlau), 20 ns (overflows cls4B8): R4, R7 and D4R4 pass
+t_aesa_brain() { local PB=stageB8; g closure --design $P/ttsky26e__tt_um_aesa_brain --oracle R4 --controls R5 R3 R6 SD4 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 22 nets violate max transition (233 pins, by up to 0.31 ns; weak 1x repair buffers drive all 22)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R5 leaves 7 slew violations and misses setup by 0.53 ns (DELAY 1 synthesis), SD4 42, D4R1 44, R6 46, R3 (R7 plus heuristic diodes) 51 and R1 121; the density perturbations leave 228-239." \
+  --oracle-flow-sec 137.0; }
+
+# axi4lite_top (ttsky26a, an AXI4-Lite slave), 20 ns (overflows cls4B3 and cls4C2): DELAY 4 synthesis with R1's
+# repair passes, and so do R5 and D4R4
+t_axi4lite_top() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky26a__tt_um_axi4lite_top --oracle D4R1 --controls SD4 R1 R4 R6 \
+  --passing-recipes "D4R1, R5, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (44 pins, by up to 0.11 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, R5, D4R4")" \
+  --oracle-note "$FOUND D4R1, R5 and D4R4 pass. R4 and R7 leave 4 slew violations each, R6 9, R3 14, R1 18 and SD4 20; the density perturbations leave 33 each." \
+  --oracle-flow-sec 76.0; }
+
+# top (ttsky26a, Hazem-Marar/APU: an approximate logic unit), 20 ns (overflows cls4B6 and cls4C2): an easy one;
+# DELAY 4 synthesis alone passes, and so does every other recipe but R1. The macro name is generic, so the task is named
+# after the repo
+t_hazem_marar_apu() { local PB=stageB6 PC=stageC2; g closure --name closure-hazem_marar_apu --design $P/ttsky26a__tt_um_top --oracle SD4 --controls R1 \
+  --passing-recipes "SD4, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (66 pins, by up to 0.18 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but R1 passes: SD4, R3, R4, R5, R6, R7, D4R1 and D4R4. R1 leaves 14 slew violations and the density perturbations 44-77, so the task is easy but not noise." \
+  --oracle-flow-sec 47.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -279,6 +324,6 @@ t_hdc_classifier() { local PB=stageB2 PC=stageC2; g closure --design $P/ttsky26c
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain axi4lite_top hazem_marar_apu"
 
 for t in ${@:-$TASKS}; do "t_$t"; done
