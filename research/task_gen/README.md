@@ -722,7 +722,7 @@ pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues. v17
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
-| v17b (local) | 21 | 21 | 11 | 2 (digit_serial_divider + factory_test and rte_sine_synth + z2a_rgb_mixer, hold-only with R4; of the other 8, R4 misses hold by 1.6-4.0 ns in 6, 5 of them setup too and 1 with 6 slew violations, and in 2 its flow stops with an error) | 13: the 2 rescues validate, the 11 are validating |
+| v17b (local) | 21 | 21 | 11 | 2 (digit_serial_divider + factory_test and rte_sine_synth + z2a_rgb_mixer, hold-only with R4; of the other 8, R4 misses hold by 1.6-4.0 ns in 6, 5 of them setup too and 1 with 6 slew violations, and in 2 its flow stops with an error) | 13, all validate |
 
 **Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,

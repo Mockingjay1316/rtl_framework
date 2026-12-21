@@ -1,0 +1,92 @@
+{
+ "task": "compose-strasti-program_counter_top_level",
+ "family": "compose",
+ "cores": 4,
+ "flow_timeout_sec": 600,
+ "editable": [
+  "config.json",
+  "constraints.sdc"
+ ],
+ "editable_dirs": [],
+ "config_rules": {
+  "start": {
+   "PL_TARGET_DENSITY_PCT": 60,
+   "PL_RESIZER_HOLD_SLACK_MARGIN": 0.1,
+   "GRT_RESIZER_HOLD_SLACK_MARGIN": 0.05,
+   "RUN_LINTER": 1,
+   "LINTER_INCLUDE_PDK_MODELS": 1,
+   "RUN_KLAYOUT_XOR": 0,
+   "RUN_KLAYOUT_DRC": 0,
+   "DESIGN_REPAIR_BUFFER_OUTPUT_PORTS": 0,
+   "TOP_MARGIN_MULT": 1,
+   "BOTTOM_MARGIN_MULT": 1,
+   "LEFT_MARGIN_MULT": 6,
+   "RIGHT_MARGIN_MULT": 6,
+   "FP_SIZING": "absolute",
+   "GRT_ALLOW_CONGESTION": 1,
+   "FP_IO_HLENGTH": 2,
+   "FP_IO_VLENGTH": 2,
+   "FP_PDN_VPITCH": 38.87,
+   "RUN_CTS": 1,
+   "FP_PDN_MULTILAYER": 0,
+   "MAGIC_DEF_LABELS": 0,
+   "MAGIC_WRITE_LEF_PINONLY": 1,
+   "VDD_PIN": "VPWR",
+   "GND_PIN": "VGND",
+   "RT_MAX_LAYER": "met4",
+   "DESIGN_NAME": "cx_strasti_program_coun",
+   "VERILOG_FILES": [
+    "dir::src/cx_top.v",
+    "dir::src/cx_async_fifo.v",
+    "dir::src/a/constants.vh",
+    "dir::src/a/one_bit_alu.v",
+    "dir::src/a/full_adder.v",
+    "dir::src/a/full_subtractor.v",
+    "dir::src/a/multiplexer.v",
+    "dir::src/a/and_gate.v",
+    "dir::src/a/enable_gate.v",
+    "dir::src/a/inverter_gate.v",
+    "dir::src/a/or_gate.v",
+    "dir::src/a/xor_gate.v",
+    "dir::src/a/top_level_alu_control.v",
+    "dir::src/a/eight_bit_alu.v",
+    "dir::src/a/tt_um_strasti.v",
+    "dir::src/b/project.v"
+   ],
+   "VERILOG_INCLUDE_DIRS": [
+    "dir::src/a",
+    "dir::src/b"
+   ],
+   "CLOCK_PORT": "clk_a",
+   "CLOCK_PERIOD": 20.0,
+   "DIE_AREA": [
+    0.0,
+    0.0,
+    166.64,
+    109.44
+   ],
+   "SYNTH_READ_BLACKBOX_LIB": true
+  },
+  "path_keys": {
+   "PNR_SDC_FILE": [
+    "dir::constraints.sdc"
+   ],
+   "SIGNOFF_SDC_FILE": [
+    "dir::constraints.sdc"
+   ]
+  },
+  "rtl_keys": []
+ },
+ "functional": {
+  "kind": "none"
+ },
+ "gl": {
+  "kind": "cocotb",
+  "tests": [
+   "test/a",
+   "test/b",
+   "test/fifo"
+  ],
+  "timeout_sec": 1500
+ }
+}

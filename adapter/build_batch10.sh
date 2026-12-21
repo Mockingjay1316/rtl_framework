@@ -269,6 +269,15 @@ t_kentrane_tinyspectrum() { local PB=stageB2; g closure --design $P/ttcad25a__tt
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R1 pass. SD4 and R6 leave 18 slew violations each and R1 36, and the density perturbations 22-44; D4R4 stops at the 7 GiB memory cap in post-GPL repair, so it is not a control." \
   --oracle-flow-sec 84.0; }
 
+# mattvenn_spi_test (ttcad25a, mattvenn/tt10-spi-test), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 3 slew violations. DELAY 4 synthesis alone passes
+t_mattvenn_spi_test() { local PB=stageB2; g closure --design $P/ttcad25a__tt_um_mattvenn_spi_test --oracle SD4 --controls R6 R1 D4R1 \
+  --passing-recipes "SD4, R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.23 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND SD4, R3, R4, R5, R7 and D4R4 pass. R6 leaves 8 slew violations, R1 16 and D4R1 18, and the density perturbations 33-44." \
+  --oracle-flow-sec 56.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag, mattvenn_rgb_mixer.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
@@ -279,6 +288,9 @@ t_kentrane_tinyspectrum() { local PB=stageB2; g closure --design $P/ttcad25a__tt
 # Not added: uart_mvm_sys (tt09, SkillSurf/tt09-matmul-system) is a copy of closure-uart_mvm (all 7 RTL files).
 # Not added: myprocessor (ttsky25a): the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
 # bit-cycles X where the reference is 0 or 1).
+# Not added: monishvr_fifo (ttcad25a): its reset is active while rst_n is high, so after the harness's reset the FIFO stays
+# in reset and its 4 data outputs (uo_out[5:2]) are X in every cycle (16.7% of the output bit-cycles); uo_out cannot be checked
+# at gate level.
 # Not added: tommythorn_workshop (tt09): the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
 # bit-cycles X where the reference is 0 or 1).
 # Not added: markgarnold_pdp8 (ttsky25a): SD4 passes, and every other recipe either passes or stops at the 7 GiB memory cap, so
@@ -287,5 +299,5 @@ t_kentrane_tinyspectrum() { local PB=stageB2; g closure --design $P/ttcad25a__tt
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test"
 for t in ${@:-$TASKS}; do "t_$t"; done
