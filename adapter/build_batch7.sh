@@ -462,4 +462,20 @@ t_vga_diiegofp() { g closure --design $P/ttsky26d__tt_um_vga_diiegofp --oracle S
   --oracle-note "$FOUND SD4 passes, as do R1, R4, R5, R6, R7 and D4R4. D4R1 leaves 14 slew violations and R3 (R7 plus heuristic diodes) 26; the density perturbations leave 143-187." \
   --oracle-flow-sec 65.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity systolic mpmult poly_synth proyecto002 surchechil vga_diiegofp}"; do for u in $t; do "t_$u"; done; done
+# priyaasuti_sea, 20 ns (default from cls3l2)
+t_sea() { g closure --design $P/ttsky26e__tt_um_priyaasuti_sea --oracle D4R4 --controls R4 R7 R6 SD4 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 21 nets violate max transition (223 pins, by up to 0.60 ns; weak 1x repair buffers drive all 21)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R3 -0.91 ns with 42 slew violations left, R7 -1.37, R4 -1.48), and R5 fails detailed placement (DPL-0036); SD4 leaves 31 slew violations, R6 61, R1 143 and D4R1 374. $(clamp 66.4 60 67 223 68-71 "229-277 slew violations")" \
+  --oracle-flow-sec 199.0; }
+
+# enjimneering_spi_mem, 20 ns. R7 also passes, with 0.00 ns of setup slack; D4R4, as close to R4, has 9.97 ns.
+t_spi_mem() { g closure --design $P/ttsky26b__tt_um_enjimneering_spi_mem --oracle D4R4 --controls R4 R3 R6 SD4 \
+  --passing-recipes "D4R4, R5, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (53 pins, by up to 0.17 ns; weak 1x repair buffers drive 4 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4, R5, R7")" \
+  --oracle-note "$FOUND D4R4, R5 and R7 pass (R7 with 0.00 ns of setup slack). R4 clears the slew but misses setup by 0.92 ns and R3 by 0.07 ns; R6 and SD4 leave 20 slew violations, D4R1 23 and R1 31, and the density perturbations 33-66." \
+  --oracle-flow-sec 92.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity systolic mpmult poly_synth proyecto002 surchechil vga_diiegofp sea spi_mem}"; do for u in $t; do "t_$u"; done; done

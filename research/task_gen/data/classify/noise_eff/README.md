@@ -28,6 +28,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampC3_*` | samyak_krish_morse_codec (63%): round 3, before its task was made | t+1..t+4 |
 | `clampC4_*` | trinity_nano (47%; configured 45%, so n+2 asks for exactly the raised target): round 3, before its task was made | t+1..t+4 |
 | `clampC5_*` | colbywonn_poly_synth (61%; configured 60%, so only n+2 changes the placement): round 3, before its task was made | t+2..t+4 (63-65%) |
+| `clampC6_*` | priyaasuti_sea (67%): round 3, before its task was made | t+1..t+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 
 (percentages: the target global placement raised the density to.) Each `*_flows.jsonl` line is one flow's signoff
