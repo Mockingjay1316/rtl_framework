@@ -82,6 +82,10 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-kentrane_tinyspectrum | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1 | slew (3 nets); D4R4 reaches the 7 GiB memory cap |
 | closure-mattvenn_spi_test | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R4 | slew (3 nets) |
 | closure-max00ker_traffic_light | clean | 20 ns | R1 | R1, R6 | slew (7 nets); fills 65.9% of the core, t+1..t+4 for the noise test |
+| closure-tarik_attention_engine | clean | 20 ns | D4R4 | D4R4 | setup (-0.35 ns) and slew (16 nets); R4, R7 and R3 fix the slew but miss setup; fills 61.7% of the core, t+1..t+4 for the noise test |
+| closure-aniruddharanade_vga_cbtest | clean | 20 ns | R4 | R4, R5, R7 | slew (23 nets); D4R4 reaches the 7 GiB memory cap |
+| closure-axc1271_tinypong | clean | 20 ns | R1 | every recipe but SD4 and D4R1 | slew (9 nets) |
+| closure-amonsuzuki_snn | clean | 20 ns | R4 | R4, R7 | slew (10 nets); fills 62.3% of the core, t+1..t+4 for the noise test |
 
 ## Not added
 
@@ -97,6 +101,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | ttsky25a myprocessor | the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttcad25a monishvr_fifo | its reset is active while `rst_n` is high, so after the harness's reset the FIFO stays in reset and its 4 data outputs (`uo_out[5:2]`) are X in every cycle (16.7% of the output bit-cycles); `uo_out` cannot be checked at gate level |
 | ttsky25b chrimenz_tinyturing | the R4 netlist fails the gate-level screen (about 2,900 mismatches); the RTL leaves about 28,000 output bit-cycles X (29%) |
+| ttsky25b flappy_vga_cutout1 | the R4 netlist fails the gate-level screen (245 mismatches); the RTL leaves 12,784 output bit-cycles X (13%) |
 | tt09 tommythorn_workshop | the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttsky25a markgarnold_pdp8 | no clean control: SD4 passes, and every other recipe passes or stops at the 7 GiB memory cap |
 | tt09 rejunity_e2m0_x_i8_matmul | its RTL instantiates `sky130_fd_sc_hd__dlygate4sd3_1` cells, so the grader's RTL reference simulation cannot elaborate it |

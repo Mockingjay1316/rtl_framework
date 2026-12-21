@@ -1,0 +1,134 @@
+{
+ "tt09__tt_um_rebeccargb_colorbars": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup"
+  ],
+  "tt_cells": "920.0",
+  "tiles": "1x1"
+ },
+ "tt09__tt_um_rebeccargb_intercal_alu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "1783.0",
+  "tiles": "1x1"
+ },
+ "tt09__tt_um_rebeccargb_tt09ball_gdsart": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "179.0",
+  "tiles": "1x1"
+ },
+ "tt09__tt_um_rebeccargb_tt09ball_screensaver": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "1349.0",
+  "tiles": "1x1"
+ },
+ "ttcad25a__tt_um_rebeccargb_styler": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "876.0",
+  "tiles": "1x1"
+ },
+ "ttcad25a__tt_um_rejunity_lgn_mnist": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "10389.0",
+  "tiles": "8x2"
+ },
+ "ttcad25a__tt_um_rejunity_vga_test01": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "3895.0",
+  "tiles": "1x2"
+ },
+ "ttcad25a__tt_um_rejunity_z80": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "5372.0",
+  "tiles": "2x2"
+ },
+ "ttsky25a__tt_um_rebeccargb_vga_timing_experiments": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1694.0",
+  "tiles": "1x1"
+ },
+ "ttsky26a__tt_um_toivoh_demo": {
+  "period": 19.84,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "3401.0",
+  "tiles": "1x2"
+ },
+ "ttsky26c__tt_um_krisjdev_artwork": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "44.0",
+  "tiles": "1x1"
+ },
+ "ttsky26e__tt_um_kianv_rv32_regfile": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "15268.0",
+  "tiles": "6x2"
+ }
+}

@@ -361,6 +361,12 @@ prepared) and designs of at most 8,000 cells that TT's metrics mark clean (298),
 fail at the TT clock. One design per repo, none from a repo prepared before. Stage A runs the large ones on CPUs 4-7
 and 8-11 (60-minute cap) and the clean ones on 12-15 and 16-19 (30-minute cap).
 
+### Classification round 7 (running, `data/classify/cls7/`)
+
+What rounds 3-6 left: designs whose repo was prepared before but has given no closure task, one per repo (105
+drawn, 104 prepared). 92 have the same RTL as a design prepared before from their repo, so only the 12 whose RTL
+differs are classified: stages A, B and C in turn on CPUs 4-7 and 8-11 (`cls7_run.sh`).
+
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
 ### What an instance is
