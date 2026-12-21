@@ -56,14 +56,18 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-katrogacheva_delta_liafn | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7 | slew (1 net); D4R1 and D4R4 reach the 7 GiB memory cap |
 | closure-arheidar_idann | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
 | closure-kailinsley | clean | 20 ns | R1 | every recipe but SD4 | slew (5 nets); one control (SD4) |
+| closure-kergsy_lif_tk | clean | 20 ns | R4 | R4, R7, D4R4 | slew (7 nets) |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
+| ttcad25a MAC_Accelerator_OnSachinSharma | no failing recipe, and n+2 passes |
+| tt09 tommythorn_workshop | the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
+| ttsky25a markgarnold_pdp8 | no clean control: SD4 passes, and every other recipe passes or stops at the 7 GiB memory cap |
 | tt09 rejunity_e2m0_x_i8_matmul | its RTL instantiates `sky130_fd_sc_hd__dlygate4sd3_1` cells, so the grader's RTL reference simulation cannot elaborate it |
 | ttsky25a kishorenetheti_tt16_mips | the R7, D4R1 and D4R4 netlists all fail the gate-level screen the same way (X on `uo_out` from cycle 14, where the reference has 0x36) |
 

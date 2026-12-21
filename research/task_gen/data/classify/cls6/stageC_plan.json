@@ -379,35 +379,5 @@
    "D4R4",
    "R4"
   ]
- },
- "ttcad25a__tt_um_MAC_Accelerator_OnSachinSharma": {
-  "period": 20,
-  "oracle_variant": "orig",
-  "L": 0,
-  "tt_flags": [],
-  "tt_cells": "390.0",
-  "tiles": "1x1",
-  "default": "fail:slew",
-  "default_setup": 4.928503966660446,
-  "stage_b_pass": [
-   "D4R4",
-   "R1",
-   "R4"
-  ]
- },
- "ttcad25a__tt_um_atomNPU": {
-  "period": 20,
-  "oracle_variant": "orig",
-  "L": 0,
-  "tt_flags": [],
-  "tt_cells": "394.0",
-  "tiles": "1x1",
-  "default": "fail:slew",
-  "default_setup": 9.395866572949037,
-  "stage_b_pass": [
-   "D4R4",
-   "R1",
-   "R4"
-  ]
  }
 }

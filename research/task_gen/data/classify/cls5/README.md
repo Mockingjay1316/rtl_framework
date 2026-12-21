@@ -55,6 +55,7 @@ The stage-B loop reads new stage-A results only between its flow runs; when one 
 | closure-evangibsonsmith_bn_lif | 20 ns | D4R1 | D4R1, D4R4 | slew (11 nets), setup met by only 0.50 ns; R4, R5 and R7 fix the slew but miss setup |
 | closure-snn_afib_detector | 20 ns | R4 | R3, R4, R7, D4R4 | slew (6 nets); fills 62.4% of the core, t+1..t+4 for the noise test |
 | closure-vedam_dual_port_ram | 20 ns | R4 | R4, R7, D4R4 | slew (19 nets) |
+| closure-jackthoene_nuplace3 | 20 ns | R1 | R1, R6, D4R4 | slew (2 nets); macro youweiterrylu, named after its repo |
 
 ## Not added
 

@@ -194,12 +194,38 @@ t_mac_spst_tiny() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a_
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. R6 leaves 8 slew violations, D4R1 14, R1 16 and SD4 29, and the density perturbations 110-132." \
   --oracle-flow-sec 85.0; }
 
-# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul.
+# tobimckellar_top (tt09, Tobi-McKellar/tt09-led-driver), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 1 slew violation. Every recipe but D4R1 passes, so SD4 is the oracle and D4R1 the
+# one control
+t_tobimckellar_top() { local PB=stageB2; g closure --design $P/tt09__tt_um_tobimckellar_top --name closure-tobimckellar_led_driver --oracle SD4 --controls D4R1 \
+  --passing-recipes "SD4, R1, R3, R4, R5, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by 0.05 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R1, R3, R4, R5, R6, R7, D4R4")" \
+  --oracle-note "$FOUND Every recipe but D4R1 passes; D4R1 leaves 10 slew violations and the density perturbations 11-22." \
+  --oracle-flow-sec 43.0; }
+
+# minirisc (ttsky25a, arfanghani/ttsky25a_RAK_verilog_design2), 20 ns (stage-B twin cls6B3, stage-C twin cls6C2): TT's metrics
+# mark it clean; LibreLane 3.0.17's default flow leaves 2 slew violations. Every recipe but SD4 passes, so R1 is the oracle
+# and SD4 the one control
+t_minirisc() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky25a__tt_um_minirisc --name closure-arfanghani_minirisc --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (22 pins, by up to 0.26 ns; weak 1x repair buffers drive both)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 22 slew violations and the density perturbations 11-22." \
+  --oracle-flow-sec 58.0; }
+
+# Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
+# marxkar_jtag.
+# Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma.
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
+# Not added: tommythorn_workshop (tt09): the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
+# bit-cycles X where the reference is 0 or 1).
+# Not added: markgarnold_pdp8 (ttsky25a): SD4 passes, and every other recipe either passes or stops at the 7 GiB memory cap, so
+# there is no clean control.
 # Not added: rejunity_e2m0_x_i8_matmul (tt09): its RTL instantiates sky130_fd_sc_hd__dlygate4sd3_1 cells, so the grader's RTL
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc"
 for t in ${@:-$TASKS}; do "t_$t"; done
