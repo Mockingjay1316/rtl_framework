@@ -10,7 +10,7 @@
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
 # sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na
 # signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice
-# spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth; default all). Re-running
+# spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -147,14 +147,14 @@ t_bch() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_bch_code_15_7_
 # The noise check is vacuous when the design fills more of the core than its configured placement density: global
 # placement raises the target to fit (GPL-0302) and n-2..n+2 place exactly as the starting config does. Such designs
 # also ran four perturbations above that target (t+1..t+4, research/task_gen/data/classify/noise_eff/).
-clamp() { echo "The design fills $1% of the core, more than its configured 60% placement density, so global placement raises the target to $2% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does ($3 slew violations each); four perturbations above that target ($4%, \`research/task_gen/data/classify/noise_eff/\`) leave $5."; }
+clamp() { echo "The design fills $1% of the core, more than its configured $2% placement density, so global placement raises the target to $3% (GPL-0302); the four density perturbations n-2..n+2 ask for at most that target and place exactly as the starting config does ($4 slew violations each); four perturbations above that target ($5%, \`research/task_gen/data/classify/noise_eff/\`) leave $6."; }
 
 # chidam_secengine, 20 ns (overflow stage B)
 t_secengine() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_chidam_secengine --oracle D4R4 --controls R4 R7 R6 SD4 \
   --passing-recipes "D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 54 nets violate max transition (494 pins, by up to 0.93 ns; weak 1x repair buffers drive 44 of them) and 4 pins exceed max capacitance" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
-  --oracle-note "$FOUND Only D4R4 passes. R4 leaves 24 slew violations, R7 31 (and misses setup by 0.01 ns), R6 93, SD4 291, R3 418 (setup -0.08 ns) and R1 450; R5 synthesizes past the tile (122% utilization, GPL-0301) and D4R1 fails detailed placement (DPL-0036). $(clamp 79.7 80 494 81-84 "411-501 slew violations")" \
+  --oracle-note "$FOUND Only D4R4 passes. R4 leaves 24 slew violations, R7 31 (and misses setup by 0.01 ns), R6 93, SD4 291, R3 418 (setup -0.08 ns) and R1 450; R5 synthesizes past the tile (122% utilization, GPL-0301) and D4R1 fails detailed placement (DPL-0036). $(clamp 79.7 60 80 494 81-84 "411-501 slew violations")" \
   --oracle-flow-sec 335.0; }
 
 # demoscenettsky, 20 ns (overflow stage B)
@@ -162,7 +162,7 @@ t_demoscene() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_demoscen
   --passing-recipes "D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 26 nets violate max transition (273 pins, by up to 0.61 ns; weak 1x repair buffers drive 25 of them)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
-  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R7 -0.34 ns with no slew violation left, R3 -0.43 ns, R4 -0.64 ns); R6 leaves 27 slew violations, R1 and SD4 62 and D4R1 87; R5 fails detailed placement (DPL-0036). $(clamp 66.9 67 273 68-71 "294-350 slew violations and miss setup by 0.10-0.47 ns")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R7 -0.34 ns with no slew violation left, R3 -0.43 ns, R4 -0.64 ns); R6 leaves 27 slew violations, R1 and SD4 62 and D4R1 87; R5 fails detailed placement (DPL-0036). $(clamp 66.9 60 67 273 68-71 "294-350 slew violations and miss setup by 0.10-0.47 ns")" \
   --oracle-flow-sec 140.0; }
 
 # dheeeraaj_sine_chirp_beacon, 20 ns (its default flow ran on amd64; a local rerun for the slew detail gave the same values)
@@ -236,7 +236,7 @@ t_present() { g closure --design $P/ttsky26a__tt_um_present --oracle D4R4 --cont
   --passing-recipes "D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 51 nets violate max transition (374 pins, by up to 0.76 ns; weak 1x repair buffers drive 31 of them) and one pin exceeds max capacitance" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
-  --oracle-note "$FOUND Only D4R4 passes. R1, R3, R4, R5 and R7 fail detailed placement (DPL-0036); R6 leaves 128 slew violations, SD4 57 and D4R1 216. $(clamp 74.7 75 374 76-79 "369 slew violations (76%) or fail detailed placement (77-79%)")" \
+  --oracle-note "$FOUND Only D4R4 passes. R1, R3, R4, R5 and R7 fail detailed placement (DPL-0036); R6 leaves 128 slew violations, SD4 57 and D4R1 216. $(clamp 74.7 71 75 374 76-79 "369 slew violations (76%) or fail detailed placement (77-79%)")" \
   --oracle-flow-sec 118.0; }
 
 # Not added: cycho (D4R1 and D4R4 pass; both netlists fail the gate-level screen: 2,726 mismatches, the RTL leaves
@@ -347,7 +347,7 @@ t_morse() { local PC=stageC2; g closure --design $P/ttsky26d__tt_um_samyak_krish
   --passing-recipes "D4R4" --cls tool-limited \
   --fail-note "the flow finishes but 10 nets violate max transition (110 pins, by up to 0.35 ns; weak 1x repair buffers drive all 10)" \
   --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
-  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R3 -0.28 ns with 10 slew violations left, R4 and R7 -0.25 ns), and R5 fails detailed placement (DPL-0036); D4R1 leaves 18 slew violations, R6 25, SD4 26 and R1 57. $(clamp 62.8 63 110 64-67 "66-125 slew violations")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that exclude 1x buffers miss setup (R3 -0.28 ns with 10 slew violations left, R4 and R7 -0.25 ns), and R5 fails detailed placement (DPL-0036); D4R1 leaves 18 slew violations, R6 25, SD4 26 and R1 57. $(clamp 62.8 60 63 110 64-67 "66-125 slew violations")" \
   --oracle-flow-sec 141.0; }
 
 # kennanlau_beam_steer, 20 ns
@@ -403,4 +403,15 @@ t_okforth() { g closure --design $P/ttsky26b__tt_um_okforth_ieee --oracle R4 --c
   --oracle-note "$FOUND R4, R5, R7 and D4R4 pass. R3 (R7 plus heuristic diodes) leaves 26 slew violations; SD4 leaves 10, R6 17, D4R1 22 and R1 49, and the density perturbations 143-154." \
   --oracle-flow-sec 71.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth}"; do for u in $t; do "t_$u"; done; done
+# Not added: Logy_FMAC (every recipe passes, SD4 included: no clean control).
+
+# trinity_nano, 20 ns (default from the local stage-A rerun, cls3l2). R1, R3, R4, R6 and R7 reach the memory cap, so
+# they are not controls.
+t_trinity() { g closure --design $P/ttsky26b__tt_um_trinity_nano --oracle D4R1 --controls SD4 \
+  --passing-recipes "D4R1, D4R4, R5" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (105 pins, by up to 0.42 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4, R5")" \
+  --oracle-note "$FOUND D4R1, D4R4 and R5 pass. R1, R3, R4, R6 and R7 run out of memory (8 GB) in the post-placement repair (RepairDesignPostGPL), and SD4 leaves 22 slew violations. $(clamp 46.3 45 47 105 48-51 "76-115 slew violations")" \
+  --oracle-flow-sec 72.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth trinity}"; do for u in $t; do "t_$u"; done; done

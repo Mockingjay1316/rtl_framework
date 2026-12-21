@@ -9,8 +9,11 @@ that raised target. A perturbation that lands at or below the design's utilizati
 config itself was raised to, repeats the starting config's placement (tc503_countdown_timer's default and n+1 runs
 give identical values).
 
-`research/task_gen/classify/noise_check.py` reads each noise run's global-placement log and reports which runs kept
-their own target. Run over every closure task's design (rounds 1-3, December 2026), it found 15 committed tasks
+`research/task_gen/classify/noise_check.py` reads each noise run's global-placement log and reports which runs
+changed the placement: those whose target (GPL-0023) differs from the one the starting config used, max(configured,
+raised). Until 2026-12-20 it counted every run without GPL-0302 as effective, which misses a perturbation that asks
+for exactly the raised target; the audit below found those by hand (`noiseX2_*`), and rerunning the fixed script
+over every closure task's design gives the same counts. Run over every closure task's design (rounds 1-3, December 2026), it found 15 committed tasks
 with fewer than four perturbations that changed the placement. Each then ran more perturbations above the clamp
 (`pipe_search.py` recipes n+3, n+4, n+5, or t+1..t+4: K points above the target global placement used, from the
 plan's `gpl_target_pct`), until it had at least four that change the placement. **Every one of them fails**, so no
@@ -23,6 +26,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `noiseX_*` | simonsays, tc503_countdown_timer, top_axis_uart, bch_code_15_7_2, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey, haydenevans_top | n+3, n+4 |
 | `clampC2_*` | present (75%): round 3, before its task was made | t+1..t+4 |
 | `clampC3_*` | samyak_krish_morse_codec (63%): round 3, before its task was made | t+1..t+4 |
+| `clampC4_*` | trinity_nano (47%; configured 45%, so n+2 asks for exactly the raised target): round 3, before its task was made | t+1..t+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 
 (percentages: the target global placement raised the density to.) Each `*_flows.jsonl` line is one flow's signoff

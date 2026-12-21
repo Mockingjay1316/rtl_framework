@@ -1,0 +1,18 @@
+{
+ "ttsky26b__tt_um_trinity_nano": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "950.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.393262766815743,
+  "stage_b_pass": [
+   "D4R4"
+  ],
+  "gpl_target_pct": 47
+ }
+}
