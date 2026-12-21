@@ -1,0 +1,16 @@
+{
+ "ttsky25a__tt_um_snn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1165.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.263136297976763,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 63
+ }
+}

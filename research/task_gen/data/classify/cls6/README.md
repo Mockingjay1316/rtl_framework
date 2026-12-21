@@ -78,6 +78,9 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-flummer_ltc | clean | 20 ns | R6 | R4, R6, R7, D4R1, D4R4 | slew (12 nets) |
 | closure-sc_bipolar_qif_neuron | clean | 20 ns | R1 | every recipe but SD4 and D4R1 | slew (2 nets) |
 | closure-marvinbrth_huffman_coder | clean | 20 ns | R1 | every recipe but SD4 | slew (3 nets); one control (SD4) |
+| closure-gcd_stephan | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
+| closure-kentrane_tinyspectrum | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1 | slew (3 nets); D4R4 reaches the 7 GiB memory cap |
+| closure-mattvenn_spi_test | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R4 | slew (3 nets) |
 
 ## Not added
 
