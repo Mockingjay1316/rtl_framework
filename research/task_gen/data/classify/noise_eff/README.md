@@ -31,6 +31,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampC6_*` | priyaasuti_sea (67%): round 3, before its task was made | t+1..t+4 |
 | `clampC7_*` | shiho_space_invaders (64.7%; configured 60%, raised to 65%): round 4, before its task was made | t+1..t+4 (66-69%) |
 | `clampC8_*` | joram200 (78.2%; configured 60%, raised to 79%): round 4, before its task was made | t+1..t+4 (80-83%) |
+| `clampC9_*` | fc_pong_ai (62.1%; configured 60%, raised to 63%): round 4, before its task was made | t+1..t+4 (64-67%) |
 | `noise4a_*` | I2C (tt09; 59.5% against a configured 60%, so n-2 and n-1 are raised to 60%): round 4, before its task was made | n+3, n+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 

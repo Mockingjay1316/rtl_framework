@@ -25,8 +25,28 @@ FOUND="It was found by the fifth classification round, which ran $ALL6 on this d
 clamp() { echo "The design fills $1% of the core, more than its configured $2% placement density, so global placement raises the target to $3% (GPL-0302); the four density perturbations n-2..n+2 ask for at most that target and place exactly as the starting config does ($4 slew violations each); four perturbations above that target ($5%, \`research/task_gen/data/classify/noise_eff/\`) leave $6."; }
 
 
+# mroblesh (tt09, mroblesh1/tt09-ece-110), 20 ns: DELAY 4 synthesis alone passes; the recipes that leave out 1x buffers
+# on AREA 0 synthesis fix slew but miss setup narrowly
+t_mroblesh() { g closure --design $P/tt09__tt_um_mroblesh --oracle SD4 --controls R1 R4 R3 R7 \
+  --passing-recipes "SD4, R5, R6, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by 0.010 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R5, R6, D4R1, D4R4")" \
+  --oracle-note "$FOUND SD4, R5, R6, D4R1 and D4R4 pass. R3, R4 and R7 fix slew but miss setup (R3 by 0.03 ns, R4 and R7 by 0.09 ns), R1 leaves 14 slew violations, and the density perturbations 8-11." \
+  --oracle-flow-sec 55.0; }
+
+# UartMain (ttcad25a, gantover/tt10-verilog-gantover: a UART), 20 ns: R6 and most other recipes pass; SD4, R1 and R3 fail
+t_uartmain() { g closure --design $P/ttcad25a__tt_um_UartMain --oracle R6 --controls SD4 R1 R3 \
+  --passing-recipes "R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (31 pins, by up to 0.30 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R6, R7, D4R1 and D4R4 pass. R1 leaves 16 slew violations, SD4 22 and R3 (R7 plus heuristic diodes) 42, and the density perturbations 22-52." \
+  --oracle-flow-sec 70.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
+# Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
+# are KoushikCSN_RISCV's alu2.v and register2.v, the only files that top uses; the tops differ in comments, and every recipe
+# gives the same result.
 
-TASKS=""
+TASKS="mroblesh uartmain"
 for t in ${@:-$TASKS}; do "t_$t"; done

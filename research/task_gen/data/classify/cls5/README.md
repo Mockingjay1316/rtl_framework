@@ -14,6 +14,10 @@ Their git remotes match none of the 775 repos prepared before and none repeats w
 30-minute cap: 89 designs on CPUs 8-11 and 12-15 (`cls5l`) and 45, every third by cell count, on CPUs 4-7
 (`cls5m`). Stages B and C (`cls5B_loop.sh`, `cls5C_loop.sh`) follow as in round 4, each on one floating slot.
 
+**Overflow.** Once round 4's stage-C loop finished, half of `cls5l`'s unstarted designs (27) moved to `cls5l2` on
+a floating slot (`../cls4/overflow.sh`; `stageA_plan_l.json` is `cls5l`'s plan before the move, `stageA_plan_l2.json`
+the moved part), and the stage-B loop was swapped for `cls5B_loop2.sh`, which also reads `cls5l2`.
+
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
 ## Tasks
@@ -22,9 +26,11 @@ Their git remotes match none of the 775 repos prepared before and none repeats w
 
 | task | clock | oracle | passing recipes | failure |
 |---|---|---|---|---|
+| closure-mroblesh | 20 ns | SD4 | SD4, R5, R6, D4R1, D4R4 | slew (1 net); R3, R4 and R7 fix it but miss setup by 0.03-0.09 ns |
 
 ## Not added
 
 | design | why |
 |---|---|
 | tt09 Nishanth_RISCV (Nishanth2969/TT_RISCV) | a copy: KoushikCSN_RISCV's 14 RTL files but for the top module's name (`closure-koushikcsn_riscv`, round 4), with the same failure (`classify/dup_check.py`) |
+| tt09 riscv_mini (RickGao/RISC-V-Mini) | the same design again: its top includes KoushikCSN_RISCV's `alu2.v` and `register2.v` (as `alu.v`, `register.v`), the only files that top uses, and every recipe gives the same result |

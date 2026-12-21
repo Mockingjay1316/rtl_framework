@@ -90,6 +90,9 @@ v15 (34 pairs, `pairs_v15.tsv`, seed 20270102, offset 35, `pairs_v14.tsv` added 
 macro`; split 1-17, 18-34): v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`
 (`queue_v15.sh`).
 
+v16 (40 pairs, `pairs_v16.tsv`, seed 20270103, offset 36, `pairs_v15.tsv` added to `--exclude-pairs`, `--dedup-by
+macro`; split 1-20, 21-40): v16a on 16-19 after v15b, v16b on 0-3 after v15a (`queue_v16.sh`).
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reran locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`): `stage1_v9b.jsonl`, `stage2_v9b.jsonl`,
 `select_v9b.tsv`, `select_v9b_r7.tsv`.

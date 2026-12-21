@@ -28,5 +28,51 @@
   "stage_b_pass": [
    "D4R4"
   ]
+ },
+ "tt09__tt_um_riscv_mini": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "836.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7916174606556378,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttcad25a__tt_um_UartMain": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "696.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.603891842513971,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttcad25a__tt_um_algofoogle_vga": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2300.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 13.261122353353134,
+  "stage_b_pass": [
+   "R4"
+  ]
  }
 }

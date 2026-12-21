@@ -318,6 +318,74 @@ t_usu_axis_mvmul() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26a
   --oracle-note "$FOUND Only D4R4 passes. The recipes that leave out 1x buffers on AREA 0 synthesis fix slew but miss setup: R3 by 0.32 ns, R4 and R7 by 0.81 ns, and R5 (DELAY 1 synthesis) by 0.97 ns with 11 slew violations. D4R1 leaves 75 slew violations, R6 40, R1 134 and SD4 140; the density perturbations leave 113-161." \
   --oracle-flow-sec 80.0; }
 
+# duarte_diamantino_lifi_tx (ttsky26e, a Li-Fi transmitter), 20 ns: R4 and most other recipes pass; SD4, R1 and R6 fail
+t_lifi_tx() { g closure --design $P/ttsky26e__tt_um_duarte_diamantino_lifi_tx --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.31 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 and R6 leave 11 slew violations each and R1 22, and the density perturbations 22-44." \
+  --oracle-flow-sec 60.0; }
+
+# zenith_tx26 (ttsky26a, ethernit14/zenith-tx26), 20 ns (overflows cls4B6 and cls4C2)
+t_zenith_tx26() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26a__tt_um_zenith_tx26 --oracle R4 --controls R6 R3 SD4 R1 \
+  --passing-recipes "R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 16 nets violate max transition (168 pins, by up to 0.47 ns; weak 1x repair buffers drive 15 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 42 slew violations, R3 (R7 plus heuristic diodes) and SD4 96 each, and R1 101; the density perturbations leave 143-169." \
+  --oracle-flow-sec 65.0; }
+
+# ew_iqmag (ttsky26e, kennanlau/ttsky26d-asic1a-iqmag: an I/Q magnitude estimator), 20 ns: R4, R3, R7 and D4R4 pass
+t_ew_iqmag() { g closure --design $P/ttsky26e__tt_um_ew_iqmag --oracle R4 --controls D4R1 SD4 R6 R1 \
+  --passing-recipes "R3, R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 21 nets violate max transition (227 pins, by up to 0.39 ns; weak 1x repair buffers drive all 21)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R7 and D4R4 pass. D4R1 leaves 4 slew violations, R6 32, SD4 55 and R1 80, and the density perturbations 213-261; R5 stops at the 7 GiB memory cap in post-GPL repair." \
+  --oracle-flow-sec 71.0; }
+
+# Nay0805_detector_de_patrones_generados_aleatoreamente (ttsky26b, a pattern detector), 20 ns (overflows cls4B6 and cls4C2)
+t_nay0805_detector() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26b__tt_um_Nay0805_detector_de_patrones_generados_aleatoreamente --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 1 net violates max transition (11 pins, by 0.033 ns; a weak 1x repair buffer drives it)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 11 slew violations, R6 22 and R1 33, and the density perturbations 11-22." \
+  --oracle-flow-sec 54.0; }
+
+# auth_dmac (ttsky26b, thkaratzas/TinyTapeout-DMA-Controller-AUTh: a DMA controller), 15.15 ns (its TT clock; overflows
+# cls4B6 and cls4C2): R4 and most other recipes pass; SD4, R1 and R6 fail
+t_auth_dmac() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26b__tt_um_auth_dmac --oracle R4 --controls SD4 R6 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (44 pins, by up to 0.14 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 22 slew violations, R6 32 and R1 54, and the density perturbations 22-55." \
+  --oracle-flow-sec 69.0; }
+
+# fc_pong_ai (ttsky26e, FabioCoutinho/tt_pongAI_prj), 20 ns: the design fills 62% of the core, so its density
+# perturbations are clamped (noise_eff/clampC9). R6 (R1 without diodes) passes where R1 does not
+t_fc_pong_ai() { g closure --design $P/ttsky26e__tt_um_fc_pong_ai --oracle R6 --controls R1 R3 D4R1 SD4 \
+  --passing-recipes "R4, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 31 nets violate max transition (331 pins, by up to 0.46 ns; weak 1x repair buffers drive 29 of them, logic cells 2)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R6, R7 and D4R4 pass. R5 leaves 8 slew violations, R1 (R6 plus heuristic diodes) 10, R3 (R7 plus heuristic diodes) and D4R1 22 each, and SD4 47. $(clamp 62.1 60 63 331 64-67 "302-324")" \
+  --oracle-flow-sec 118.0; }
+
+# urish_rings (ttsky26c, urish/tt-rings), 20 ns (overflows cls4B5 and cls4C2): the default misses setup on one
+# register-to-output path by 0.03 ns; only the recipes with DELAY 4 synthesis fix it
+t_urish_rings() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26c__tt_um_urish_rings --oracle SD4 --controls R1 R6 R4 R7 \
+  --passing-recipes "SD4, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup on a register-to-output path (-0.03 ns, 1 endpoint)" \
+  --origin-note 'This comes from the fourth classification round (`research/task_gen/README.md` §1, "Classification round 4"): the starting config misses setup on a register-to-output path, four density perturbations fail too, and of the library recipes only the three with DELAY 4 synthesis fix it, so the' \
+  --provenance-note "$(prov "SD4, D4R1, D4R4")" \
+  --oracle-note "$FOUND SD4, D4R1 and D4R4 pass. On AREA 0 synthesis the recipes that leave out 1x buffers miss setup (R5 and R7 by 0.24 ns, R3 by 0.26 ns, R4 by 0.61 ns), and R1 and R6 meet it but leave 22 and 11 slew violations. The density perturbations leave 11 slew violations each, and n+1 also misses setup by 0.02 ns." \
+  --oracle-flow-sec 64.0; }
+
+# SpiralBL0CK_rot13_encoder (ttsky26d), 20 ns (overflows cls4B5 and cls4C2): R4, R3, R5, R7 and D4R4 pass
+t_rot13_encoder() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26d__tt_um_SpiralBL0CK_rot13_encoder --oracle R4 --controls D4R1 R6 SD4 R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (66 pins, by up to 0.30 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. D4R1 leaves 3 slew violations, R6 10, SD4 33 and R1 54, and the density perturbations 65-99." \
+  --oracle-flow-sec 67.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -326,8 +394,9 @@ t_usu_axis_mvmul() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26a
 # happy_birthday.
 # Not added: wokwi_422960078645704705 (ttcad25a; SD4 passes, R5 is the only failing recipe): the SD4 netlist fails the
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
+# Not added (no clean control: every recipe passes, SD4 included): ALU_Porca, synapticrw_lif_neuron.
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

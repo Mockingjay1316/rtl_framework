@@ -77,6 +77,12 @@ cannot be checked at gate level and is not added.
 | closure-joram200 | 20 ns | R4 | R4 | slew (11 nets); fills 78% of the core, so DELAY 4 synthesis does not fit; t+1..t+4 for the noise test |
 | closure-aesa_brain | 20 ns | R4 | R4, R7, D4R4 | slew (22 nets) |
 | closure-hazem_marar_apu | 20 ns | SD4 | all but R1 | slew (6 nets); an easy one; ttsky26a's tt_um_top, named after its repo |
+| closure-usu_axis_mvmul | 20 ns | D4R4 | D4R4 | slew (15 nets); fixing it costs setup on AREA 0 synthesis |
+| closure-duarte_diamantino_lifi_tx | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (3 nets) |
+| closure-zenith_tx26 | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (16 nets) |
+| closure-ew_iqmag | 20 ns | R4 | R3, R4, R7, D4R4 | slew (21 nets) |
+| closure-nay0805_detector_de_patrones_generados_aleatoreamente | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (1 net) |
+| closure-auth_dmac | 15.15 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
 
 ## Not added
 
@@ -84,6 +90,6 @@ cannot be checked at gate level and is not added.
 |---|---|
 | tt09 tt_um_project (a LIF neuron) | its clock divider has no reset, so every `uo_out` bit is X in simulation after reset; the gate-level check would compare only the constant `uio_out` and `uio_oe` |
 | ttcad25a wokwi_422960078645704705 | SD4 passes and only R5 fails; the SD4 netlist fails the gate-level screen (X from cycle 9) |
-| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan, pulse_stretcher, happy_birthday | no clean control: every recipe passes, SD4 included |
+| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan, pulse_stretcher, happy_birthday, ALU_Porca, synapticrw_lif_neuron | no clean control: every recipe passes, SD4 included |
 | bovi_cable_tester, stopwatchtop | noise: a density perturbation passes |
 | ttsky26a axi4lite_top (cccir/ttsky-CCCIR_AXI_Lite) | a copy: its RTL is closure-sriaxi4lite_top's (round 3, another repo) file for file, with the same config and the same 4 slew violations (`dup_check.py`) |

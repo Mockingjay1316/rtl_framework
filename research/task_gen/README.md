@@ -683,7 +683,12 @@ chunks (`queue_v14.sh`).
 | v14b (local) | 15 | 15 | 11 | 1 | 12, all validate |
 
 **Sixteenth round (v15, 34 pairs)**: seed 20270102, offset 35, `--dedup-by macro`; two local chunks (`queue_v15.sh`):
-v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`; running.
+v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`. v15b is done: all 17 pairs reach stage
+2 and 16 are valid with R4 (none a repeat; the 17th, rtfce + factory_test, has no oracle: R4's post-GPL repair stops
+with an error); its 16 tasks are validating. v15a is running.
+
+**Seventeenth round (v16, 40 pairs)**: seed 20270103, offset 36, `--dedup-by macro`; two local chunks
+(`queue_v16.sh`): v16a on 16-19 after v15b, v16b on 0-3 after v15a; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a
