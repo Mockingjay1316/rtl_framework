@@ -646,6 +646,18 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 
 **Fourteenth round (v13, 45 pairs)**: seed 20261231, offset 33; two local chunks (`queue_v13.sh`); running.
 
+**Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
+tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a
+pair could be drawn again with the other copy of a block, and a block paired with its own copy. Four committed
+tasks were such repeats and are removed (each repeats an earlier task's two blocks in swapped order, except the
+self-pair): compose-cejmu-richard28277 (v10c; compose-richard28277-cejmu stays), compose-rebeccargb_styler-cfib_demo
+(v11c; compose-cfib_demo-rebeccargb_styler stays), compose-richard28277-rsa_simple (v7a; compose-rsa_simple-richard28277
+stays) and compose-richard28277-richard28277 (v7c, both blocks the same design). Their chunks' task counts above are
+as generated. `compose/dedup.py` now filters each select file before generation against the committed tasks'
+blocks (macro names, either order); it drops two of v13a's pairs, and v12c (running) has one more, smunigan_ipv4_filter + tt08's Richard28277,
+which v6a drew with ttsky25a's copy. `pairs.py --dedup-by macro`
+draws without such repeats, from v14 on; its default reproduces the recorded draws v2-v13.
+
 **Gaps.**
 
 - The reference SDC cuts all cross-domain paths (`set_clock_groups -asynchronous`). An expert would also bound
