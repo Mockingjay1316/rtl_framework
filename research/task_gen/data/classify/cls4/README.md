@@ -86,6 +86,10 @@ cannot be checked at gate level and is not added.
 | closure-fc_pong_ai | 20 ns | R6 | R4, R6, R7, D4R4 | slew (31 nets); fills 62% of the core, t+1..t+4 for the noise test |
 | closure-urish_rings | 20 ns | SD4 | SD4, D4R1, D4R4 | setup on a register-to-output path (-0.03 ns) |
 | closure-spiralbl0ck_rot13_encoder | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (6 nets) |
+| closure-alu_secuencial | 20 ns | R4 | R4, R7, D4R4 | slew (9 nets); fills 63% of the core, t+1..t+4 for the noise test |
+| closure-cesarjhf_calcuchiquita | 20 ns | R1 | all but SD4 | slew (2 nets); an easy one |
+| closure-osrodas007_3shield_dycde_v1 | 20 ns | R1 | all but SD4 | slew (3 nets); an easy one |
+| closure-sahil_qspi_sram | 20 ns | R4 | R4, R5, R7, D4R4 | slew (3 nets) |
 
 ## Not added
 

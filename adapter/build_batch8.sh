@@ -412,6 +412,23 @@ t_osrodas007_3shield() { local PB=stageB8 PC=stageC2; g closure --design $P/ttsk
   --oracle-note "$FOUND Every recipe but SD4 passes: R1, R3, R4, R5, R6, R7, D4R1 and D4R4. SD4 leaves 11 slew violations and the density perturbations 22-33, so the task is easy but not noise." \
   --oracle-flow-sec 54.0; }
 
+# sahil_qspi_sram (ttsky26d, rakhinitin/tt_sky_QSPI_SRAM: a QSPI SRAM controller), 20 ns (overflows cls4B8 and cls4C2)
+t_sahil_qspi_sram() { local PB=stageB8 PC=stageC2; g closure --design $P/ttsky26d__tt_um_sahil_qspi_sram --oracle R4 --controls D4R1 R3 SD4 R6 \
+  --passing-recipes "R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (30 pins, by up to 0.39 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7 and D4R4 pass. D4R1 leaves 36 slew violations, R3 (R7 plus heuristic diodes) 52, SD4 83, R6 84 and R1 260, and the density perturbations 38-57." \
+  --oracle-flow-sec 72.0; }
+
+# trewlyvuive_4bitcomp (ttsky26d, trewly/ttsky-verilog-4bitcomp), 50 ns (its TT clock; overflows cls4B8 and cls4C2):
+# R4 and D4R4 pass
+t_trewlyvuive_4bitcomp() { local PB=stageB8 PC=stageC2; g closure --design $P/ttsky26d__tt_um_trewlyvuive_4bitcomp --oracle R4 --controls R5 R7 R6 SD4 \
+  --passing-recipes "R4, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (6 pins, by up to 0.08 ns; a weak 1x repair buffer drives one, a logic cell the other)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, D4R4")" \
+  --oracle-note "$FOUND R4 and D4R4 pass. R5 leaves 2 slew violations, R7 (R4 plus post-GRT resizer timing) 5, R6 17, R3 (R7 plus heuristic diodes) 28, SD4 36, R1 68 and D4R1 144; the density perturbations leave 3-8." \
+  --oracle-flow-sec 102.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -423,6 +440,6 @@ t_osrodas007_3shield() { local PB=stageB8 PC=stageC2; g closure --design $P/ttsk
 # Not added (no clean control: every recipe passes, SD4 included): ALU_Porca, synapticrw_lif_neuron.
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder alu_secuencial calcuchiquita osrodas007_3shield"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder alu_secuencial calcuchiquita osrodas007_3shield sahil_qspi_sram trewlyvuive_4bitcomp"
 
 for t in ${@:-$TASKS}; do "t_$t"; done
