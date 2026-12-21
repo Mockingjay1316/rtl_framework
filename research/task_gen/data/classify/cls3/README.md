@@ -98,6 +98,9 @@ offline; each rerun gave the recorded values exactly.
 | closure-dilip951_cpu_systolic_array | 20 ns | R4 | R3, R4, R7 (D4R1, D4R4 out of memory) | slew (5 nets) |
 | closure-multi_precision_mult | 20 ns | D4R4 | D4R4, R5 | slew (27 nets) |
 | closure-colbywonn_poly_synth | 20 ns | R4 | R4, R7 (D4R4 out of memory) | slew (35 nets); three perturbations vacuous (61%), n+2 and t+2..t+4 fail |
+| closure-delariveragustavo_proyecto002 | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (11 nets) |
+| closure-surchechil_synth | 20 ns | SD4 | SD4 and every repair recipe but R1, R6 | slew (1 net) |
+| closure-vga_diiegofp | 20 ns | SD4 | SD4 and every repair recipe but R3, D4R1 | slew (16 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output
