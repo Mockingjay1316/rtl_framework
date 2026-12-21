@@ -504,5 +504,84 @@
    "R1",
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_sidisnotacoder_approx_mult": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "809.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.6511132928227745,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26b__tt_um_auth_dmac": {
+  "period": 15.151515,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "546.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.095397248356565,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_osrodas007_3shield_dycde_v1": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "337.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.725963865126106,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_sahil_qspi_sram": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "870.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.92945564986407,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_trewlyvuive_4bitcomp": {
+  "period": 50,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1942.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 27.301029765191153,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }

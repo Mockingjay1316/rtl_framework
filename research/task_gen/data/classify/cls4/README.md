@@ -62,6 +62,10 @@ cannot be checked at gate level and is not added.
 | closure-isa084_uart_servo | 20 ns | D4R4 | D4R4 | slew (14 nets); the AREA 0 repair recipes run out of memory |
 | closure-prog_clk_router | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
 | closure-janane2802_mac_unit | 20 ns | SD4 | all but R4 | slew (4 nets); an easy one |
+| closure-nightplumeaki_tinypipcore | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (6 nets) |
+| closure-ojas_sharma_imperial_ttcpu | 20 ns | R4 | R3, R4, R7, D4R4 | slew (6 nets) |
+| closure-fabianpg3_comb_filter | 20 ns | R4 | R4, R5, R7, D4R4 | slew (9 nets) |
+| closure-rowantylerr_rc_tdc | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (19 nets) |
 
 ## Not added
 
@@ -69,5 +73,5 @@ cannot be checked at gate level and is not added.
 |---|---|
 | tt09 tt_um_project (a LIF neuron) | its clock divider has no reset, so every `uo_out` bit is X in simulation after reset; the gate-level check would compare only the constant `uio_out` and `uio_oe` |
 | ttcad25a wokwi_422960078645704705 | SD4 passes and only R5 fails; the SD4 netlist fails the gate-level screen (X from cycle 9) |
-| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan | no clean control: every recipe passes, SD4 included |
+| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan, pulse_stretcher, happy_birthday | no clean control: every recipe passes, SD4 included |
 | bovi_cable_tester, stopwatchtop | noise: a density perturbation passes |

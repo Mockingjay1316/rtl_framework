@@ -226,15 +226,41 @@ t_rc_tdc() { local PB=stageB4 PC=stageC2; g closure --design $P/ttsky26a__tt_um_
   --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 10 slew violations, R3 (R7 plus heuristic diodes) 12, SD4 44 and R1 66, and the density perturbations 120-152." \
   --oracle-flow-sec 104.0; }
 
+# project_fpu (ttsky26e, Abiram543), 40 ns (stage-B overflow cls4B7)
+t_project_fpu() { local PB=stageB7; g closure --design $P/ttsky26e__tt_um_project_fpu --oracle R1 --controls SD4 D4R1 R5 \
+  --passing-recipes "R1, R3, R4, R6, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 5 nets violate max transition (55 pins, by up to 0.05 ns; weak 1x repair buffers drive all 5)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R6, R7, D4R4")" \
+  --oracle-note "$FOUND R1, R3, R4, R6, R7 and D4R4 pass. D4R1 leaves 12 slew violations, R5 17 and SD4 28, and the density perturbations 31-53." \
+  --oracle-flow-sec 104.0; }
+
+# erika24 (ttsky26b, "TinyFarm"), 20 ns (overflows cls4B5 and cls4C2): like drum_goekce, fixing the slew violations
+# costs setup on AREA 0 synthesis; only DELAY 4 synthesis with R4 passes
+t_erika24() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26b__tt_um_erika24 --oracle D4R4 --controls R4 R6 SD4 D4R1 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 26 nets violate max transition (281 pins, by up to 0.33 ns; weak 1x repair buffers drive all 26)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND only D4R4 passes. Leaving out 1x buffers fixes slew but costs setup on AREA 0 synthesis: R4 and R7 miss setup by 0.18 ns and R3 by 0.23 ns. R5 leaves 9 slew violations, D4R1 12, SD4 27, R6 61 and R1 91, and the density perturbations 227-231." \
+  --oracle-flow-sec 95.0; }
+
+# reyhaha999_skykey (ttsky26e), 20 ns (stage-B overflow cls4B7)
+t_skykey() { local PB=stageB7; g closure --design $P/ttsky26e__tt_um_reyhaha999_skykey --oracle R4 --controls R1 R6 SD4 D4R1 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 18 nets violate max transition (181 pins, by up to 0.49 ns; weak 1x repair buffers drive 15 of them, logic cells 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. R6 leaves 7 slew violations, R1 14, SD4 31 and D4R1 46, and the density perturbations 132-174." \
+  --oracle-flow-sec 91.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
 # Not added (no clean control: every recipe passes, SD4 included; only the density perturbations fail): roy1707018,
-# traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan.
+# traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan, pulse_stretcher,
+# happy_birthday.
 # Not added: wokwi_422960078645704705 (ttcad25a; SD4 passes, R5 is the only failing recipe): the SD4 netlist fails the
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey"
 
 for t in ${@:-$TASKS}; do "t_$t"; done
