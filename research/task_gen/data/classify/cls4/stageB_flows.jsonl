@@ -20,3 +20,4 @@
 {"job": "tt08__tt_um_nyan__orig__P35__R4", "exit": 1, "wall_s": 107.1, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls4B/flows/work/tt08__tt_um_nyan__orig"}
 {"job": "tt08__tt_um_nyan__orig__P35__D4R4", "exit": 2, "wall_s": 13.2, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls4B/flows/work/tt08__tt_um_nyan__orig"}
 {"job": "tt09__tt_um_couchand_cora16__orig__P20__R1", "exit": 0, "wall_s": 1037.8, "setup": -1.2675407748846228, "hold": 0.11046747163019269, "setup_vio": 3, "hold_vio": 0, "slew": 1725, "cap": 4, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "tt09__tt_um_couchand_cora16__orig__P20__R4", "exit": 137, "wall_s": 1860.4, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls4B/flows/work/tt09__tt_um_couchand_c"}

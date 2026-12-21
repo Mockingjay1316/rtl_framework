@@ -36,3 +36,5 @@ peak memory is far from the 8 GB cap.
 |---|---|---|---|---|
 | closure-koushikcsn_riscv | 20 ns | D4R1 | D4R1, D4R4 | setup on an input-to-output path (-0.79 ns) and slew (11 nets) |
 | closure-i2c | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (13 nets); n-2, n-1 vacuous (60%), n+1..n+4 fail |
+| closure-digital_clock_example | 20 ns | R1 | every repair recipe but R5 | slew (6 nets) |
+| closure-nlanderso_morse_code | 20 ns | R4 | R3, R4, R7, D4R4 | slew (2 nets) |
