@@ -10,7 +10,7 @@
 # usage: build_batch7.sh [task ...]   (tasks: dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu
 # sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na
 # signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice
-# spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16; default all). Re-running
+# spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth; default all). Re-running
 # regenerates a task with a new hidden seed, so name only the tasks to (re)build. PB=stageB2 points prov() at the
 # overflow stage-B file (cls3B2) for designs that ran there; PB=stageB3/stageB4 and PC=stageC2 likewise.
 set -euo pipefail
@@ -387,4 +387,20 @@ t_crc16() { g closure --design $P/ttsky26e__tt_um_tarun135678_crc16 --oracle R4 
   --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. R1 and R6 leave 20 slew violations each and SD4 22; the density perturbations leave 11-33." \
   --oracle-flow-sec 83.0; }
 
-for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16}"; do for u in $t; do "t_$u"; done; done
+# dsp_top, 20 ns (default from the local stage-A rerun, cls3l2)
+t_dsp_top() { g closure --design $P/ttsky26b__tt_um_dsp_top --oracle R1 --controls SD4 R4 D4R1 \
+  --passing-recipes "R1, R3, R5, R6, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (31 pins, by up to 0.20 ns; weak 1x repair buffers drive all 3), with only 0.77 ns of setup slack" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R5, R6, R7")" \
+  --oracle-note "$FOUND R1 passes, as do R3, R5, R6 and R7. R4 clears the slew but misses setup by 0.35 ns, D4R1 and D4R4 miss setup and leave slew violations (14 and 4), and SD4 leaves 29; the density perturbations leave 31-51." \
+  --oracle-flow-sec 67.0; }
+
+# okforth_ieee, 20 ns (default from the local stage-A rerun, cls3l2)
+t_okforth() { g closure --design $P/ttsky26b__tt_um_okforth_ieee --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 14 nets violate max transition (154 pins, by up to 0.24 ns; weak 1x repair buffers drive all 14)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7 and D4R4 pass. R3 (R7 plus heuristic diodes) leaves 26 slew violations; SD4 leaves 10, R6 17, D4R1 22 and R1 49, and the density perturbations 143-154." \
+  --oracle-flow-sec 71.0; }
+
+for t in "${@:-dlfloatmac gamepad_pmod aria_games tinytone mbist ode_plotter serdes simonsays sjsu sjsu_vga_music melody bch secengine demoscene sine_chirp sriaxi cfg_wdt advun ooo_cpu rak_design2 basic_na signal_detector present gen_onda terre krv8 reaction_game sqrt8 axis_fifo adc8 dosci pmodvga06 pwm_spice spi_reg_bank multiface morse beam_steer charlieplex dual_lfsr crc16 dsp_top okforth}"; do for u in $t; do "t_$u"; done; done

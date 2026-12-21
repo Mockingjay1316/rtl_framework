@@ -30,13 +30,14 @@ rebeccargb_vga_pride and rebeccargb_hardware_utf8 each on several shuttles, and 
 designs listed in `<B>/skip.txt` at stages B and C; five of them had reached stage B before the list was added,
 and two (meriac_play_tune, rebeccargb_hardware_utf8) went through stage C as well. None becomes a task.
 
-**Flow records.** `stageA_flows.jsonl` (cls3l and cls3r), `stageB_plan.json` / `stageB_flows.jsonl`,
+**Flow records.** `stageA_flows.jsonl` (cls3l, cls3r and cls3l2), `stageB_plan.json` / `stageB_flows.jsonl`,
 `stageB2_plan.json` / `stageB2_flows.jsonl` and `stageC_plan.json` / `stageC_flows.jsonl`, in the format of round 2.
 They are snapshots while the round runs, refreshed with each commit that adds tasks. When stage B's queue backed up,
 designs whose flows had not started moved from the back of it to overflow directories that run on other slots
 (`cls3B_overflow.sh`): `stageB2` (10 designs, one floating slot), `stageB3` (10, one floating slot once stageB2
 was done) and `stageB4` (half of the rest, on stage A's two slots once local stage A ends). `round2.py` reads them
-together as stage B. Stage C does the same (`overflow.sh`, which moves only designs none of whose flows has
+together as stage B; `stageB5` (`overflow.sh`, one design) and `stageB6` (half of the unstarted designs once amd64's came back through
+`cls3l2`) run on two floating slots each. Stage C does the same (`overflow.sh`, which moves only designs none of whose flows has
 started): `stageC2` takes half of stage C's unstarted designs onto 8-11 and 12-15 once stage B's last pass there
 ends.
 
@@ -91,6 +92,8 @@ offline; each rerun gave the recorded values exactly.
 | closure-charlieplex | 20 ns | R4 | R4, R5, R7, D4R4 | slew (35 nets) |
 | closure-sclw_dual_lfsr | 20 ns | R1 | R1, R3, R5, R6, D4R4 | slew (8 nets) |
 | closure-tarun135678_crc16 | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (2 nets) |
+| closure-dsp_top | 20 ns | R1 | R1, R3, R5, R6, R7 | slew (3 nets), 0.77 ns setup slack |
+| closure-okforth_ieee | 20 ns | R4 | R4, R5, R7, D4R4 | slew (14 nets) |
 
 Not added: ultra_tiny_cpu (its R4 netlist fails the gate-level check at validation), enjimneering_tts_top (both
 passing netlists, R5 and D4R4, fail the gate-level screen: 3,991 mismatches, the RTL leaves 25,108 output

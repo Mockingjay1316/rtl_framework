@@ -757,5 +757,97 @@
   "stage_b_pass": [
    "R1"
   ]
+ },
+ "ttsky26b__tt_um_okforth_ieee": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "978.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.7803495848154345,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_trinity_nano": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "950.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.393262766815743,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26c__tt_um_Logy_FMAC": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "501.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.350944283566955,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_colbywonn_poly_synth": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2329.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 2.452612404810863,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_dilip951_cpu_systolic_array": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "833.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.91985066611718,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_multi_precision_mult": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "772.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.274662522722102,
+  "stage_b_pass": [
+   "D4R4"
+  ]
  }
 }

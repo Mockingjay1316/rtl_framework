@@ -1,0 +1,15 @@
+{
+ "ttsky26c__tt_um_1DC_vga_dyoa": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1028.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7845671001606603
+ }
+}

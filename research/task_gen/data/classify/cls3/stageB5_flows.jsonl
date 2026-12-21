@@ -1,0 +1,3 @@
+{"job": "ttsky26c__tt_um_1DC_vga_dyoa__orig__P20__R4", "exit": 0, "wall_s": 77.1, "setup": -0.8706475786756793, "hold": 0.1081940123672187, "setup_vio": 18, "hold_vio": 0, "slew": 0, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26c__tt_um_1DC_vga_dyoa__orig__P20__R1", "exit": 0, "wall_s": 83.8, "setup": -0.38911985845988306, "hold": 0.10890683108033918, "setup_vio": 16, "hold_vio": 0, "slew": 0, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}
+{"job": "ttsky26c__tt_um_1DC_vga_dyoa__orig__P20__D4R4", "exit": 0, "wall_s": 97.2, "setup": 0.008604672773411579, "hold": 0.10984213849388695, "setup_vio": 0, "hold_vio": 0, "slew": 2, "cap": 0, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}

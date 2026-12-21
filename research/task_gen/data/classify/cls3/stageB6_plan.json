@@ -1,0 +1,51 @@
+{
+ "ttsky26d__tt_um_jfcolmenarest_jfct": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1349.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 2.3997053912098534
+ },
+ "ttsky26d__tt_um_markgarnold_lnsalu": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1554.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -9.803941047599814
+ },
+ "ttsky26d__tt_um_maxeland07_vulkos_chip_build": {
+  "period": 39.7,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1353.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 14.656001271871533
+ },
+ "ttsky26d__tt_um_millerresearch_descrypt": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2486.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 7.428092129417814
+ }
+}

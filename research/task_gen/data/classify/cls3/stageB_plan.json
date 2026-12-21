@@ -1185,7 +1185,31 @@
   "default": "fail:slew",
   "default_setup": 4.393262766815743
  },
- "ttsky26c__tt_um_1DC_vga_dyoa": {
+ "ttsky26c__tt_um_Logy_FMAC": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "501.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.350944283566955
+ },
+ "ttsky26c__tt_um_amazing_sage_snn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1053.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.709947676297592
+ },
+ "ttsky26c__tt_um_bruniliomuy_top": {
   "period": 20,
   "oracle_variant": "orig",
   "L": 0,
@@ -1193,9 +1217,82 @@
    "setup",
    "slew"
   ],
-  "tt_cells": "1028.0",
+  "tt_cells": "1921.0",
+  "tiles": "1x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -1.2769021756930206
+ },
+ "ttsky26c__tt_um_colbywonn_poly_synth": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2329.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 2.452612404810863
+ },
+ "ttsky26c__tt_um_dilip951_cpu_systolic_array": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "833.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.91985066611718
+ },
+ "ttsky26c__tt_um_multi_precision_mult": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "772.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.274662522722102
+ },
+ "ttsky26c__tt_um_taiwoopesade_tempo_detector_sky26c": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew"
+  ],
+  "tt_cells": "1464.0",
   "tiles": "1x1",
   "default": "fail:setup_vio,slew",
-  "default_setup": -0.7845671001606603
+  "default_setup": -0.6694911481360631
+ },
+ "ttsky26d__tt_um_cordic_dsp": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1310.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.3255708017553516
+ },
+ "ttsky26d__tt_um_delariveragustavo_Proyecto002": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "705.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.034829251579763
  }
 }
