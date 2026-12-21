@@ -79,6 +79,13 @@ v12 (42 pairs, `pairs_v12.tsv`, seed 20261230, offset 32, `pairs_v11.tsv` added 
 v13 (45 pairs, `pairs_v13.tsv`, seed 20261231, offset 33, `pairs_v12.tsv` added to `--exclude-pairs`; split 1-23,
 24-45): v13a on 8-11 and v13b on 12-15, once round 3's stage B is done there (`queue_v13.sh`).
 
+v14 (31 pairs, `pairs_v14.tsv`, seed 20270101, offset 34, `pairs_v13.tsv` added to `--exclude-pairs`, and the first
+draw with `--dedup-by macro`, which compares blocks by macro name so that a design taped out on two shuttles counts
+once; split 1-16, 17-31): v14a on 12-15 after v13b, v14b on 0-3 after v12c (`queue_v14.sh`). With the default
+(`component`) the same command reproduces `pairs_v13.tsv` for v13's arguments, and for v13's arguments `macro`
+leaves out the two pairs `compose/dedup.py` dropped from v13a. From v12c on, each select file is filtered by
+`compose/dedup.py` before generation (`select_<chunk>_dedup.tsv`).
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reran locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`): `stage1_v9b.jsonl`, `stage2_v9b.jsonl`,
 `select_v9b.tsv`, `select_v9b_r7.tsv`.
