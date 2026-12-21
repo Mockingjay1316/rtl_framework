@@ -1,0 +1,19 @@
+{
+ "ttsky26a__tt_um_mng2_2ncos": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1247.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.250039218629453,
+  "stage_b_pass": [
+   "R1",
+   "R4"
+  ],
+  "gpl_target_pct": 69
+ }
+}

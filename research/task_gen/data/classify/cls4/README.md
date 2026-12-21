@@ -28,8 +28,11 @@ v13a), `cls4B4` (the 70 designs that stage A's later flows added to stage B, mov
 slots), `cls4B5` (half of `cls4B4`'s, CPUs 4-7, after `cls4m`), `cls4B6` (CPUs 16-19, after `cls4l2`), `cls4B7` (half
 of `cls4B`'s, two floating slots) and `cls4B8` (half of `cls4B5`'s, one floating slot). `cfeed.sh` adds the stage-B
 designs that gain a passing recipe to stage C while stage C's loop is busy and runs them in `cls4C2` on one more
-floating slot. `round2.py` reads `<dir>2`, `<dir>3`, ... with each stage dir, so no design runs twice. `stageA_flows.jsonl` concatenates `cls4l`, `cls4l2`, `cls4m` and `cls4m2` (`stageA_plan_m2.json` is the part
-moved to `cls4m2`; before this commit it left out `cls4m2`'s 24 flows, none of them a task's design); the
+floating slot; `cls4C3` took half of `cls4C2`'s unstarted designs on CPUs 4-7, and `cls4C4` one of its last two on a
+floating slot. `round2.py` reads a stage-B or stage-C dir's twins `<dir>2`, `<dir>3`, ... with it (the stage-A dirs
+are named on its command line, as in `cls4B_loop.sh`), so no design runs twice. `stageA_flows.jsonl` concatenates
+`cls4l`, `cls4l2`, `cls4m` and `cls4m2` (`stageA_plan_m2.json` is the part moved to `cls4m2`; until commit 49118cc6
+it left out `cls4m2`'s 24 flows, none of them a task's design); the
 `stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
 
 **Checks before a task is made**, as in round 3: the repo has not given a task already and no task has the
@@ -90,6 +93,9 @@ cannot be checked at gate level and is not added.
 | closure-cesarjhf_calcuchiquita | 20 ns | R1 | all but SD4 | slew (2 nets); an easy one |
 | closure-osrodas007_3shield_dycde_v1 | 20 ns | R1 | all but SD4 | slew (3 nets); an easy one |
 | closure-sahil_qspi_sram | 20 ns | R4 | R4, R5, R7, D4R4 | slew (3 nets) |
+| closure-trewlyvuive_4bitcomp | 50 ns | R4 | R4, D4R4 | slew (2 nets) |
+| closure-justice_lif | 20 ns | D4R4 | D4R4 | slew (16 nets); fills 61% of the core, t+1..t+4 for the noise test |
+| closure-sidisnotacoder_approx_mult | 20 ns | D4R1 | D4R1, D4R4 | slew (24 nets) |
 
 ## Not added
 

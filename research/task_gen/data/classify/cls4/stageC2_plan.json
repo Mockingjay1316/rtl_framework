@@ -490,21 +490,6 @@
    "R4"
   ]
  },
- "ttsky26e__tt_um_sidisnotacoder_approx_mult": {
-  "period": 20,
-  "oracle_variant": "orig",
-  "L": 0,
-  "tt_flags": [
-   "slew"
-  ],
-  "tt_cells": "809.0",
-  "tiles": "1x1",
-  "default": "fail:slew",
-  "default_setup": 3.6511132928227745,
-  "stage_b_pass": [
-   "D4R4"
-  ]
- },
  "ttsky26b__tt_um_auth_dmac": {
   "period": 15.151515,
   "oracle_variant": "orig",

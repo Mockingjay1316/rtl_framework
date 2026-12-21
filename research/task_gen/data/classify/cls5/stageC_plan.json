@@ -121,5 +121,164 @@
    "R1",
    "R4"
   ]
+ },
+ "ttsky26a__tt_um_nebula": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1054.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.251852434924553,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_BFD100_Logic": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "665.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.624538660686857,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_isalopez9_memory_game": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "525.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.567669149976591,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_morse_code": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "985.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.986054821260193,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_cfar_nobuzzer": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "572.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 70.31061443185612,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_fibonacci_JoaoBortolace": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1024.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.010786594145416,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_katomata": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1194.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.285121267999076,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_Median_MAD": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "811.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.577348407645928,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26c__tt_um_costinemanuelv_gps_daily_trigger": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1255.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.721394298049815,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_gina_env_monitor": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "1311.0",
+  "tiles": "1x1",
+  "default": "fail:slew,cap",
+  "default_setup": 5.817580359887685,
+  "stage_b_pass": [
+   "D4R4"
+  ]
  }
 }

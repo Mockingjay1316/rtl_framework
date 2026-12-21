@@ -429,6 +429,33 @@ t_trewlyvuive_4bitcomp() { local PB=stageB8 PC=stageC2; g closure --design $P/tt
   --oracle-note "$FOUND R4 and D4R4 pass. R5 leaves 2 slew violations, R7 (R4 plus post-GRT resizer timing) 5, R6 17, R3 (R7 plus heuristic diodes) 28, SD4 36, R1 68 and D4R1 144; the density perturbations leave 3-8." \
   --oracle-flow-sec 102.0; }
 
+# justice_lif (ttsky26e, JusticeRebrovich/tt-lif-neuron), 20 ns (overflows cls4B7 and cls4C2): only D4R4 passes; the
+# design fills 61% of the core, so its density perturbations are clamped (noise_eff/clampC13)
+t_justice_lif() { local PB=stageB7 PC=stageC2; g closure --design $P/ttsky26e__tt_um_justice_lif --oracle D4R4 --controls D4R1 SD4 R4 R6 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 16 nets violate max transition (172 pins, by up to 0.24 ns; weak 1x repair buffers drive all 16)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that leave out 1x buffers on AREA 0 synthesis miss setup: R3 by 0.46 ns (28 slew violations left), R7 by 0.48 ns, R4 by 0.83 ns and R5 by 0.95 ns (4); R6 leaves 20 slew violations, SD4 and D4R1 34 each, and R1 40. $(clamp 61.0 60 62 172 63-66 "120-153")" \
+  --oracle-flow-sec 174.0; }
+
+# sidisnotacoder_approx_mult (ttsky26e, RVCE-ECE: an approximate/exact Dadda multiplier), 20 ns (overflows cls4B7 and
+# cls4C4): only DELAY 4 synthesis with repair passes
+t_approx_mult() { local PB=stageB7 PC=stageC4; g closure --design $P/ttsky26e__tt_um_sidisnotacoder_approx_mult --oracle D4R1 --controls SD4 R4 R7 R6 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 24 nets violate max transition (253 pins, by up to 0.49 ns; weak 1x repair buffers drive all 24)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. R4 and R7 leave 5 slew violations each, SD4 22, R6 30, R3 (R7 plus heuristic diodes) 38 and R1 60, and the density perturbations 244-282; R5 stops at the 7 GiB memory cap in post-GPL repair." \
+  --oracle-flow-sec 80.0; }
+
+# nityashah1811_cnn_accel (ttsky26e, nityashah1811/tt-cnn-accel), 25 ns (its TT clock; overflows cls4B7 and cls4C2):
+# only R4 and R7 pass
+t_nityashah_cnn_accel() { local PB=stageB7 PC=stageC2; g closure --design $P/ttsky26e__tt_um_nityashah1811_cnn_accel --oracle R4 --controls R5 D4R4 R3 R6 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 46 nets violate max transition (468 pins, by up to 0.81 ns; weak 1x repair buffers drive 40 of them, logic cells 6), and 1 pin violates max capacitance" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. D4R4 leaves 2 slew violations, R5 3, R3 (R7 plus heuristic diodes) 44, D4R1 82, R6 92, SD4 126 and R1 208, and the density perturbations 408-452." \
+  --oracle-flow-sec 141.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -440,6 +467,6 @@ t_trewlyvuive_4bitcomp() { local PB=stageB8 PC=stageC2; g closure --design $P/tt
 # Not added (no clean control: every recipe passes, SD4 included): ALU_Porca, synapticrw_lif_neuron.
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder alu_secuencial calcuchiquita osrodas007_3shield sahil_qspi_sram trewlyvuive_4bitcomp"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder alu_secuencial calcuchiquita osrodas007_3shield sahil_qspi_sram trewlyvuive_4bitcomp justice_lif approx_mult nityashah_cnn_accel"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

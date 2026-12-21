@@ -18,7 +18,9 @@ Their git remotes match none of the 775 repos prepared before and none repeats w
 a floating slot (`../cls4/overflow.sh`; `stageA_plan_l.json` is `cls5l`'s plan before the move, `stageA_plan_l2.json`
 the moved part), and the stage-B loop was swapped for `cls5B_loop2.sh`, which also reads `cls5l2`. Once `cls5m` was
 done and `cls5l` had one design left, half of stage B's unstarted designs moved to `cls5B2` on CPUs 4-7, 8-11 and 12-15, and the stage-C loop was swapped
-for `cls5C_loop2.sh`, which also waits for `cls5B2`.
+for `cls5C_loop2.sh`, which also waits for `cls5B2`. After composite chunk v16a, half of stage B's unstarted
+designs (7) moved to `cls5B3` on CPUs 16-19, and the stage-C loop was swapped again for `cls5C_loop3.sh`, which waits
+for every stage-B twin.
 Stage A is done: all 134 ran a default flow.
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
@@ -34,6 +36,8 @@ Stage A is done: all 134 ran a default flow.
 | closure-algofoogle_vga | 40 ns | R4 | R4, R7 | slew (38 nets); three perturbations clamped, t+2..t+4 for the noise test |
 | closure-chiranjitpatel_multiplier | 20 ns | D4R1 | D4R1, D4R4 | setup on input-to-output paths (-0.38 ns); ttcad25a's tt_um_multiplier, named after its repo |
 | closure-will_keen_solitaire | 20 ns | R7 | R7, D4R4 | slew (25 nets) |
+| closure-mng2_2ncos | 20 ns | R1 | R1, R4, R7 | slew (9 nets); fills 68% of the core, t+1..t+4 for the noise test |
+| closure-nebula | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (8 nets) |
 
 ## Not added
 
@@ -41,3 +45,6 @@ Stage A is done: all 134 ran a default flow.
 |---|---|
 | tt09 Nishanth_RISCV (Nishanth2969/TT_RISCV) | a copy: KoushikCSN_RISCV's 14 RTL files but for the top module's name (`closure-koushikcsn_riscv`, round 4), with the same failure (`classify/dup_check.py`) |
 | tt09 riscv_mini (RickGao/RISC-V-Mini) | the same design again: its top includes KoushikCSN_RISCV's `alu2.v` and `register2.v` (as `alu.v`, `register.v`), the only files that top uses, and every recipe gives the same result |
+| ttsky26b morse_code (IsaiSHL/IEEE_NanoIPN_D3) | a copy: nlanderso_morse_code's 4 RTL files but for `tt_um_*` names (`closure-nlanderso_morse_code`, round 4); the same account's IEEE_NanoIPN_D1 was the copy of 8_bit_cpu removed earlier |
+| ttsky26a cfar_nobuzzer | no clean control: every recipe passes, SD4 included |
+| ttsky26b isalopez9_memory_game | every recipe but SD4 passes, but the R1, R4, R6 and D4R1 netlists all fail the gate-level screen the same way (seed 1: an X on `uo_out` at cycle 24 where the reference has 0) |

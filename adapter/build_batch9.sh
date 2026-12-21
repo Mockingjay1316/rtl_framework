@@ -70,11 +70,41 @@ t_will_keen_solitaire() { g closure --design $P/ttsky25a__tt_um_will_keen_solita
   --oracle-note "$FOUND R7 and D4R4 pass. R4 leaves 7 slew violations (R7 adds post-GRT resizer timing to R4), R5 16, SD4 29, R3 (R7 plus heuristic diodes) 52, D4R1 56, R6 82 and R1 222; the density perturbations leave 182-254." \
   --oracle-flow-sec 89.0; }
 
+# mng2_2ncos (ttsky26a, mng2/tt09-wokwi), 20 ns (stage-B overflow cls5B2): the design fills 68% of the core, so its
+# density perturbations are clamped (noise_eff/clampC12). R1, R4 and R7 pass
+t_mng2_2ncos() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_mng2_2ncos --oracle R1 --controls R6 R3 SD4 \
+  --passing-recipes "R1, R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (98 pins, by up to 0.17 ns; weak 1x repair buffers drive 8 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R4, R7")" \
+  --oracle-note "$FOUND R1, R4 and R7 pass. R6 (R1 without diodes) leaves 11 slew violations, R3 (R7 plus heuristic diodes) 14, SD4 136 and D4R1 324; D4R4 runs into the 30-minute cap in detailed routing, and R5 fails detailed placement during clock-tree synthesis. $(clamp 68.2 60 69 98 70-73 "88-107")" \
+  --oracle-flow-sec 80.0; }
+
+# nebula (ttsky26a, Victorvkk38596/TTSKY26a_submission), 20 ns (stage-B overflow cls5B2)
+t_nebula() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_nebula --oracle R4 --controls R6 R1 D4R1 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 8 nets violate max transition (83 pins, by up to 0.43 ns; weak 1x repair buffers drive all 8)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. R6 leaves 11 slew violations, R1 and D4R1 22 each and SD4 33, and the density perturbations 66-107." \
+  --oracle-flow-sec 94.0; }
+
+# BFD100_Logic (ttsky26b, bekaben/BFD1000_LineFolower_SKY26b: a line follower), 20 ns (stage-B overflow cls5B2)
+t_bfd100_logic() { local PB=stageB2; g closure --design $P/ttsky26b__tt_um_BFD100_Logic --oracle R4 --controls R3 R6 SD4 R1 \
+  --passing-recipes "R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 4 nets violate max transition (41 pins, by up to 0.06 ns; weak 1x repair buffers drive all 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. R3 (R7 plus heuristic diodes) leaves 14 slew violations, R6 16, SD4 20 and R1 32, and the density perturbations 30-61." \
+  --oracle-flow-sec 108.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
 # are KoushikCSN_RISCV's alu2.v and register2.v, the only files that top uses; the tops differ in comments, and every recipe
 # gives the same result.
+# Not added: isalopez9_memory_game (ttsky26b; every recipe but SD4 passes): the R1, R4, R6 and D4R1 netlists all fail the
+# gate-level screen the same way (seed 1: an X on uo_out at cycle 24 where the reference has 0).
+# Not added: ttsky26b's morse_code (IsaiSHL/IEEE_NanoIPN_D3) is a copy of nlanderso_morse_code (closure-nlanderso_morse_code,
+# batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
+# Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic"
 for t in ${@:-$TASKS}; do "t_$t"; done
