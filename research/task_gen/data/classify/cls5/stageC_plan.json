@@ -1,0 +1,32 @@
+{
+ "tt09__tt_um_Nishanth_RISCV": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "836.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -0.7916174606556378,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_mroblesh": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "696.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.9658908390943735,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ }
+}

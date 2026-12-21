@@ -32,7 +32,8 @@ floating slot. `round2.py` reads `<dir>2`, `<dir>3`, ... with each stage dir, so
 moved to `cls4m2`; before this commit it left out `cls4m2`'s 24 flows, none of them a task's design); the
 `stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
 
-**Checks before a task is made**, as in round 3: the repo has not given a task already, the density perturbations
+**Checks before a task is made**, as in round 3: the repo has not given a task already and no task has the
+same RTL (`classify/dup_check.py`, from axi4lite_top on: a copy in another repo differs at most in `tt_um_*` names), the density perturbations
 change the placement (`noise_check.py`; where some do not, more perturbations above the raised target, kept in
 `../noise_eff/`), the oracle netlist passes the grader's gate-level check (`gl_screen.py`), and the oracle flow's
 peak memory is far from the 8 GB cap. Where the reference simulation leaves 10% or more of the output bit-cycles
@@ -73,6 +74,9 @@ cannot be checked at gate level and is not added.
 | closure-lstm_wakeword | 20 ns | SD4 | all but R1, R6 | slew (10 nets); an easy one |
 | closure-hdc_classifier | 20 ns | SD4 | all but R1, D4R1 | slew (6 nets); an easy one |
 | closure-manasvibhat_bloom_filter | 20 ns | R7 | R7, D4R4 | slew (31 nets) |
+| closure-joram200 | 20 ns | R4 | R4 | slew (11 nets); fills 78% of the core, so DELAY 4 synthesis does not fit; t+1..t+4 for the noise test |
+| closure-aesa_brain | 20 ns | R4 | R4, R7, D4R4 | slew (22 nets) |
+| closure-hazem_marar_apu | 20 ns | SD4 | all but R1 | slew (6 nets); an easy one; ttsky26a's tt_um_top, named after its repo |
 
 ## Not added
 
@@ -82,3 +86,4 @@ cannot be checked at gate level and is not added.
 | ttcad25a wokwi_422960078645704705 | SD4 passes and only R5 fails; the SD4 netlist fails the gate-level screen (X from cycle 9) |
 | roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan, pulse_stretcher, happy_birthday | no clean control: every recipe passes, SD4 included |
 | bovi_cable_tester, stopwatchtop | noise: a density perturbation passes |
+| ttsky26a axi4lite_top (cccir/ttsky-CCCIR_AXI_Lite) | a copy: its RTL is closure-sriaxi4lite_top's (round 3, another repo) file for file, with the same config and the same 4 slew violations (`dup_check.py`) |

@@ -295,14 +295,9 @@ t_aesa_brain() { local PB=stageB8; g closure --design $P/ttsky26e__tt_um_aesa_br
   --oracle-note "$FOUND R4, R7 and D4R4 pass. R5 leaves 7 slew violations and misses setup by 0.53 ns (DELAY 1 synthesis), SD4 42, D4R1 44, R6 46, R3 (R7 plus heuristic diodes) 51 and R1 121; the density perturbations leave 228-239." \
   --oracle-flow-sec 137.0; }
 
-# axi4lite_top (ttsky26a, an AXI4-Lite slave), 20 ns (overflows cls4B3 and cls4C2): DELAY 4 synthesis with R1's
-# repair passes, and so do R5 and D4R4
-t_axi4lite_top() { local PB=stageB3 PC=stageC2; g closure --design $P/ttsky26a__tt_um_axi4lite_top --oracle D4R1 --controls SD4 R1 R4 R6 \
-  --passing-recipes "D4R1, R5, D4R4" --cls tool-limited \
-  --fail-note "the flow finishes but 4 nets violate max transition (44 pins, by up to 0.11 ns; weak 1x repair buffers drive all 4)" \
-  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R1, R5, D4R4")" \
-  --oracle-note "$FOUND D4R1, R5 and D4R4 pass. R4 and R7 leave 4 slew violations each, R6 9, R3 14, R1 18 and SD4 20; the density perturbations leave 33 each." \
-  --oracle-flow-sec 76.0; }
+# Not added: axi4lite_top (ttsky26a, cccir/ttsky-CCCIR_AXI_Lite) is a copy of round 3's sriaxi4lite_top
+# (closure-sriaxi4lite_top, cyrilprasannarajp/Sri_Shakti_Ins_AXI_lite): the same RTL file for file but for tt_um_* names,
+# the same config and the same 4 slew violations (research/task_gen/classify/dup_check.py).
 
 # top (ttsky26a, Hazem-Marar/APU: an approximate logic unit), 20 ns (overflows cls4B6 and cls4C2): an easy one;
 # DELAY 4 synthesis alone passes, and so does every other recipe but R1. The macro name is generic, so the task is named
@@ -314,6 +309,15 @@ t_hazem_marar_apu() { local PB=stageB6 PC=stageC2; g closure --name closure-haze
   --oracle-note "$FOUND Every recipe but R1 passes: SD4, R3, R4, R5, R6, R7, D4R1 and D4R4. R1 leaves 14 slew violations and the density perturbations 44-77, so the task is easy but not noise." \
   --oracle-flow-sec 47.0; }
 
+# usu_AXIS_MVMul (ttsky26a, an AXI-Stream matrix-vector multiplier), 20 ns (overflows cls4B6 and cls4C2): only D4R4
+# passes; leaving out 1x buffers fixes slew but costs setup on AREA 0 synthesis
+t_usu_axis_mvmul() { local PB=stageB6 PC=stageC2; g closure --design $P/ttsky26a__tt_um_usu_AXIS_MVMul --oracle D4R4 --controls R4 R3 D4R1 SD4 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 15 nets violate max transition (154 pins, by up to 0.32 ns; weak 1x repair buffers drive 14 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. The recipes that leave out 1x buffers on AREA 0 synthesis fix slew but miss setup: R3 by 0.32 ns, R4 and R7 by 0.81 ns, and R5 (DELAY 1 synthesis) by 0.97 ns with 11 slew violations. D4R1 leaves 75 slew violations, R6 40, R1 134 and SD4 140; the density perturbations leave 113-161." \
+  --oracle-flow-sec 80.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -324,6 +328,6 @@ t_hazem_marar_apu() { local PB=stageB6 PC=stageC2; g closure --name closure-haze
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain axi4lite_top hazem_marar_apu"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

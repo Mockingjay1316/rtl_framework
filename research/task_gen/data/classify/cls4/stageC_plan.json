@@ -384,5 +384,53 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_duarte_diamantino_lifi_tx": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "637.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.373854069394936,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_ew_iqmag": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1061.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.451081407216606,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_fc_pong_ai": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1223.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.498581190445553,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }

@@ -15,3 +15,16 @@ Their git remotes match none of the 775 repos prepared before and none repeats w
 (`cls5m`). Stages B and C (`cls5B_loop.sh`, `cls5C_loop.sh`) follow as in round 4, each on one floating slot.
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
+
+## Tasks
+
+`adapter/build_batch9.sh`.
+
+| task | clock | oracle | passing recipes | failure |
+|---|---|---|---|---|
+
+## Not added
+
+| design | why |
+|---|---|
+| tt09 Nishanth_RISCV (Nishanth2969/TT_RISCV) | a copy: KoushikCSN_RISCV's 14 RTL files but for the top module's name (`closure-koushikcsn_riscv`, round 4), with the same failure (`classify/dup_check.py`) |

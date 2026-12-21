@@ -11,7 +11,7 @@
 # adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll
 # kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng alu_7bits
 # digit_serial_divider alu8_serial pro_clk hardware_utf8 securekey poket_animal fedmodel rtfce ipv4_filter cpu4
-# siameee_alu logic_lock configurable_pwm mcap_rx_uart uart_crc_cmd cpu8b;
+# siameee_alu logic_lock configurable_pwm mcap_rx_uart uart_crc_cmd;
 # default all). PB=stageB2 points prov() at the overflow stage-B file for designs that ran there. Re-running regenerates a
 # task with a new hidden seed, so name only the tasks to (re)build.
 set -euo pipefail
@@ -522,14 +522,9 @@ t_uart_crc_cmd() { g closure --design $P/ttsky26e__tt_um_rvce_uart_crc_cmd --ora
   --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. D4R1 and D4R4 pass. R4 and R7 clear the slew but miss setup on input-to-register paths by 0.33 ns (3 endpoints), and R3 by 0.58 ns with 10 slew violations; R1 leaves 75 slew violations, R6 37 and SD4 33; R5 fails detailed placement (DPL-0036), and the density perturbations leave 74 each. The design fills 64.7% of the core, more than its configured 60% placement density, so global placement raises the target to 65% (GPL-0302) and the four density perturbations n-2..n+2 place exactly as the starting config does; four perturbations above that target (66-69%, \`research/task_gen/data/classify/noise_eff/\`) leave 66-86 slew violations." \
   --oracle-flow-sec 135.0; }
 
-# ttsky26b's 8_bit_cpu (IsaiSHL/IEEE_NanoIPN_D1), 20 ns: a different project from ttsky26a's 8_bit_cpu above
-# (closure-8_bit_cpu), so the task is named after its shuttle. (ttsky26c's rebeccargb_hardware_utf8 is the same
-# repo and commit as ttsky26b's, closure-rebeccargb_hardware_utf8, and is not added.)
-t_cpu8b() { g closure --name closure-8_bit_cpu_ttsky26b --design $P/ttsky26b__tt_um_8_bit_cpu --oracle R4 --controls R1 R6 SD4 R5 \
-  --passing-recipes "R3, R4, R7, D4R1, D4R4" --cls tool-limited \
-  --fail-note "the flow finishes but 7 nets violate max transition (69 pins, by up to 0.17 ns; logic cells drive 4 of them and weak 1x repair buffers 3)" \
-  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R1, D4R4")" \
-  --oracle-note "It was found by the second classification round, which ran $ALL6 on this design. R3, R4, R7, D4R1 and D4R4 pass. R1 leaves 22 slew violations, R6 11 and SD4 26; R5 misses setup by 0.34 ns with 2, and the density perturbations leave 83-93." \
-  --oracle-flow-sec 105.0; }
+# Removed: ttsky26b's 8_bit_cpu (IsaiSHL/IEEE_NanoIPN_D1). It was added as closure-8_bit_cpu_ttsky26b, "a different
+# project from ttsky26a's", but its RTL is ttsky26a's (wentansu/ECE298A-8-bit-CPU, closure-8_bit_cpu) file for file,
+# with the same config, so the task repeated closure-8_bit_cpu (research/task_gen/classify/dup_check.py). (ttsky26c's
+# rebeccargb_hardware_utf8 is the same repo and commit as ttsky26b's, closure-rebeccargb_hardware_utf8, and is not added.)
 
-for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng alu_7bits digit_serial_divider alu8_serial pro_clk hardware_utf8 securekey poket_animal fedmodel rtfce ipv4_filter cpu4 siameee_alu logic_lock configurable_pwm mcap_rx_uart uart_crc_cmd cpu8b}"; do for u in $t; do "t_$u"; done; done
+for t in "${@:-skyking uart_mvm customalu voting top_axis_uart cpu8 alu_bns d_monteiro dff_mem purdue_uart rule30_vga bcr ps2_decoder haydenevans play_tune morse_keyer tc503 sai222777 felixzhou rh_bf adc3542 rsa_simple ucl_display bb5 bit_clock minsky prism motor_ctrl vga_project ttsky26a_demo william_pll kripto opensilicon dot4 arc_angel_alu tinyscope32 prog audio_chip strasti tinydma lfsr_prng alu_7bits digit_serial_divider alu8_serial pro_clk hardware_utf8 securekey poket_animal fedmodel rtfce ipv4_filter cpu4 siameee_alu logic_lock configurable_pwm mcap_rx_uart uart_crc_cmd}"; do for u in $t; do "t_$u"; done; done

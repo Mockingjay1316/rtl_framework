@@ -257,8 +257,9 @@ fail detailed placement). Three more: rebeccargb_hardware_utf8 (D4R4, the only p
 AREA 0 recipes miss setup by 1.45-2.14 ns), arminkardovic_montenegro_securekey (D4R4; no AREA 0 recipe clears the
 slew) and poket_animal (R1, easy). sandsim_Alden_G878 was dropped like rejunity_vga_logo: its only passing netlist
 (D4R4) fails the gate-level check. The last ten: rowles_fedmodel (R1, easy), rtfce, smunigan_ipv4_filter,
-so_reire_logic_lock, configurable_pwm, mcap_rx_uart and ttsky26b's 8_bit_cpu (R4; a different project from
-ttsky26a's, so its task is `closure-8_bit_cpu_ttsky26b`), crissag53_cpu4 (R1), siameee_alu (D4R4 only; every AREA 0
+so_reire_logic_lock, configurable_pwm, mcap_rx_uart and ttsky26b's 8_bit_cpu (R4; taken for a different project
+from ttsky26a's and added as `closure-8_bit_cpu_ttsky26b`, it is removed: its RTL and config are ttsky26a's, so it
+repeated `closure-8_bit_cpu`; see "Copies in other repos" below), crissag53_cpu4 (R1), siameee_alu (D4R4 only; every AREA 0
 recipe misses setup on register-to-output paths) and rvce_uart_crc_cmd (D4R4; R4 and R7 miss setup on input paths
 by 0.33 ns).
 
@@ -324,6 +325,17 @@ closure task found 15 committed tasks (rounds 1-3) with fewer than four perturba
 Each ran more perturbations above the clamp (n+3..n+5, or the new recipe t+K: K points above the target placement
 used) until it had four that change the placement; all of them fail, so no task changes, and the 15 READMEs now say
 so. noise_check runs on each candidate from now on.
+
+**Copies in other repos (`classify/dup_check.py`).** The draw drops designs whose repo gave a design before, but a
+design copied into another repo gets through: tt09's Nishanth_RISCV is KoushikCSN_RISCV (`closure-koushikcsn_riscv`)
+but for the top module's name, and ttsky26a's axi4lite_top is round 3's sriaxi4lite_top. `dup_check.py` hashes a
+candidate's RTL files with `tt_um_*` names normalized and lists the closure tasks that hold half of them or more; it
+runs on each candidate from round 4's axi4lite_top on. Run over the committed tasks, it finds one repeat, which is
+removed: `closure-8_bit_cpu_ttsky26b` (round 2) has `closure-8_bit_cpu`'s RTL and config file for file. Other overlaps
+are template files (the VGA playground's `hvsync_generator.v` and `palette.v`, TT's `project.v` wrapper, `gamepad_pmod.v`,
+`cells.v`); three VGA tasks share one bitmap-display `project.v` but draw different bitmaps and fail differently. The
+pipeline tasks have no two with the same RTL, and no two composite tasks have the same two blocks by content (a
+block's copy on side `a` and `b` differs only in its `a_`/`b_` module prefixes).
 
 
 ### Classification round 5 (running, `data/classify/cls5/`)
@@ -566,7 +578,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2 and v14 1 so far (28 of 28 validated; v14b's is validating).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2 and v14 2 (29 of 29 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -668,7 +680,7 @@ chunks (`queue_v14.sh`).
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v14a (local) | 16 | 16 | 8 | 1 | 9, all validate |
-| v14b (local) | 15 | 15 | 11 | 1 | 11 validate; the R7 one is validating |
+| v14b (local) | 15 | 15 | 11 | 1 | 12, all validate |
 
 **Sixteenth round (v15, 34 pairs)**: seed 20270102, offset 35, `--dedup-by macro`; two local chunks (`queue_v15.sh`):
 v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`; running.

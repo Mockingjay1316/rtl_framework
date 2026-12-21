@@ -86,7 +86,7 @@ perturbations fail):
 | `closure-configurable_pwm` | R4 | R5, R7, D4R4 | R3, R1, R6, SD4, D4R1 | needs the 1x-buffer exclusion and no heuristic diodes |
 | `closure-mcap_rx_uart` | R4 | R3, R5, R7 | R1, R6, SD4 | D4R1 and D4R4 stop at the memory cap |
 | `closure-rvce_uart_crc_cmd` | D4R4 | D4R1 | R4, R7, R1, SD4 | R4 and R7 miss setup on input paths by 0.33 ns |
-| `closure-8_bit_cpu_ttsky26b` | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | ttsky26b's 8_bit_cpu, a different project from ttsky26a's |
+| ~~`closure-8_bit_cpu_ttsky26b`~~ | R4 | R3, R7, D4R1, D4R4 | R1, R6, SD4, R5 | removed: ttsky26b's 8_bit_cpu has ttsky26a's RTL and config file for file, so it repeated `closure-8_bit_cpu` |
 
 barrylee911 through lmdp0411 (eight), sumedh350_dot4 and bennett_miller ran stage B in the overflow dir; their READMEs
 point at `stageB2_flows.jsonl`.
@@ -104,8 +104,9 @@ sandsim_Alden_G878 (only D4R4 passes timing; its netlist fails the gate-level ch
 RTL leaves 37% of checked bits X and the netlist turns 1,983 more into X). Also not added: rohan_j_r_adaptive_adder (a density
 perturbation passes), harshilkundety_ro_trng (a ring-oscillator TRNG), tinymppt (no clean control: every AREA 0
 recipe passes and the DELAY 4 + repair recipes stop at the memory cap) and ttsky26c's rebeccargb_hardware_utf8 (the
-same repo and commit as ttsky26b's). ttsky26b's 8_bit_cpu is a different project from ttsky26a's and is named
-`closure-8_bit_cpu_ttsky26b`.
+same repo and commit as ttsky26b's). ttsky26b's 8_bit_cpu was taken for a different project from ttsky26a's (another
+repo) and added as `closure-8_bit_cpu_ttsky26b`; its RTL and config are ttsky26a's file for file, so it repeated
+`closure-8_bit_cpu` and is removed (`classify/dup_check.py`).
 
 `stageB2_plan.json` / `stageB2_flows.jsonl`: 38 designs moved from stage B's queue (none of their flows had
 started) to an overflow dir run on floating slots `0-19 0-19`, because stage B's pinned slots had fallen behind
