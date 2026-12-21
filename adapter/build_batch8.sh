@@ -58,6 +58,26 @@ t_nlanderso_morse() { g closure --design $P/ttsky26b__tt_um_nlanderso_morse_code
   --oracle-note "$FOUND R3, R4, R7 and D4R4 pass. R5 leaves 2 slew violations, SD4 8, D4R1 10, and R1 and R6 31 each; the density perturbations leave 11-48." \
   --oracle-flow-sec 100.0; }
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse"
+# fp_id, 20 ns (overflow stage B). D4R4 reaches the memory cap: not a control.
+t_fp_id() { local PB=stageB2; g closure --design $P/ttsky26a__tt_um_fp_id --oracle R4 --controls R1 R6 SD4 D4R1 \
+  --passing-recipes "R3, R4, R5, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (106 pins, by up to 0.31 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7")" \
+  --oracle-note "$FOUND R3, R4, R5 and R7 pass: the recipes that exclude 1x buffers. D4R1 leaves 12 slew violations, R6 22, R1 33 and SD4 53, and D4R4 runs out of memory (8 GB) in the post-placement repair; the density perturbations leave 116-128." \
+  --oracle-flow-sec 127.0; }
+
+# puf (ttsky26b), 20 ns: an LFSR-driven emulation of a ring-oscillator PUF, fully synchronous
+t_puf() { g closure --design $P/ttsky26b__tt_um_puf --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (90 pins, by up to 0.33 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R5 leaves 2 slew violations and R3 (R7 plus heuristic diodes) 22; R6 leaves 49, D4R1 55, R1 105 and SD4 106, and the density perturbations 74-93." \
+  --oracle-flow-sec 95.0; }
+
+# Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
+# no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
+# bit-cycles); the check would compare only the constant uio_out and uio_oe.
+
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

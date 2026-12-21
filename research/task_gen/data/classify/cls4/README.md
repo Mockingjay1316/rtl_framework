@@ -28,7 +28,9 @@ moved to `cls4B2` on a second floating slot. `stageA_flows.jsonl` concatenates `
 **Checks before a task is made**, as in round 3: the repo has not given a task already, the density perturbations
 change the placement (`noise_check.py`; where some do not, more perturbations above the raised target, kept in
 `../noise_eff/`), the oracle netlist passes the grader's gate-level check (`gl_screen.py`), and the oracle flow's
-peak memory is far from the 8 GB cap.
+peak memory is far from the 8 GB cap. Where the reference simulation leaves 10% or more of the output bit-cycles
+X, the RTL is read to see which outputs: an undriven `uio_out` is harmless, but a design whose `uo_out` stays X
+cannot be checked at gate level and is not added.
 
 ## Tasks (`adapter/build_batch8.sh`)
 
@@ -38,3 +40,11 @@ peak memory is far from the 8 GB cap.
 | closure-i2c | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (13 nets); n-2, n-1 vacuous (60%), n+1..n+4 fail |
 | closure-digital_clock_example | 20 ns | R1 | every repair recipe but R5 | slew (6 nets) |
 | closure-nlanderso_morse_code | 20 ns | R4 | R3, R4, R7, D4R4 | slew (2 nets) |
+| closure-fp_id | 20 ns | R4 | R3, R4, R5, R7 | slew (10 nets) |
+| closure-puf | 20 ns | R4 | R4, R7, D4R4 | slew (9 nets) |
+
+## Not added
+
+| design | why |
+|---|---|
+| tt09 tt_um_project (a LIF neuron) | its clock divider has no reset, so every `uo_out` bit is X in simulation after reset; the gate-level check would compare only the constant `uio_out` and `uio_oe` |

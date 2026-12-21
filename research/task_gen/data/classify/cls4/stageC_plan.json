@@ -93,5 +93,21 @@
    "D4R4",
    "R4"
   ]
+ },
+ "tt09__tt_um_project": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "534.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.787409382206388,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }
