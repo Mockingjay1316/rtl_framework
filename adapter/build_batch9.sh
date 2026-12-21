@@ -42,11 +42,39 @@ t_uartmain() { g closure --design $P/ttcad25a__tt_um_UartMain --oracle R6 --cont
   --oracle-note "$FOUND R4, R5, R6, R7, D4R1 and D4R4 pass. R1 leaves 16 slew violations, SD4 22 and R3 (R7 plus heuristic diodes) 42, and the density perturbations 22-52." \
   --oracle-flow-sec 70.0; }
 
+# algofoogle_vga (ttcad25a, algofoogle/ttihp25a-tt10-vga), 40 ns: only R4 and R7 pass. The design fills 60.2% of the
+# core, so three of its density perturbations are clamped (noise_eff/clampC10)
+t_algofoogle_vga() { g closure --design $P/ttcad25a__tt_um_algofoogle_vga --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 38 nets violate max transition (406 pins, by up to 0.69 ns; weak 1x repair buffers drive 36 of them, logic cells 2)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. R3 (R7 plus heuristic diodes) leaves 16 slew violations, R6 67, R1 121, SD4 199 and D4R1 264; D4R4 runs into the 30-minute cap in detailed routing and R5 stops at the 7 GiB memory cap in post-GPL repair. The design fills 60.2% of the core, more than its configured 60% placement density, so global placement raises the target to 61% (GPL-0302): n-2, n-1 and n+1 (which asks for exactly 61%) place as the starting config does (406 slew violations each), and only n+2 (62%) changes the placement (386); three perturbations above it (63-65%, \`research/task_gen/data/classify/noise_eff/\`) leave 296-373." \
+  --oracle-flow-sec 115.0; }
+
+# multiplier (ttcad25a, ChiranjitPatel/tt10-multiplier_UART_SPI: a Vedic multiplier behind UART and SPI), 20 ns: the
+# default misses setup on input-to-output paths; only DELAY 4 synthesis with repair fixes it. The macro name is generic,
+# so the task is named after the repo's owner
+t_chiranjitpatel_multiplier() { g closure --name closure-chiranjitpatel_multiplier --design $P/ttcad25a__tt_um_multiplier --oracle D4R1 --controls SD4 R1 R6 R4 \
+  --passing-recipes "D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup on input-to-output paths (-0.38 ns, 2 endpoints)" \
+  --origin-note 'This comes from the fifth classification round (`research/task_gen/README.md` §1, "Classification round 5"): the starting config misses setup on input-to-output paths, four density perturbations fail too, and of the library recipes only the two with DELAY 4 synthesis and repair fix it, so the' \
+  --provenance-note "$(prov "D4R1, D4R4")" \
+  --oracle-note "$FOUND D4R1 and D4R4 pass. SD4 meets setup but leaves 28 slew violations. On AREA 0 synthesis every repair recipe misses setup: R1 by 0.19 ns, R6 by 0.26 ns, R7 by 0.35 ns, R3 by 0.40 ns, R5 by 0.47 ns and R4 by 0.54 ns. The density perturbations miss setup by 0.36-0.89 ns." \
+  --oracle-flow-sec 84.0; }
+
+# will_keen_solitaire (ttsky25a, will-keen/tiny-tapeout), 20 ns: R7 (R4 with post-GRT resizer timing) and D4R4 pass
+t_will_keen_solitaire() { g closure --design $P/ttsky25a__tt_um_will_keen_solitaire --oracle R7 --controls R4 R5 SD4 R3 \
+  --passing-recipes "R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 25 nets violate max transition (262 pins, by up to 0.45 ns; weak 1x repair buffers drive 24 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R7, D4R4")" \
+  --oracle-note "$FOUND R7 and D4R4 pass. R4 leaves 7 slew violations (R7 adds post-GRT resizer timing to R4), R5 16, SD4 29, R3 (R7 plus heuristic diodes) 52, D4R1 56, R6 82 and R1 222; the density perturbations leave 182-254." \
+  --oracle-flow-sec 89.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
 # are KoushikCSN_RISCV's alu2.v and register2.v, the only files that top uses; the tops differ in comments, and every recipe
 # gives the same result.
 
-TASKS="mroblesh uartmain"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire"
 for t in ${@:-$TASKS}; do "t_$t"; done

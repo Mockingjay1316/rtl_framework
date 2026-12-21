@@ -386,6 +386,32 @@ t_rot13_encoder() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26d_
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. D4R1 leaves 3 slew violations, R6 10, SD4 33 and R1 54, and the density perturbations 65-99." \
   --oracle-flow-sec 67.0; }
 
+# alu_secuencial (ttsky26d, vicvicvarunis/Tiny-Tapeout-Design-ALU-prefixadder), 20 ns (overflows cls4B5 and cls4C2): the
+# design fills 63% of the core, so its density perturbations are clamped (noise_eff/clampC11)
+t_alu_secuencial() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26d__tt_um_alu_secuencial --oracle R4 --controls R6 SD4 R3 D4R1 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (95 pins, by up to 0.69 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R6 leaves 8 slew violations, SD4 9, R3 (R7 plus heuristic diodes) and D4R1 12 each, R1 16 and R5 54. $(clamp 63.4 60 64 95 65-68 "96-129")" \
+  --oracle-flow-sec 80.0; }
+
+# cesarJHF_CalcuChiquita (ttsky26d, a calculator on VGA), 20 ns (overflows cls4B5 and cls4C2): an easy one; every recipe
+# but SD4 passes
+t_calcuchiquita() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26d__tt_um_cesarJHF_CalcuChiquita --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 2 nets violate max transition (22 pins, by up to 0.10 ns; weak 1x repair buffers drive both)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes: R1, R3, R4, R5, R6, R7, D4R1 and D4R4. SD4 leaves 10 slew violations and the density perturbations 11-22, so the task is easy but not noise." \
+  --oracle-flow-sec 54.0; }
+
+# osrodas007_3shield_dycde_v1 (ttsky26d), 20 ns (overflows cls4B8 and cls4C2): an easy one; every recipe but SD4 passes
+t_osrodas007_3shield() { local PB=stageB8 PC=stageC2; g closure --design $P/ttsky26d__tt_um_osrodas007_3shield_dycde_v1 --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.13 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes: R1, R3, R4, R5, R6, R7, D4R1 and D4R4. SD4 leaves 11 slew violations and the density perturbations 22-33, so the task is easy but not noise." \
+  --oracle-flow-sec 54.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -397,6 +423,6 @@ t_rot13_encoder() { local PB=stageB5 PC=stageC2; g closure --design $P/ttsky26d_
 # Not added (no clean control: every recipe passes, SD4 included): ALU_Porca, synapticrw_lif_neuron.
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc project_fpu erika24 skykey lstm_wakeword hdc_classifier bloom_filter joram200 aesa_brain hazem_marar_apu usu_axis_mvmul lifi_tx zenith_tx26 ew_iqmag nay0805_detector auth_dmac fc_pong_ai urish_rings rot13_encoder alu_secuencial calcuchiquita osrodas007_3shield"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

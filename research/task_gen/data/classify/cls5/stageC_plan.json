@@ -74,5 +74,36 @@
   "stage_b_pass": [
    "R4"
   ]
+ },
+ "ttcad25a__tt_um_multiplier": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup"
+  ],
+  "tt_cells": "603.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio",
+  "default_setup": -0.3788063303586387,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky25a__tt_um_will_keen_solitaire": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "701.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 6.47149196992317,
+  "stage_b_pass": [
+   "D4R4"
+  ]
  }
 }

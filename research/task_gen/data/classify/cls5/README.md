@@ -16,7 +16,9 @@ Their git remotes match none of the 775 repos prepared before and none repeats w
 
 **Overflow.** Once round 4's stage-C loop finished, half of `cls5l`'s unstarted designs (27) moved to `cls5l2` on
 a floating slot (`../cls4/overflow.sh`; `stageA_plan_l.json` is `cls5l`'s plan before the move, `stageA_plan_l2.json`
-the moved part), and the stage-B loop was swapped for `cls5B_loop2.sh`, which also reads `cls5l2`.
+the moved part), and the stage-B loop was swapped for `cls5B_loop2.sh`, which also reads `cls5l2`. When `cls5l` was
+done, half of stage B's unstarted designs moved to `cls5B2` on CPUs 8-11 and 12-15, and the stage-C loop was swapped
+for `cls5C_loop2.sh`, which also waits for `cls5B2`.
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
@@ -27,6 +29,7 @@ the moved part), and the stage-B loop was swapped for `cls5B_loop2.sh`, which al
 | task | clock | oracle | passing recipes | failure |
 |---|---|---|---|---|
 | closure-mroblesh | 20 ns | SD4 | SD4, R5, R6, D4R1, D4R4 | slew (1 net); R3, R4 and R7 fix it but miss setup by 0.03-0.09 ns |
+| closure-uartmain | 20 ns | R6 | R4, R5, R6, R7, D4R1, D4R4 | slew (3 nets) |
 
 ## Not added
 

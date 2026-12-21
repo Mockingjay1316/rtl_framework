@@ -83,6 +83,9 @@ cannot be checked at gate level and is not added.
 | closure-ew_iqmag | 20 ns | R4 | R3, R4, R7, D4R4 | slew (21 nets) |
 | closure-nay0805_detector_de_patrones_generados_aleatoreamente | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (1 net) |
 | closure-auth_dmac | 15.15 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
+| closure-fc_pong_ai | 20 ns | R6 | R4, R6, R7, D4R4 | slew (31 nets); fills 62% of the core, t+1..t+4 for the noise test |
+| closure-urish_rings | 20 ns | SD4 | SD4, D4R1, D4R4 | setup on a register-to-output path (-0.03 ns) |
+| closure-spiralbl0ck_rot13_encoder | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (6 nets) |
 
 ## Not added
 
