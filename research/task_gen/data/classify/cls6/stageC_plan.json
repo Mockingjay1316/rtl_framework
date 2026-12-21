@@ -1,0 +1,85 @@
+{
+ "tt08__tt_um_crispy_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1025.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.82702413924684,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "tt08__tt_um_dpmunit": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "316.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.6508077594377566,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt08__tt_um_yuri_panchul_sea_battle_vga_game": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1840.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 0.36859405460010375,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_A_6_array_multiplier": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "320.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.4879896624910804,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "tt09__tt_um_adder_accumulator_sathworld": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "466.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.795533883508069,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "tt09__tt_um_alf19185_ALU": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "432.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.2925094693700006,
+  "stage_b_pass": [
+   "R1"
+  ]
+ }
+}

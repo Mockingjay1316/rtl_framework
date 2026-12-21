@@ -1,0 +1,18 @@
+{
+ "ttsky26a__tt_um_katomata": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1194.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.285121267999076,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 65
+ }
+}

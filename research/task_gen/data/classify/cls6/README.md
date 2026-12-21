@@ -1,0 +1,47 @@
+# Classification round 6 (cls6)
+
+Rounds 3-5 (`../cls3/`, `../cls4/`, `../cls5/`) drew every distinct-repo design that TT's own metrics mark as
+failing and that has at most 8,000 cells. Round 6 takes the two parts of the pool they left out, and classifies them
+the same way.
+
+**Draw (`draw.json`, `set.txt`).** From `research/task_supply/data/tt_sky130_projects_full.csv`, with the base filter
+of the earlier rounds (Verilog or SystemVerilog, 9 corners, accessible, a license), the designs not prepared in
+rounds 1-5:
+
+- **large**: TT's metrics show a failure (setup, hold, slew, capacitance, antenna or DRC) and the design has more
+  than 8,000 cells;
+- **clean**: TT's metrics show no failure and the design has at most 8,000 cells. TT hardened these with its own
+  flow and versions, so LibreLane 3.0.17 at the TT clock can still fail them.
+
+Large designs that TT's metrics mark clean are left out. Of the 431 candidates, 82 share a repo with a design
+prepared before or with an earlier pick (`random.Random(20261221)` order, one design per repo); the other 349 are
+drawn: 300 clean, 49 large. `draw.json` lists each with TT's failure flags, cell count, tiles and part.
+
+**Prep (`prep.log`).** `research/task_supply/prep_tt_projects.py` into `tt_prep_r6`: 345 of 349 prepared (tt07's
+chess and emern_top and tt08's faramire_rotary_ring_wrapper have no `src/config.json`; ttsky26e's mmalpha's layout
+does not parse). ttsky25b's PseudoSM_ASIC sets no `CLOCK_PERIOD`, so 344 go on. Their git remotes match none of the
+912 repos prepared before and none repeats within the round.
+
+**Stage A (`stageA_plan_g.json`, `stageA_plan_c.json`, `cls6A.sh`, `cls6A_c.sh`).** The default flow at each
+design's TT clock: the 46 large designs on CPUs 4-7 and 8-11 (`cls6g`) with a 60-minute cap, the 298 clean ones on
+CPUs 12-15 and 16-19 (`cls6c`) with a 30-minute cap. The first try at `cls6c` stopped while copying sources, on a
+dangling editor lock link (`src/.#project.v` in ttsky25a's brent_kung); the link was removed and `cls6A_c.sh` started
+`cls6c` again. Stages B and C (`cls6B_loop.sh`, `cls6C_loop.sh`) follow as in rounds 4 and 5, each on one floating
+slot, with a 60-minute cap for the large designs.
+
+**Checks before a task is made** are round 4's (`../cls4/README.md`).
+
+## Tasks
+
+None yet.
+
+## Files
+
+| file | what |
+|---|---|
+| `draw.json`, `set.txt` | the draw: design, TT failure flags, cells, tiles, part; and the prep arguments |
+| `prep.log` | `prep_tt_projects.py`'s output |
+| `stageA_plan_g.json`, `stageA_plan_c.json` | stage A's plans (large, clean) |
+| `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh` | the drivers |
+| `cls6_snapshot.sh` | copies the flow records and plans here before each commit |
+| `stage*_flows.jsonl`, `stage*_plan.json` | the flow records and plans of stages A, B and C |

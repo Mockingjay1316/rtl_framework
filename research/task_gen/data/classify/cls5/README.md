@@ -38,6 +38,9 @@ Stage A is done: all 134 ran a default flow.
 | closure-will_keen_solitaire | 20 ns | R7 | R7, D4R4 | slew (25 nets) |
 | closure-mng2_2ncos | 20 ns | R1 | R1, R4, R7 | slew (9 nets); fills 68% of the core, t+1..t+4 for the noise test |
 | closure-nebula | 20 ns | R4 | R3, R4, R5, R7, D4R4 | slew (8 nets) |
+| closure-bfd100_logic | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (4 nets) |
+| closure-fibonacci_joaobortolace | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (10 nets) |
+| closure-katomata | 20 ns | R4 | R4 | slew (39 nets); fills 64.6% of the core, t+1..t+4 for the noise test |
 
 ## Not added
 

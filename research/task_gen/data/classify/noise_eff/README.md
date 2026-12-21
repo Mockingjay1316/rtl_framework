@@ -36,6 +36,7 @@ task's verdict changes; each task's README now says which perturbations were cla
 | `clampC11_*` | alu_secuencial (63.4%; configured 60%, raised to 64%): round 4, before its task was made | t+1..t+4 (65-68%) |
 | `clampC12_*` | mng2_2ncos (ttsky26a, 68.2%; configured 60%, raised to 69%): round 5, before its task was made | t+1..t+4 (70-73%) |
 | `clampC13_*` | justice_lif (61.0%; configured 60%, raised to 62%): round 4, before its task was made | t+1..t+4 (63-66%) |
+| `clampC14_*` | katomata (64.6%; configured 60%, raised to 65%): round 5, before its task was made | t+1..t+4 (66-69%) |
 | `noise4a_*` | I2C (tt09; 59.5% against a configured 60%, so n-2 and n-1 are raised to 60%): round 4, before its task was made | n+3, n+4 |
 | `noiseX2_*` | tc503_countdown_timer, rongbin99_happyredmapleleaf_audio_chip, arminkardovic_montenegro_securekey (their starting config is itself clamped to 61%, so n+1 repeats it) | n+5 |
 

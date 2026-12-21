@@ -302,14 +302,15 @@ but fail signoff; 150 of those (no unclocked registers, not duplicates) ran stag
 built from cell instances) cannot be simulated as the reference, 5 have no clean control (every recipe passes), 2
 are noise (a density perturbation passes) and 2 are duplicates. Per design: `data/classify/cls3/README.md`.
 
-### Classification round 4 (running, `data/classify/cls4/`)
+### Classification round 4 (done, `data/classify/cls4/`)
 
 The next 240 of round 3's shuffled candidate list, after dropping designs whose repo was prepared already (84 of
 the 461 left); all 240 prepared. Stage A runs locally (160 designs on two floating slots, 80 on CPUs 4-7), with
 stages B and C following as in round 3.
 Stage A is done (all 240 ran a default flow); stages B and C ran on overflow twins as slots freed
-(`data/classify/cls4/README.md`), and stage C is finishing. The tasks so far, and the designs not added with the
-reason, are listed there and in `adapter/build_batch8.sh`.
+(`data/classify/cls4/README.md`). Of the 148 designs stage B ran, 64 had a passing recipe and went through stage C:
+50 became tasks and 14 were not added (copies, no clean control, failed gate-level screens, density perturbations
+that pass). Both are listed there and in `adapter/build_batch8.sh`.
 
 **Gate-level screen (`classify/gl_screen.py`).** Three designs reached validation with an oracle netlist that fails
 the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny_cpu); stage C does not simulate.
@@ -342,6 +343,13 @@ block's copy on side `a` and `b` differs only in its `a_`/`b_` module prefixes).
 
 The last 137 designs of the same order (the distinct-repo designs round 4 left), 134 prepared. Stage A runs on CPUs
 8-11 and 12-15 (89 designs) and 4-7 (45), with stages B and C following as in round 4.
+
+### Classification round 6 (running, `data/classify/cls6/`)
+
+The two parts of the pool rounds 3-5 left out: designs over 8,000 cells that TT's metrics mark as failing (46
+prepared) and designs of at most 8,000 cells that TT's metrics mark clean (298), which LibreLane 3.0.17 can still
+fail at the TT clock. One design per repo, none from a repo prepared before. Stage A runs the large ones on CPUs 4-7
+and 8-11 (60-minute cap) and the clean ones on 12-15 and 16-19 (30-minute cap).
 
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 

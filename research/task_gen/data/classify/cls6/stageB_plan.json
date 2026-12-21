@@ -1,0 +1,124 @@
+{
+ "tt08__tt_um_crispy_vga": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1025.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.82702413924684
+ },
+ "tt08__tt_um_dpmunit": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "316.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.6508077594377566
+ },
+ "tt08__tt_um_yuri_panchul_sea_battle_vga_game": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1840.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 0.36859405460010375
+ },
+ "tt09__tt_um_A_6_array_multiplier": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "320.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.4879896624910804
+ },
+ "tt09__tt_um_adder_accumulator_sathworld": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "466.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.795533883508069
+ },
+ "tt09__tt_um_alf19185_ALU": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "432.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.2925094693700006
+ },
+ "tt09__tt_um_alif": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1060.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.29800962541185
+ },
+ "tt09__tt_um_anislam": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "470.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.007506773193309
+ },
+ "tt09__tt_um_urish_sic1": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "11079.0",
+  "tiles": "4x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -1.0951719840984973
+ },
+ "ttcad25a__tt_um_bilal_trng": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "15055.0",
+  "tiles": "6x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -1.1788970133778547
+ },
+ "ttcad25a__tt_um_gregac_tiny_nn": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "ant"
+  ],
+  "tt_cells": "9993.0",
+  "tiles": "4x2",
+  "default": "fail:setup_vio,slew",
+  "default_setup": -2.374141839211058
+ }
+}

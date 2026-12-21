@@ -95,6 +95,32 @@ t_bfd100_logic() { local PB=stageB2; g closure --design $P/ttsky26b__tt_um_BFD10
   --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. R3 (R7 plus heuristic diodes) leaves 14 slew violations, R6 16, SD4 20 and R1 32, and the density perturbations 30-61." \
   --oracle-flow-sec 108.0; }
 
+# fibonacci_JoaoBortolace (ttsky26a, JoaoBortolace/FibonacciCounter), 20 ns (stage-B overflow cls5B3)
+t_fibonacci_joaobortolace() { local PB=stageB3; g closure --design $P/ttsky26a__tt_um_fibonacci_JoaoBortolace --oracle R4 --controls R6 R1 SD4 \
+  --passing-recipes "R3, R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (110 pins, by up to 0.16 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R5, R7, D4R1 and D4R4 pass. SD4 leaves 26 slew violations, R6 56 and R1 95, and the density perturbations 87-173." \
+  --oracle-flow-sec 75.0; }
+
+# katomata (ttsky26a, kavsdev/kavi-26a), 20 ns (stage-B overflow cls5B3): only R4 passes; the design fills 64.6% of the
+# core, so its density perturbations are clamped (noise_eff/clampC14)
+t_katomata() { local PB=stageB3; g closure --design $P/ttsky26a__tt_um_katomata --oracle R4 --controls D4R4 R7 D4R1 SD4 \
+  --passing-recipes "R4" --cls tool-limited \
+  --fail-note "the flow finishes but 39 nets violate max transition (420 pins, by up to 0.38 ns; weak 1x repair buffers drive 38 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4")" \
+  --oracle-note "$FOUND Only R4 passes. D4R4 leaves 3 slew violations, R7 12, D4R1 44, SD4 231, R6 250, R3 (R7 plus heuristic diodes) 285 and R1 450; R5 stops with an error in clock-tree synthesis. $(clamp 64.6 60 65 420 66-69 "338-473")" \
+  --oracle-flow-sec 108.0; }
+
+# Median_MAD (ttsky26c, RVCE-DrSSN/Median-MAD-Estimator), 20 ns (stage-B overflow cls5B2): only D4R4 and R5 pass; every
+# recipe on AREA 0 synthesis without DELAY 1 runs post-GPL repair into the 7 GiB memory cap, so only D4R1 and SD4 are controls
+t_median_mad() { local PB=stageB2; g closure --design $P/ttsky26c__tt_um_Median_MAD --oracle D4R4 --controls D4R1 SD4 \
+  --passing-recipes "R5, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (108 pins, by up to 0.24 ns; weak 1x repair buffers drive all 10)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R5, D4R4")" \
+  --oracle-note "$FOUND R5 and D4R4 pass. D4R1 leaves 15 slew violations and SD4 64, and the density perturbations 104-117. R1, R3, R4, R6 and R7 stop at the 7 GiB memory cap in post-GPL repair (OpenROAD's repair_design), so they are not controls." \
+  --oracle-flow-sec 88.0; }
+
 # Not added: tt09's Nishanth_RISCV (Nishanth2969/TT_RISCV) is a copy of KoushikCSN_RISCV (closure-koushikcsn_riscv,
 # batch 8): the same 14 RTL files but for the top module's name, and the same failure (research/task_gen/classify/dup_check.py).
 # Not added: tt09's riscv_mini (RickGao/RISC-V-Mini) is the same design again: its top includes alu.v and register.v, which
@@ -106,5 +132,5 @@ t_bfd100_logic() { local PB=stageB2; g closure --design $P/ttsky26b__tt_um_BFD10
 # batch 8): the same 4 RTL files but for tt_um_* names. (IsaiSHL/IEEE_NanoIPN_D1, ttsky26b's 8_bit_cpu, was another copy.)
 # Not added (no clean control: every recipe passes, SD4 included): cfar_nobuzzer.
 
-TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic"
+TASKS="mroblesh uartmain algofoogle_vga chiranjitpatel_multiplier will_keen_solitaire mng2_2ncos nebula bfd100_logic fibonacci_joaobortolace katomata median_mad"
 for t in ${@:-$TASKS}; do "t_$t"; done

@@ -35,6 +35,9 @@ are named on its command line, as in `cls4B_loop.sh`), so no design runs twice. 
 it left out `cls4m2`'s 24 flows, none of them a task's design); the
 `stage*_flows.jsonl` files are snapshots, refreshed with each commit that adds tasks.
 
+Round 4 is done: 148 designs ran stage B, the 64 with a passing recipe ran stage C, and every one of those is a task
+(50) or a not-added row below (14).
+
 **Checks before a task is made**, as in round 3: the repo has not given a task already and no task has the
 same RTL (`classify/dup_check.py`, from axi4lite_top on: a copy in another repo differs at most in `tt_um_*` names), the density perturbations
 change the placement (`noise_check.py`; where some do not, more perturbations above the raised target, kept in
@@ -96,6 +99,7 @@ cannot be checked at gate level and is not added.
 | closure-trewlyvuive_4bitcomp | 50 ns | R4 | R4, D4R4 | slew (2 nets) |
 | closure-justice_lif | 20 ns | D4R4 | D4R4 | slew (16 nets); fills 61% of the core, t+1..t+4 for the noise test |
 | closure-sidisnotacoder_approx_mult | 20 ns | D4R1 | D4R1, D4R4 | slew (24 nets) |
+| closure-nityashah1811_cnn_accel | 25 ns | R4 | R4, R7 | slew (46 nets) and capacitance (1 pin) |
 
 ## Not added
 
