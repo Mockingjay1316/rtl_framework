@@ -1,0 +1,16 @@
+{
+ "ttsky25a__tt_um_10_vga_crossyroad": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "1376.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 21.220522828461988,
+  "stage_b_pass": [
+   "R4"
+  ],
+  "gpl_target_pct": 72
+ }
+}

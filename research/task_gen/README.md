@@ -718,7 +718,8 @@ v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`.
 
 **Eighteenth round (v17, 42 pairs)**: seed 20270104, offset 37, `--dedup-by macro`; two local chunks
 (`queue_v17.sh`): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`. v17b is done: 21
-pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues. v17a is running.
+pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues. v17a is done: 21 pairs, 12 valid with an
+R4 oracle (none dropped) and 1 R7 rescue (factory_test + rte_sine_synth); its 13 tasks are validating.
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
@@ -726,7 +727,12 @@ pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues. v17
 
 **Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,
-split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a; running.
+split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a. v18a is done (16 pairs, 9 valid with an R4
+oracle, none dropped by `dedup.py`, no hold-only case for R7); its 9 tasks are validating. v18b is running.
+
+**Twentieth round (v19, 27 pairs)**: seed 20270106, offset 39, `pairs_v18.tsv` added to `--exclude-pairs`,
+`--dedup-by macro`; two local chunks (`queue_v19.sh`, split 1-14, 15-27): v19a on 12-15 after v18a, v19b on 0-3
+after v18b; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

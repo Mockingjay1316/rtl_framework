@@ -1,0 +1,59 @@
+# Tiny Tapeout project information
+project:
+  title:        "Traffic Light Controller"      # Project title
+  author:       "Maximilian Kernmaier"      # Your name
+  discord:      "Max00Ker"      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
+  description:  "A digital traffic light controller with pedestrian request handling and MAX7219 display interface."      # One line description of what your project does
+  language:     "Verilog" # other examples include SystemVerilog, Amaranth, VHDL, etc
+  clock_hz:     1000000       # Clock frequency in Hz (or 0 if not applicable)
+
+  # How many tiles your design occupies? A single tile is about 167x108 uM.
+  tiles: "1x1"          # Valid values: 1x1, 1x2, 2x2, 3x2, 4x2, 6x2 or 8x2
+
+  # Your top module name must start with "tt_um_". Make it unique by including your github username:
+  top_module:  "tt_um_Max00Ker_Traffic_Light"
+
+  # List your project's source files here.
+  # Source files must be in ./src and you must list each source file separately, one per line.
+  # Don't forget to also update `PROJECT_SOURCES` in test/Makefile.
+  source_files:
+    - "traffic_light.v"
+    - "max7219_driver.v"
+    - "spi_master.v"
+    - "clk_enable.v"
+
+# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
+# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
+pinout:
+  # Inputs
+  ui[0]: "Main ON/OFF Switch"
+  ui[1]: "Pedestrian request button (left)"
+  ui[2]: "Pedestrian request button (right)"
+  ui[3]: ""
+  ui[4]: ""
+  ui[5]: ""
+  ui[6]: ""
+  ui[7]: ""
+
+  # Outputs
+  uo[0]: "Car red light"
+  uo[1]: "Car yellow light"
+  uo[2]: "Car green light"
+  uo[3]: "Pedestrian red light (left)"
+  uo[4]: "Pedestrian green light (left)"
+  uo[5]: "Pedestrian red light (right)"
+  uo[6]: "Pedestrian green light (right)"
+  uo[7]: ""
+
+  # Bidirectional pins
+  uio[0]: "DIN (MAX7219 left)"
+  uio[1]: "CS (MAX7219 left)"
+  uio[2]: "SCLK (MAX7219 left)"
+  uio[3]: "DIN (MAX7219 right)"
+  uio[4]: "CS (MAX7219 right)"
+  uio[5]: "SCLK (MAX7219 right)"
+  uio[6]: "Pedestrian request indicator (left)"
+  uio[7]: "Pedestrian request indicator (right)"
+
+# Do not change!
+yaml_version: 6

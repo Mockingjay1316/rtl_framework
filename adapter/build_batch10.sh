@@ -336,8 +336,39 @@ t_bmellor_lightsout() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky
   --oracle-note "$FOUND R3, R4, R5, R7 and D4R4 pass. SD4 leaves 5 slew violations, R6 20, D4R1 26 and R1 42, and the density perturbations 20-42." \
   --oracle-flow-sec 79.0; }
 
+# 10_vga_crossyroad (ttsky25a, mchen26/tt10-vga-crossyroad), 40 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 11 slew violations. The design fills 71.4% of the core, so its density
+# perturbations are clamped (noise_eff/clampC26)
+t_crossyroad() { local PB=stageB2; g closure --design $P/ttsky25a__tt_um_10_vga_crossyroad --name closure-mchen26_vga_crossyroad --oracle R4 --controls R3 R6 SD4 D4R1 R1 \
+  --passing-recipes "R4, R7" --cls tool-limited \
+  --fail-note "the flow finishes but 11 nets violate max transition (114 pins, by up to 0.23 ns; weak 1x repair buffers drive 10 of them, a logic cell 1)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7")" \
+  --oracle-note "$FOUND R4 and R7 pass. R3 (R7 plus heuristic diodes) leaves 28 slew violations, R6 61, SD4 65, D4R1 84 and R1 118; D4R4 stops with an error in global placement and R5 in clock tree synthesis, so they are not controls. $(clamp 71.4 66 72 114 73-76 "64-96")" \
+  --oracle-flow-sec 153.0; }
+
+# alu_4bit_wrapper (ttsky25a, emryscharcool/ttsky25a-alu-4bit), 20 ns (stage-B twin cls6B2): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow leaves 6 slew violations. Every recipe but SD4 passes, so R1 is the oracle and SD4 the one
+# control
+t_alu_4bit_wrapper() { local PB=stageB2; g closure --design $P/ttsky25a__tt_um_alu_4bit_wrapper --name closure-emryscharcool_alu_4bit --oracle R1 --controls SD4 \
+  --passing-recipes "R1, R3, R4, R5, R6, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (66 pins, by up to 0.32 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R1, R3, R4, R5, R6, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND Every recipe but SD4 passes; SD4 leaves 10 slew violations and the density perturbations 77 each." \
+  --oracle-flow-sec 49.0; }
+
+# dip_switch_game_TobiasPfaffeneder (ttsky25b, TobiasPfaffeneder/tt-sky25b-can-you-count-binary-game), 1 ms (its info.yaml asks
+# for 1 kHz; stage-B twin cls6B3, stage-C twin cls6C4): TT's metrics mark it clean; LibreLane 3.0.17's default flow leaves
+# 3 slew violations
+t_dip_switch_game() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky25b__tt_um_dip_switch_game_TobiasPfaffeneder --name closure-tobiaspfaffeneder_dip_switch_game --oracle R4 --controls R5 SD4 R6 R1 \
+  --passing-recipes "R3, R4, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 3 nets violate max transition (33 pins, by up to 0.21 ns; weak 1x repair buffers drive all 3)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R3, R4, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R3, R4, R7, D4R1 and D4R4 pass. R5 leaves 2 slew violations, SD4 10, R6 11 and R1 22, and the density perturbations 22-44." \
+  --oracle-flow-sec 80.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
-# marxkar_jtag, mattvenn_rgb_mixer, zedulo_spitest1, b2nch_DreiMann_top.
+# marxkar_jtag, mattvenn_rgb_mixer, zedulo_spitest1, b2nch_DreiMann_top,
+# classic_vga_clock.
 # Not added (no failing recipe, and n+2 passes): MAC_Accelerator_OnSachinSharma. (Every recipe and n-1..n+2 pass): atomNPU.
 # Not added: ttsky25a's murmann_group (andreamurillomtz/tt09-decimation_filter) is tt09's (closure-bmurmann_decimation_filter)
 # but for its copyright comment.
@@ -349,6 +380,8 @@ t_bmellor_lightsout() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky
 # Not added: monishvr_fifo (ttcad25a): its reset is active while rst_n is high, so after the harness's reset the FIFO stays
 # in reset and its 4 data outputs (uo_out[5:2]) are X in every cycle (16.7% of the output bit-cycles); uo_out cannot be checked
 # at gate level.
+# Not added: chrimenz_tinyturing (ttsky25b): the R4 netlist fails the gate-level screen (about 2,900 mismatches); the RTL leaves
+# about 28,000 output bit-cycles X (29%).
 # Not added: tommythorn_workshop (tt09): the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
 # bit-cycles X where the reference is 0 or 1).
 # Not added: markgarnold_pdp8 (ttsky25a): SD4 passes, and every other recipe either passes or stops at the 7 GiB memory cap, so
@@ -357,5 +390,5 @@ t_bmellor_lightsout() { local PB=stageB3 PC=stageC4; g closure --design $P/ttsky
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn bmellor_lightsout"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn bmellor_lightsout crossyroad alu_4bit_wrapper dip_switch_game"
 for t in ${@:-$TASKS}; do "t_$t"; done

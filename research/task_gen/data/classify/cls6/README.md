@@ -81,12 +81,13 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-gcd_stephan | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
 | closure-kentrane_tinyspectrum | clean | 20 ns | R4 | R3, R4, R5, R7, D4R1 | slew (3 nets); D4R4 reaches the 7 GiB memory cap |
 | closure-mattvenn_spi_test | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R4 | slew (3 nets) |
+| closure-max00ker_traffic_light | clean | 20 ns | R1 | R1, R6 | slew (7 nets); fills 65.9% of the core, t+1..t+4 for the noise test |
 
 ## Not added
 
 | design | why |
 |---|---|
-| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag, ttcad25a mattvenn_rgb_mixer, ttcad25a zedulo_spitest1, ttsky25b b2nch_DreiMann_top | no clean control: every recipe passes, SD4 included |
+| tt08 dpmunit, tt09 cellular_alchemist, tt09 lif1, tt09 lrc_stevej, tt09 senolgulgonul, ttsky25a marxkar_jtag, ttcad25a mattvenn_rgb_mixer, ttcad25a zedulo_spitest1, ttsky25b b2nch_DreiMann_top, ttsky25b classic_vga_clock | no clean control: every recipe passes, SD4 included |
 | tt09 A_6_array_multiplier | noise: n-1 and n-2 pass |
 | tt09 flyingfish800 | noise: n+2 and n-1 pass |
 | ttcad25a MAC_Accelerator_OnSachinSharma | no failing recipe, and n+2 passes |
@@ -95,6 +96,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | tt09 uart_mvm_sys (SkillSurf/tt09-matmul-system) | a copy of closure-uart_mvm (all 7 RTL files) |
 | ttsky25a myprocessor | the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttcad25a monishvr_fifo | its reset is active while `rst_n` is high, so after the harness's reset the FIFO stays in reset and its 4 data outputs (`uo_out[5:2]`) are X in every cycle (16.7% of the output bit-cycles); `uo_out` cannot be checked at gate level |
+| ttsky25b chrimenz_tinyturing | the R4 netlist fails the gate-level screen (about 2,900 mismatches); the RTL leaves about 28,000 output bit-cycles X (29%) |
 | tt09 tommythorn_workshop | the SD4, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttsky25a markgarnold_pdp8 | no clean control: SD4 passes, and every other recipe passes or stops at the 7 GiB memory cap |
 | tt09 rejunity_e2m0_x_i8_matmul | its RTL instantiates `sky130_fd_sc_hd__dlygate4sd3_1` cells, so the grader's RTL reference simulation cannot elaborate it |
