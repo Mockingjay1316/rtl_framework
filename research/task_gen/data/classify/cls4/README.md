@@ -49,9 +49,16 @@ cannot be checked at gate level and is not added.
 | closure-fp_id | 20 ns | R4 | R3, R4, R5, R7 | slew (10 nets) |
 | closure-puf | 20 ns | R4 | R4, R7, D4R4 | slew (9 nets) |
 | closure-quick_cpu | 20 ns | R1 | R1, R4, R6, R7, D4R4 | slew (6 nets) |
+| closure-drum_goekce | 20 ns | D4R4 | D4R4 | slew (15 nets); fixing it costs setup on AREA 0 synthesis |
+| closure-save_buffer_hash_table | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (6 nets) |
+| closure-bnn | 20 ns | R1 | R1, R4, R5, R6, R7, D4R4 | slew (10 nets) |
+| closure-jacob_kebaso_4bit_cpu | 20 ns | SD4 | all but R1, R6 | slew (4 nets); an easy one |
 
 ## Not added
 
 | design | why |
 |---|---|
 | tt09 tt_um_project (a LIF neuron) | its clock divider has no reset, so every `uo_out` bit is X in simulation after reset; the gate-level check would compare only the constant `uio_out` and `uio_oe` |
+| ttcad25a wokwi_422960078645704705 | SD4 passes and only R5 fails; the SD4 netlist fails the gate-level screen (X from cycle 9) |
+| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg | no clean control: every recipe passes, SD4 included |
+| bovi_cable_tester, stopwatchtop | noise: a density perturbation passes |

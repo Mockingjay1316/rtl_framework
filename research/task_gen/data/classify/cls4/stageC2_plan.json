@@ -301,5 +301,129 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26c__tt_um_synapticrw_lif_neuron": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "384.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.657251160988006,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26c__tt_um_urish_rings": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "589.0",
+  "tiles": "1x1",
+  "default": "fail:setup_vio",
+  "default_setup": -0.029594105781386645,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26e__tt_um_justice_lif": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1155.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.1121770486030118,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26e__tt_um_nityashah1811_cnn_accel": {
+  "period": 25,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "4028.0",
+  "tiles": "2x2",
+  "default": "fail:slew,cap",
+  "default_setup": 11.019792501531276,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26a__tt_um_axi4lite_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "595.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.089588117238222,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_top": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "429.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 4.359387640930327,
+  "stage_b_pass": [
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_SpiralBL0CK_rot13_encoder": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "819.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 8.549813543588856,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_alu_secuencial": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1167.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.515494883592558,
+  "stage_b_pass": [
+   "R4"
+  ]
  }
 }
