@@ -210,6 +210,22 @@ t_imperial_ttcpu() { local PB=stageB4 PC=stageC2; g closure --design $P/ttsky26a
   --oracle-note "$FOUND R3, R4, R7 and D4R4 pass. R5 leaves 2 slew violations, D4R1 14, R6 22, R1 33 and SD4 36, and the density perturbations 65-76." \
   --oracle-flow-sec 68.0; }
 
+# fabianpg3_comb_filter (ttsky26d), 20 ns (stage-B overflow cls4B5)
+t_comb_filter() { local PB=stageB5; g closure --design $P/ttsky26d__tt_um_fabianpg3_comb_filter --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 9 nets violate max transition (95 pins, by up to 0.10 ns; weak 1x repair buffers drive all 9)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7 and D4R4 pass. R6 leaves 7 slew violations, R3 (R7 plus heuristic diodes) and D4R1 14 each, SD4 22 and R1 28, and the density perturbations 66-86." \
+  --oracle-flow-sec 64.0; }
+
+# rowantylerr_RC_TDC (ttsky26a), 20 ns (overflows cls4B4 and cls4C2)
+t_rc_tdc() { local PB=stageB4 PC=stageC2; g closure --design $P/ttsky26a__tt_um_rowantylerr_RC_TDC --oracle R4 --controls R3 R6 R1 SD4 \
+  --passing-recipes "R4, R5, R7, D4R1, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 19 nets violate max transition (208 pins, by up to 0.29 ns; weak 1x repair buffers drive 18 of them)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R5, R7, D4R1, D4R4")" \
+  --oracle-note "$FOUND R4, R5, R7, D4R1 and D4R4 pass. R6 leaves 10 slew violations, R3 (R7 plus heuristic diodes) 12, SD4 44 and R1 66, and the density perturbations 120-152." \
+  --oracle-flow-sec 104.0; }
+
 # Not added: tt09's tt_um_project (stewedbeef, a LIF neuron; R4 passes the gate-level screen): its clock divider has
 # no reset, so the neuron's enable and every uo_out bit are X in simulation after reset (31,928 of 95,784 output
 # bit-cycles); the check would compare only the constant uio_out and uio_oe.
@@ -219,6 +235,6 @@ t_imperial_ttcpu() { local PB=stageB4 PC=stageC2; g closure --design $P/ttsky26a
 # gate-level screen (3,991 mismatches; X from cycle 9 where the RTL drives 0x4c).
 # Not added (noise: n-2, n-1 and n+2 pass): bovi_cable_tester. (noise: n+1 passes): stopwatchtop.
 
-TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu"
+TASKS="koushik_riscv i2c digital_clock nlanderso_morse fp_id puf quick_cpu drum_goekce save_buffer_hash_table bnn jacob_kebaso_cpu four_bit_nn_accel bit_serial_cpu dma space_invaders galois_lfsr16 myvga_glider isa084_uart_servo prog_clk_router janane_mac_unit tinypipcore imperial_ttcpu comb_filter rc_tdc"
 
 for t in ${@:-$TASKS}; do "t_$t"; done

@@ -59,6 +59,9 @@ cannot be checked at gate level and is not added.
 | closure-shiho_space_invaders | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (17 nets); n-2..n+2 vacuous (65%), t+1..t+4 fail |
 | closure-galois_lfsr16 | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (13 nets) |
 | closure-dinukuk_myvga_glider | 20 ns | SD4 | SD4, R7, D4R1, D4R4 | slew (3 nets); leaving out 1x buffers costs setup |
+| closure-isa084_uart_servo | 20 ns | D4R4 | D4R4 | slew (14 nets); the AREA 0 repair recipes run out of memory |
+| closure-prog_clk_router | 20 ns | R4 | R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
+| closure-janane2802_mac_unit | 20 ns | SD4 | all but R4 | slew (4 nets); an easy one |
 
 ## Not added
 

@@ -318,5 +318,55 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26e__tt_um_project_fpu": {
+  "period": 40,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "920.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 13.403218470026031,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_pulse_stretcher": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "388.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.776942310256496,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
+ },
+ "ttsky26e__tt_um_reyhaha999_skykey": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "2228.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 6.618589419418845,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }
