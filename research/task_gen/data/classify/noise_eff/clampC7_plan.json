@@ -1,0 +1,19 @@
+{
+ "ttsky26a__tt_um_shiho_space_invaders": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1211.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 5.946887595133626,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ],
+  "gpl_target_pct": 65
+ }
+}

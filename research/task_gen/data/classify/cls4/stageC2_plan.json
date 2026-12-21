@@ -425,5 +425,84 @@
   "stage_b_pass": [
    "R4"
   ]
+ },
+ "ttsky26a__tt_um_usu_AXIS_MVMul": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "1801.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 7.70410423928682,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ },
+ "ttsky26a__tt_um_zenith_tx26": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "753.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.117800772470998,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26b__tt_um_ALU_Porca": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "436.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 7.657219075541686,
+  "stage_b_pass": [
+   "R1"
+  ]
+ },
+ "ttsky26b__tt_um_Nay0805_detector_de_patrones_generados_aleatoreamente": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "675.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 10.175227171066165,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
+ },
+ "ttsky26d__tt_um_cesarJHF_CalcuChiquita": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "501.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 3.6617128143832507,
+  "stage_b_pass": [
+   "D4R4",
+   "R1",
+   "R4"
+  ]
  }
 }

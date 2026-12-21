@@ -53,6 +53,12 @@ cannot be checked at gate level and is not added.
 | closure-save_buffer_hash_table | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (6 nets) |
 | closure-bnn | 20 ns | R1 | R1, R4, R5, R6, R7, D4R4 | slew (10 nets) |
 | closure-jacob_kebaso_4bit_cpu | 20 ns | SD4 | all but R1, R6 | slew (4 nets); an easy one |
+| closure-four_bit_nn_accel | 20 ns | R1 | R1, R3, R4, R6, R7, D4R4 | slew (4 nets); R5 runs out of memory |
+| closure-bit_serial_cpu_top | 20 ns | D4R1 | D4R1, D4R4, R5 | slew (17 nets) |
+| closure-dma | 20 ns | R1 | R1, R3, R4, R5, R6, R7, D4R4 | slew (2 nets, driven by logic) |
+| closure-shiho_space_invaders | 20 ns | R4 | R4, R7, D4R1, D4R4 | slew (17 nets); n-2..n+2 vacuous (65%), t+1..t+4 fail |
+| closure-galois_lfsr16 | 20 ns | R4 | R3, R4, R5, R7, D4R1, D4R4 | slew (13 nets) |
+| closure-dinukuk_myvga_glider | 20 ns | SD4 | SD4, R7, D4R1, D4R4 | slew (3 nets); leaving out 1x buffers costs setup |
 
 ## Not added
 
@@ -60,5 +66,5 @@ cannot be checked at gate level and is not added.
 |---|---|
 | tt09 tt_um_project (a LIF neuron) | its clock divider has no reset, so every `uo_out` bit is X in simulation after reset; the gate-level check would compare only the constant `uio_out` and `uio_oe` |
 | ttcad25a wokwi_422960078645704705 | SD4 passes and only R5 fails; the SD4 netlist fails the gate-level screen (X from cycle 9) |
-| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg | no clean control: every recipe passes, SD4 included |
+| roy1707018, traffic_ctrl, led_matrix_driver, namramazhar_popcnt_shiftreg, pmendoza_ieee_tinyscan | no clean control: every recipe passes, SD4 included |
 | bovi_cable_tester, stopwatchtop | noise: a density perturbation passes |

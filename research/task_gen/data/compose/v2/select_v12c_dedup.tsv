@@ -1,0 +1,14 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_tmkong_rgb_m	no-oracle		174.7	-0.4683	False	setup -0.7255 hold -3.2015 slew 0	ttsky25a__tt_um_8bitalu	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_bennett_mill_Electom_cla	VALID	oracle_R4	113.1	4.3321	True	setup 1.1575 hold -0.4072 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	tt08__tt_um_Electom_cla_4bits	20.0	20.0
+cx_chiuhanhui_b_rebeccargb_h	no-oracle		305.8	3.7215	False	setup -7.8603 hold -3.0644 slew 12	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky26c__tt_um_rebeccargb_hardware_utf8	20.0	20.0
+cx_configurable_ieee_pwd	VALID	oracle_R4	214.3	12.6015	True	setup 9.0432 hold -0.0208 slew 0	ttsky26e__tt_um_configurable_pwm	ttsky26b__tt_um_ieee_pwd	100.0	20.0
+cx_htfab_checke_rte_sine_syn	no-oracle		220.6	5.0019	True	setup 3.3098 hold -3.1667 slew 0	ttcad25a__tt_um_htfab_checkers	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_jonathanbyte_program_coun	VALID	oracle_R4	108.0	5.0655	True	setup 1.5272 hold -1.439 slew 0	ttsky26b__tt_um_jonathanbytes_alu8_serial	ttsky25a__tt_um_program_counter_top_level	20.0	20.0
+cx_lif_sfiguerr_willwhang	VALID	oracle_R4	133.6	6.8459	True	setup 3.7843 hold -2.7549 slew 0	tt09__tt_um_lif_sfiguerr	ttsky25b__tt_um_willwhang	20.0	20.0
+cx_nityashah181_haydenevans	VALID	oracle_R4	195.1	2.3265	True	setup -0.8017 hold -2.2327 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky26c__tt_um_haydenevans_top	20.0	20.0
+cx_ross_systoli_phaneeswar20	VALID	oracle_R4	202.8	4.2562	False	setup -0.6629 hold -2.3307 slew 4	ttsky26b__tt_um_ross_systolic	ttsky26e__tt_um_phaneeswar2006_prog	20.0	20.0
+cx_rtfce_bartu_kripto	VALID	oracle_R4	179.9	0.5181	True	setup 0.3435 hold -3.0574 slew 0	ttsky26c__tt_um_rtfce	ttsky26b__tt_um_bartu_kripto	20.0	20.0
+cx_rvce_uart_cr_rohan_j_r_ad	VALID	oracle_R4	211.6	4.6618	True	setup 1.261 hold -1.4587 slew 0	ttsky26e__tt_um_rvce_uart_crc_cmd	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
+cx_samuelm_pwm_ev_motor_con	no-oracle		223.8	-13.031	False	setup -13.8644 hold -2.3256 slew 0	ttcad25a__tt_um_samuelm_pwm_generator	ttsky25a__tt_um_ev_motor_control	20.0	20.0
+cx_ultrasage_da_factory_test	no-oracle		84.2	6.6253	True	setup 3.7665 hold -1.5147 slew 0	ttsky26b__tt_um_ultrasage_danz	ttsky26b__tt_um_factory_test	20.0	20.0

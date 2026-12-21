@@ -302,5 +302,21 @@
    "D4R4",
    "R1"
   ]
+ },
+ "ttsky26d__tt_um_fabianpg3_comb_filter": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "997.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 9.513047507887856,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }

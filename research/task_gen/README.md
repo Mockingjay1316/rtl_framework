@@ -644,7 +644,7 @@ amd64 host (`remote_v9.sh`, which went offline during it), v9c locally (`queue_v
 |---|---|---|---|---|---|
 | v12a (local) | 14 | 14 | 9 | 0 | 9, all validate |
 | v12b (local) | 14 | 14 | 8 | 1 | 9, all validate |
-| v12c (local) | 14 | 14 | 9 | 2 candidates, running | 8 (1 repeat dropped); validating |
+| v12c (local) | 14 | 14 | 9 | 2 | 8 validate (1 repeat dropped); the 2 R7 ones are validating |
 
 **Fourteenth round (v13, 45 pairs)**: seed 20261231, offset 33; two local chunks (`queue_v13.sh`).
 

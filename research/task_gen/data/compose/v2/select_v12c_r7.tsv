@@ -1,0 +1,3 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_htfab_checke_rte_sine_syn	VALID	oracle_R7	115.1	5.0094	True	setup 3.3098 hold -3.1667 slew 0	ttcad25a__tt_um_htfab_checkers	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_ultrasage_da_factory_test	VALID	oracle_R7	82.7	6.6181	True	setup 3.7665 hold -1.5147 slew 0	ttsky26b__tt_um_ultrasage_danz	ttsky26b__tt_um_factory_test	20.0	20.0
