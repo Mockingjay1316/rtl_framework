@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_monishvr_fif_factory_test	VALID	oracle_R7	64.9	7.0987	True	setup 4.7422 hold -1.677 slew 0	ttcad25a__tt_um_monishvr_fifo	ttsky26b__tt_um_factory_test	20.0	20.0

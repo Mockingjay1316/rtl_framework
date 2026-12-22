@@ -73,12 +73,15 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_03 | 20 | 18 | 13 | 13 | 11 | 0 | 11, all validate |
 | v23_04 | 20 | 20 | 19 | 19 | 13 | 0 | 13, all validate |
 | v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | 9, all validate |
-| v23_10 | 20 | 20 | 14 | 14 | 11 | 0 | 11, all validate |
-| v23_07 | 20 | 17 | 15 | 15 | 13 | 0 | 13, all validate |
-| v23_12 | 20 | 19 | 12 | 12 | 7 | 0 | 7, all validate |
 | v23_06 | 20 | 20 | 18 | 18 | 13 | 0 | 13, all validate |
+| v23_07 | 20 | 17 | 15 | 15 | 13 | 0 | 13, all validate |
 | v23_08 | 20 | 18 | 14 | 14 | 13 | 0 | 13, all validate |
-| v23_14 | 20 | 19 | 15 | 15 | 7 | 0 | 7, all validate |
 | v23_09 | 20 | 17 | 16 | 16 | 11 | 0 | 11, all validate |
-| v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 12, all validate; rescue validating |
+| v23_10 | 20 | 20 | 14 | 14 | 11 | 0 | 11, all validate |
+| v23_11 | 20 | 17 | 16 | 16 | 11 | 0 | 11, all validate |
+| v23_12 | 20 | 19 | 12 | 12 | 7 | 0 | 7, all validate |
+| v23_13 | 20 | 20 | 17 | 17 | 12 | 1 (monishvr_fifo + factory_test) | 13, all validate |
+| v23_14 | 20 | 19 | 15 | 15 | 7 | 0 | 7, all validate |
+| v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 13, all validate |
 | v23_16 | 20 | 20 | 13 | 13 | 7 | 1 (rte_sine_synth + tmkong_rgb_mixer) | 8, all validate |
+| **v23** | 320 | 301 | 245 | 245 | 172 | 4 | 176, all validate |

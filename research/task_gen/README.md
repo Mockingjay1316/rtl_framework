@@ -610,7 +610,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2, v19 2, v20 2, v22 1 and v23 1 (41 of 41 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2, v19 2, v20 2, v22 1 and v23 4 (44 of 44 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -801,6 +801,10 @@ flip-flop clocked from `clk` (`compose/comp_static.py`, new). 261 of 503 candida
 components). v23 draws 320 pairs from it (210 with two new blocks, 102 with one), run in 16 chunks of 20 by lane
 workers (`lane_v23.sh`), one per 4-CPU range. After v23's stage 1, components whose own test failed in every composite
 they were in, and those `compose.py` rejects, are dropped (`pool_v4.txt`, 295); v24 draws 277 pairs from it.
+v23 is done: of 320 pairs, 301 compose, 245 pass their blocks' RTL tests in the composite (the composite renames
+modules and wraps pins, so testbenches that read internal signals by name, use a top other than `tb` or need cell
+models fail there), 172 have an R4 oracle and R7 rescues the 4 hold-only pairs: 176 tasks, all validate (table
+per chunk in `data/compose/v3/README.md`).
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

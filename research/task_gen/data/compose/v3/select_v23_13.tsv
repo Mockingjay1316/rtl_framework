@@ -1,0 +1,18 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Melody_Gener_mikegoelzer	VALID	oracle_R4	71.4	6.9472	True	setup 1.7979 hold -0.2295 slew 0	ttsky26a__tt_um_Melody_Generator_JLANordhal	tt09__tt_um_mikegoelzer_7segmentbyte	20.0	20.0
+cx_Nishanth_RIS_rtfce	no-oracle		100.5	None	False	setup None hold None slew None	tt09__tt_um_Nishanth_RISCV	ttsky26c__tt_um_rtfce	20.0	20.0
+cx_bubble_sort_tx_fsm	no-oracle		133.3	2.2658	False	setup -2.4503 hold -0.8644 slew 6	ttsky26a__tt_um_bubble_sort	ttsky25a__tt_um_tx_fsm	20.0	20.0
+cx_cfib_demo_brayanc24_ti	VALID	oracle_R4	77.9	6.0275	False	setup -0.7891 hold -1.8481 slew 0	ttcad25a__tt_um_cfib_demo	ttsky26d__tt_um_brayanc24_tinyplc8	20.0	40.0
+cx_delta_liafn_signal_detec	VALID	oracle_R4	54.3	7.5035	True	setup 4.1138 hold -3.1695 slew 0	tt09__tt_um_delta_liafn	ttsky26a__tt_um_signal_detector	20.0	20.0
+cx_dma_rsa_simple	VALID	oracle_R4	65.6	10.2167	True	setup 5.9801 hold -3.329 slew 0	ttsky25a__tt_um_dma	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_hdc_classifi_dpmunit	VALID	oracle_R4	63.3	3.1119	True	setup 1.1937 hold -0.4917 slew 0	ttsky26c__tt_um_hdc_classifier	tt08__tt_um_dpmunit	20.0	20.0
+cx_huffman_code_8bitalu	no-oracle		103.8	-0.5396	True	setup -6.6812 hold -0.6118 slew 0	ttcad25a__tt_um_huffman_coder	ttsky25a__tt_um_8bitalu	20.0	20.0
+cx_javibajocero_db_PWM	VALID	oracle_R4	78.0	9.3987	True	setup 5.7379 hold -0.925 slew 0	ttsky25a__tt_um_javibajocero_top	ttsky26b__tt_um_db_PWM	20.0	20.0
+cx_joeycastillo_alu8bit	VALID	oracle_R4	70.8	5.1715	False	setup 3.0368 hold -0.3527 slew 5	ttsky26e__tt_um_joeycastillo_lcd	ttsky26b__tt_um_alu8bit	20.0	20.0
+cx_manasvibhat_mbist	VALID	oracle_R4	85.9	3.8544	False	setup -0.4036 hold -1.3317 slew 0	ttsky26c__tt_um_manasvibhat_bloom_filter	ttsky25a__tt_um_mbist	20.0	20.0
+cx_monishvr_fif_factory_test	no-oracle		51.3	7.0893	True	setup 4.7422 hold -1.677 slew 0	ttcad25a__tt_um_monishvr_fifo	ttsky26b__tt_um_factory_test	20.0	20.0
+cx_oreoluwa_wat_chiuhanhui_b	VALID	oracle_R4	81.5	7.2303	True	setup -0.4488 hold -1.6544 slew 0	ttsky26b__tt_um_oreoluwa_water_level	ttsky26d__tt_um_chiuhanhui_bit_clock	20.0	20.0
+cx_poket_animal_marzmmp_adam	VALID	oracle_R4	126.6	2.8348	True	setup -6.7686 hold -1.1374 slew 0	ttsky26c__tt_um_poket_animal	ttsky26e__tt_um_marzmmp_adama_plasticity	20.0	20.0
+cx_pulse_stretc_wrapper	VALID	oracle_R4	57.7	9.4848	True	setup 2.5865 hold -1.4725 slew 0	ttsky26e__tt_um_pulse_stretcher	ttcad25a__tt_um_wrapper	20.0	20.0
+cx_rowles_regim_pranavhegdee	VALID	oracle_R4	90.5	0.8782	True	setup -6.0821 hold -3.8888 slew 0	ttsky26c__tt_um_rowles_regime	ttsky26e__tt_um_pranavhegdee_sparse_lif	20.0	20.0
+cx_sahil_qspi_s_uart	no-oracle		98.4	None	False	setup None hold None slew None	ttsky26d__tt_um_sahil_qspi_sram	ttsky25a__tt_um_uart	20.0	20.0
