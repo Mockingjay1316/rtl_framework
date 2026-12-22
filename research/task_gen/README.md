@@ -607,7 +607,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1 and v17 3 (33 of 33 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3 and v19 1 (34 of 34 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -753,6 +753,10 @@ after v18b; running.
 **Twenty-first round (v20, 38 pairs)**: seed 20270107, offset 40, `pairs_v19.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19
 (started as round 6's stage C wound down); running.
+
+**Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
+`--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
+had fallen to about 14), v21b on 0-3 after v19b; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

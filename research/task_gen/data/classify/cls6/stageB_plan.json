@@ -199,5 +199,45 @@
   "tiles": "4x2",
   "default": "fail:setup_vio,slew",
   "default_setup": -0.35582204856359895
+ },
+ "ttsky26e__tt_um_sa3x3_int8int4": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "10591.0",
+  "tiles": "4x2",
+  "default": "fail:slew,cap",
+  "default_setup": 0.34736658976891704
+ },
+ "ttsky26e__tt_um_sunrise_rv32i": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "14349.0",
+  "tiles": "6x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -4.245571125940484
+ },
+ "ttsky26e__tt_um_zarif_systolic": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap"
+  ],
+  "tt_cells": "8461.0",
+  "tiles": "3x2",
+  "default": "fail:slew,cap",
+  "default_setup": 2.7205065636942183
  }
 }
