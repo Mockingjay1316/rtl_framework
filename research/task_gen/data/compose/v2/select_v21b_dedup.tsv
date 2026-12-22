@@ -1,0 +1,15 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Electom_cla_bartu_kripto	no-oracle		158.2	4.6519	True	setup 2.2254 hold -4.0547 slew 0	tt08__tt_um_Electom_cla_4bits	ttsky26b__tt_um_bartu_kripto	20.0	20.0
+cx_chiuhanhui_b_d_monteiro	VALID	oracle_R4	202.3	6.4324	True	setup 0.0293 hold -1.5353 slew 0	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky26a__tt_um_d_monteiro	20.0	20.0
+cx_d_monteiro_smunigan_ipv	VALID	oracle_R4	135.3	0.2553	True	setup 0.7383 hold -2.6593 slew 0	ttsky26a__tt_um_d_monteiro	ttsky26c__tt_um_smunigan_ipv4_filter	20.0	20.0
+cx_dpmu_haydenevans	VALID	oracle_R4	117.6	0.522	True	setup -3.0194 hold -1.3735 slew 0	ttcad25a__tt_um_dpmu	ttsky26c__tt_um_haydenevans_top	20.0	20.0
+cx_htfab_checke_rsa_simple	VALID	oracle_R4	161.2	5.1476	True	setup 3.0434 hold -2.5593 slew 0	ttcad25a__tt_um_htfab_checkers	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_javibajocero_crissag53_cp	VALID	oracle_R4	136.3	3.038	True	setup 0.4755 hold -3.2907 slew 0	ttsky25a__tt_um_javibajocero_top	ttsky26d__tt_um_crissag53_cpu4	20.0	20.0
+cx_olaf8_ultrasage_da	VALID	oracle_R4	127.0	1.6545	False	setup -1.7283 hold -0.0546 slew 0	ttsky26c__tt_um_olaf8	ttsky26b__tt_um_ultrasage_danz	20.0	20.0
+cx_program_coun_rowles_fedmo	VALID	oracle_R4	83.1	9.1952	True	setup 5.1989 hold -1.3374 slew 0	ttsky25a__tt_um_program_counter_top_level	ttsky26c__tt_um_rowles_fedmodel	20.0	20.0
+cx_pyamnihc_dum_rohan_j_r_ad	no-oracle		153.9	-0.3631	False	setup -0.4924 hold -1.4607 slew 0	ttcad25a__tt_um_pyamnihc_dummy_counter	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
+cx_rtfce_MichaelBell	no-oracle		216.8	None	False	setup None hold None slew None	ttsky26c__tt_um_rtfce	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_siameee_alu_keszocze_ssm	no-oracle		204.1	-0.6342	False	setup -1.9001 hold -1.6069 slew 18	ttsky26d__tt_um_siameee_alu	ttcad25a__tt_um_keszocze_ssmcl	20.0	20.0
+cx_so_reire_log_rtfce	no-oracle		212.4	None	False	setup None hold None slew None	ttsky26d__tt_um_so_reire_logic_lock	ttsky26c__tt_um_rtfce	20.0	20.0
+cx_tc503_countd_ross_systoli	no-oracle		190.5	5.3474	True	setup -1.1892 hold -4.248 slew 0	ttsky25a__tt_um_tc503_countdown_timer	ttsky26b__tt_um_ross_systolic	20.0	20.0
+cx_tinymppt_cfib_demo	VALID	oracle_R4	127.9	5.179	True	setup -0.9053 hold -2.3624 slew 0	ttsky26e__tt_um_tinymppt	ttcad25a__tt_um_cfib_demo	20.0	20.0

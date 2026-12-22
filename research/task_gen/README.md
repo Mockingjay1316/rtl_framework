@@ -776,11 +776,13 @@ valid with an R4 oracle, none dropped, no hold-only case).
 **Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
 had fallen to about 14), v21b on 0-3 after v19b. v21a is done: 15 pairs, 13 valid with an R4 oracle (none
-dropped by `dedup.py`, no hold-only case). v21b is running.
+dropped by `dedup.py`, no hold-only case). v21b is done: 14 pairs, 8 valid with an R4 oracle (none dropped, no
+hold-only case).
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v21a (local) | 15 | 15 | 13 | 0 (of the other 2, R4 misses setup by 27.4 ns and hold by 2.1 ns in 1, and in 1 its flow stops with an error in post-GPL repair) | 13, all validate |
+| v21b (local) | 14 | 14 | 8 | 0 (of the other 6, R4 misses hold by 1.5-4.2 ns in 4, 3 of them setup too by 0.5-1.9 ns and 1 with 18 slew violations, and in 2 its flow stops with an error in post-GPL repair) | 8, all validate |
 
 **Twenty-third round (v22, 24 pairs)**: seed 20270109, offset 42, `pairs_v21.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v22.sh`, split 1-12, 13-24): v22a on floating cores 0-19 (the load
