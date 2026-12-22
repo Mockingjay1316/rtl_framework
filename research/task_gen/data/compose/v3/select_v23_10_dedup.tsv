@@ -1,0 +1,15 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_AriaMitraGam_murmann_grou	VALID	oracle_R4	72.5	8.0199	True	setup 2.173 hold -1.6249 slew 0	ttsky25a__tt_um_AriaMitraGames	tt09__tt_um_murmann_group	20.0	20.0
+cx_LFSR_Encrypt_mcap_rx_uart	VALID	oracle_R4	73.9	9.7053	True	setup 9.592 hold -1.8663 slew 0	tt09__tt_um_LFSR_Encrypt	ttsky26e__tt_um_mcap_rx_uart	20.0	69.45
+cx_aes_sbox_janane2802_m	no-oracle		136.8	-0.7848	False	setup -1.1996 hold -1.7163 slew 46	ttsky26a__tt_um_aes_sbox	ttsky26e__tt_um_janane2802_mac_unit	20.0	20.0
+cx_alu7b_joeycastillo	VALID	oracle_R4	60.6	3.8022	True	setup 2.3355 hold -4.5478 slew 0	ttsky26b__tt_um_alu7b	ttsky26e__tt_um_joeycastillo_lcd	20.0	20.0
+cx_baby_cpu_monishvr_fif	VALID	oracle_R4	49.7	2.9571	True	setup 0.3678 hold -1.8292 slew 0	ttsky26b__tt_um_baby_cpu	ttcad25a__tt_um_monishvr_fifo	10.0	20.0
+cx_crissag53_cp_histogrammin	no-oracle		118.2	10.3005	False	setup 8.1958 hold -1.7341 slew 5	ttsky26d__tt_um_crissag53_cpu4	tt09__tt_um_histogramming	20.0	40.0
+cx_crypto_otp_unclegravity	VALID	oracle_R4	47.5	10.5684	True	setup 7.5695 hold -0.8567 slew 0	ttsky26e__tt_um_crypto_otp	ttsky25b__tt_um_unclegravity_7seg_counter	20.0	20.0
+cx_gurtej_randh_Max00Ker_Tra	VALID	oracle_R4	78.6	7.7061	True	setup 5.2845 hold -1.8836 slew 0	ttsky26b__tt_um_gurtej_randhawa1_pulsemon8	ttsky25b__tt_um_Max00Ker_Traffic_Light	20.0	20.0
+cx_main_fsm_anb_seeded_prng	VALID	oracle_R4	54.2	9.5683	True	setup 7.8898 hold -1.5779 slew 0	ttsky26b__tt_um_main_fsm_anbui_uci	ttsky26e__tt_um_seeded_prng	20.0	20.0
+cx_nityashah181_alu_4bit_wra	VALID	oracle_R4	96.0	6.0343	True	setup 0.0058 hold -2.566 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky25a__tt_um_alu_4bit_wrapper	20.0	20.0
+cx_priority_arb_phaneeswar20	VALID	oracle_R4	59.4	7.7944	True	setup 4.1356 hold -1.7332 slew 0	ttsky26e__tt_um_priority_arbiter_8bit	ttsky26e__tt_um_phaneeswar2006_prog	20.0	20.0
+cx_sidisnotacod_pyamnihc_dum	no-oracle		71.3	-0.3196	False	setup -3.1898 hold -2.4235 slew 0	ttsky26e__tt_um_sidisnotacoder_approx_mult	ttcad25a__tt_um_pyamnihc_dummy_counter	20.0	20.0
+cx_so_reire_log_program_coun	VALID	oracle_R4	64.4	9.3196	True	setup 7.403 hold -0.2304 slew 0	ttsky26d__tt_um_so_reire_logic_lock	ttsky25a__tt_um_program_counter_top_level	20.0	20.0
+cx_systolicLif_richardvaren	VALID	oracle_R4	81.6	6.9148	True	setup 2.237 hold -2.234 slew 0	tt09__tt_um_systolicLif	ttsky26d__tt_um_richardvarens_maze	20.0	20.0

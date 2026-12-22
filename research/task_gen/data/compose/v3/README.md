@@ -68,3 +68,4 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_03 | 20 | 18 | 13 | 13 | 11 | 0 | 11, all validate |
 | v23_04 | 20 | 20 | 19 | 19 | 13 | 0 | 13, all validate |
 | v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | 9, all validate |
+| v23_10 | 20 | 20 | 14 | 14 | 11 | 0 | 11, all validate |
