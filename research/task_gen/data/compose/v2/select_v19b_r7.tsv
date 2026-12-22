@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Lukasseirl_rte_sine_syn	VALID	oracle_R7	77.3	9.8751	True	setup 5.2929 hold -3.0069 slew 0	ttsky25b__tt_um_Lukasseirl	ttcad25a__tt_um_rte_sine_synth	1000000.0	20.0

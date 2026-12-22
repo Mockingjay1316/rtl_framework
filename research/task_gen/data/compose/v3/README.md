@@ -35,4 +35,5 @@ python3 ../../../compose/pairs.py --pool pool_v3.txt --seed 20270110 --offset 43
 210 of the 320 pairs have two new components, 102 one and 8 none. The pairs are split into 16 chunks of 20
 (`pairs_v23_01.tsv` .. `pairs_v23_16.tsv`), run by lane workers (`lane_v23.sh <cpus> [<pipeline to wait for>]`),
 each taking the next chunk from a queue and running `local_compose.sh` on its 4 CPUs: lanes 4-7, 8-11 and 12-15 from
-22:07 on 2026-12-21, and 0-3 and 16-19 once v21b and v22b are done there.
+22:07 on 2026-12-21, and 0-3 and 16-19 once v21b and v22b are done there. A sixth lane on floating cores 0-19 joined
+at 23:02, as the load stayed near 19 on 20 cores.

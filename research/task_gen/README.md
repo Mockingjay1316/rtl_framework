@@ -610,7 +610,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2, v19 1 and v20 2 (38 of 38 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2, v19 2, v20 2 and v22 1 (40 of 40 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -754,11 +754,13 @@ oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is done: 16 
 **Twentieth round (v19, 27 pairs)**: seed 20270106, offset 39, `pairs_v18.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v19.sh`, split 1-14, 15-27): v19a on 12-15 after v18a, v19b on 0-3
 after v18b. v19a is done: 14 pairs, 9 valid with an R4 oracle (none dropped by `dedup.py`) and 1 R7 rescue
-(rte_sine_synth + chickenwhisperer_bb5). v19b is running.
+(rte_sine_synth + chickenwhisperer_bb5). v19b is done: 13 pairs, 6 valid with an R4 oracle (none dropped) and 1 R7
+rescue (lukasseirl + rte_sine_synth).
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v19a (local) | 14 | 14 | 9 | 1 (rte_sine_synth + chickenwhisperer_bb5, hold-only with R4; of the other 4, R4 misses hold by 0.8-3.0 ns in all 4, 3 of them setup too by 1.4-13.6 ns and with 3-28 slew violations) | 10, all validate |
+| v19b (local) | 13 | 13 | 6 | 1 (lukasseirl + rte_sine_synth, hold-only with R4; of the other 6, R4 misses hold by 0.3-2.1 ns in all 6, 4 of them setup too by 0.3-28.1 ns) | 7, all validate |
 
 **Twenty-first round (v20, 38 pairs)**: seed 20270107, offset 40, `pairs_v19.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19

@@ -1,0 +1,14 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Lukasseirl_rte_sine_syn	no-oracle		132.5	9.8673	True	setup 5.2929 hold -3.0069 slew 0	ttsky25b__tt_um_Lukasseirl	ttcad25a__tt_um_rte_sine_synth	1000000.0	20.0
+cx_Sumedh350_do_ev_motor_con	no-oracle		130.1	-0.4818	False	setup -0.8562 hold -0.279 slew 0	ttsky26e__tt_um_Sumedh350_dot4	ttsky25a__tt_um_ev_motor_control	20.0	20.0
+cx_d_monteiro_samuelm_pwm	no-oracle		222.1	-11.5606	True	setup -28.0824 hold -1.1908 slew 0	ttsky26a__tt_um_d_monteiro	ttcad25a__tt_um_samuelm_pwm_generator	20.0	20.0
+cx_digit_serial_ultrasage_da	VALID	oracle_R4	113.7	7.2754	True	setup 5.8823 hold -0.369 slew 0	ttsky26b__tt_um_digit_serial_divider	ttsky26b__tt_um_ultrasage_danz	20.0	20.0
+cx_ev_motor_con_rowles_fedmo	VALID	oracle_R4	103.5	9.2128	True	setup 6.0063 hold -2.3593 slew 0	ttsky25a__tt_um_ev_motor_control	ttsky26c__tt_um_rowles_fedmodel	20.0	20.0
+cx_haydenevans_rtfce	VALID	oracle_R4	155.0	1.3836	False	setup -0.6914 hold -3.994 slew 0	ttsky26c__tt_um_haydenevans_top	ttsky26c__tt_um_rtfce	20.0	20.0
+cx_jeffadickson_rebeccargb_s	VALID	oracle_R4	207.0	2.1325	True	setup -9.4404 hold -2.262 slew 0	ttsky26d__tt_um_jeffadickson_tinytmr	ttsky25a__tt_um_rebeccargb_styler	25.0	20.0
+cx_keszocze_ssm_MichaelBell	VALID	oracle_R4	167.7	4.0882	True	setup -2.3034 hold -3.391 slew 0	ttcad25a__tt_um_keszocze_ssmcl	tt09__tt_um_MichaelBell_rle_vga	20.0	25.0
+cx_lif_sfiguerr_pyamnihc_dum	no-oracle		110.3	-0.4283	False	setup -3.599 hold -2.028 slew 0	tt09__tt_um_lif_sfiguerr	ttcad25a__tt_um_pyamnihc_dummy_counter	20.0	20.0
+cx_program_coun_rongbin99_ha	no-oracle		145.1	8.9468	True	setup 2.0307 hold -2.0611 slew 0	ttsky25a__tt_um_program_counter_top_level	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	20.0	20.0
+cx_ross_systoli_rsa_simple	no-oracle		198.1	4.5994	False	setup -0.2676 hold -1.8653 slew 0	ttsky26b__tt_um_ross_systolic	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_strasti_bennett_mill	VALID	oracle_R4	102.1	4.5776	True	setup 2.951 hold -0.7352 slew 0	ttsky26a__tt_um_strasti	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	20.0	20.0
+cx_tc503_countd_rohan_j_r_ad	no-oracle		135.6	6.2359	True	setup 2.6647 hold -1.7652 slew 0	ttsky25a__tt_um_tc503_countdown_timer	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
