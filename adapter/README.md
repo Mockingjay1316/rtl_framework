@@ -65,6 +65,7 @@ images: docker build -t rtlbench/sky130-eda:3.0.17-r1 images/sky130-eda
 generate: adapter/build_pilot.sh            (or adapter/generate.py ... for one task)
 validate: python3 adapter/validate.py datasets/sky130-pd-pilot/* --parallel 4
 index:    python3 adapter/dataset_index.py datasets/sky130-pd-pilot datasets/sky130-pd
+          (--validated-only and --tracked-only leave out tasks still being validated or not yet committed)
 run a model: adapter/harbor.sh run -p datasets/sky130-pd-pilot -a terminus-2 -m <model> --jobs-dir jobs/<name>
 ```
 

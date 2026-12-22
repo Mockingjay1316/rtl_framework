@@ -2,9 +2,9 @@
 """Write <dataset>/README.md: one row per task with its family, source, oracle, limits and validation outcome.
 
 Everything comes from the task directories (task.toml, validation.json), so the index is always regenerable.
-usage: adapter/dataset_index.py <dataset dir> [<dataset dir> ...]
+usage: adapter/dataset_index.py [--validated-only] [--tracked-only] <dataset dir> [<dataset dir> ...]
 """
-import json, os, sys, tomllib
+import json, os, subprocess, sys, tomllib
 
 FAMILY_DOC = {
     "closure": "fixed RTL and constraints; the agent tunes the LibreLane config until every signoff check passes",
@@ -48,10 +48,18 @@ def validated(task_dir):
 
 def main():
     # --validated-only: leave out task dirs without a passing validation.json (generated, not yet validated)
+    # --tracked-only: leave out task dirs git does not track (or stage), such as tasks still being validated
     only = "--validated-only" in sys.argv
-    for ds in [x for x in sys.argv[1:] if x != "--validated-only"]:
+    tracked_only = "--tracked-only" in sys.argv
+    for ds in [x for x in sys.argv[1:] if x not in ("--validated-only", "--tracked-only")]:
+        tracked = None
+        if tracked_only:
+            ls = subprocess.run(["git", "-C", ds, "ls-files", "--", "*/task.toml"], capture_output=True, text=True,
+                                check=True).stdout.split()
+            tracked = {t.split("/")[0] for t in ls}
         tasks = sorted(d for d in os.listdir(ds) if os.path.exists(os.path.join(ds, d, "task.toml"))
-                       and (not only or validated(os.path.join(ds, d))))
+                       and (not only or validated(os.path.join(ds, d)))
+                       and (tracked is None or d in tracked))
         rows = [row(os.path.join(ds, d)) for d in tasks]
         fam = {}
         for r in rows:
