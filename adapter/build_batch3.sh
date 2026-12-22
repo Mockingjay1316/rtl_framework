@@ -97,9 +97,14 @@
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v22a/select_v22a_dedup.tsv  # chunk v22a: 9 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v22a/select_v22a_r7.tsv  # chunk v22a's R7 rescue: 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v22b/select_v22b_dedup.tsv  # chunk v22b: 4 tasks
+#   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v21b/select_v21b_dedup.tsv  # chunk v21b: 8 tasks
 # v23 on (the wider component pool, pool_v3; records in research/task_gen/data/compose/v3/):
 #   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_01/select_v23_01_dedup.tsv  # chunk v23_01: 13 tasks
 #   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_03/select_v23_03_dedup.tsv  # chunk v23_03: 11 tasks
+#   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_04/select_v23_04_dedup.tsv  # chunk v23_04: 13 tasks
+#   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_02/select_v23_02_dedup.tsv  # chunk v23_02: 10 tasks
+#   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_05/select_v23_05_dedup.tsv  # chunk v23_05: 8 tasks
+#   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v23_05/select_v23_05_r7.tsv  # chunk v23_05's R7 rescue: 1 task
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b.tsv  # chunk v8b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b_r7.tsv  # v8b R7 pass: 2 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8c/select_v8c.tsv  # chunk v8c (run on amd64): 10 tasks

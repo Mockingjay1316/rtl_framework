@@ -44,3 +44,15 @@ rebeccargb_tt09ball_gdsart (`MACROS`, `VERILOG_DEFINES`), ttsky26c obookstay_puf
 maxeland07_tiny_tiny_tapeout_macro_edition_1x1 and ttsky26d sr_ga1_srb2149 (`MACROS`). Their v23 pairs fail stage 1
 with that reason; later draws leave them out with `--exclude-comps`. `compose/dedup.py` now skips the stage-1 records
 of such pairs (they have no instance name).
+
+## Results
+
+Per chunk: pairs drawn; pairs `compose.py` builds; pairs whose three RTL test suites pass in the composite (only those
+run flows); pairs `select.py` reads; valid with an R4 oracle; R7 rescues; tasks validated. A block's own test can fail
+inside the composite even when it passes on its own (the composite renames modules and wraps the pins): testbenches
+that read internal signals by name, a top module other than `tb`, tests that need cell models, and name clashes.
+
+| chunk | pairs | composed | RTL tests pass | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|---|---|
+| v23_04 | 20 | 20 | 19 | 19 | 13 | 0 | 13, all validate |
+| v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | rescue validates; 8 validating |

@@ -1,0 +1,16 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_KoushikCSN_R_jonathanbyte	no-oracle		105.0	-0.6527	False	setup -0.6539 hold -1.8037 slew 0	tt09__tt_um_KoushikCSN_RISCV	ttsky26b__tt_um_jonathanbytes_alu8_serial	20.0	20.0
+cx_bartu_kripto_axc1271_tiny	VALID	oracle_R4	88.1	3.7195	False	setup -2.8509 hold -1.6894 slew 0	ttsky26b__tt_um_bartu_kripto	ttsky25b__tt_um_axc1271_tinypong	20.0	20.0
+cx_bmellor_ligh_janiss94_chi	no-oracle		102.3	None	False	setup None hold None slew None	ttsky25b__tt_um_bmellor_lightsout	ttsky26d__tt_um_janiss94_chipathon_logos	1000000.0	20.0
+cx_chickenwhisp_sparkypaz_vi	no-oracle		87.3	1.0963	False	setup 1.293 hold -1.9885 slew 0	ttsky26d__tt_um_chickenwhisperer_bb5	ttsky26d__tt_um_sparkypaz_viterbi	20.0	100.0
+cx_chrishtet_LI_quadpulse_pw	VALID	oracle_R4	68.8	8.6269	True	setup 2.5224 hold -2.3637 slew 0	ttsky25a__tt_um_chrishtet_LIF	ttsky26b__tt_um_quadpulse_pwm	20.0	20.0
+cx_fibonacci_Jo_ayush_hegde	VALID	oracle_R4	82.1	6.3375	True	setup 2.2633 hold -1.1774 slew 0	ttsky26a__tt_um_fibonacci_JoaoBortolace	ttsky26e__tt_um_ayush_hegde_uart_tx	20.0	20.0
+cx_fountaincode_Richard28277	VALID	oracle_R4	50.3	4.7993	True	setup 5.6395 hold -1.5426 slew 0	ttsky26a__tt_um_fountaincoder_top_abc	ttsky25a__tt_um_Richard28277	20.0	20.0
+cx_gamepad_pmod_rohan_j_r_ad	VALID	oracle_R4	75.5	5.0852	False	setup -0.0096 hold -1.5012 slew 11	ttcad25a__tt_um_gamepad_pmod_demo	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
+cx_kailinsley_tarun135678	VALID	oracle_R4	63.5	5.5871	True	setup 2.2873 hold -1.6612 slew 0	tt09__tt_um_kailinsley	ttsky26e__tt_um_tarun135678_crc16	20.0	20.0
+cx_katomata_ultrasage_da	no-oracle		112.0	8.2619	True	setup 5.8504 hold -0.0991 slew 0	ttsky26a__tt_um_katomata	ttsky26b__tt_um_ultrasage_danz	20.0	20.0
+cx_librelane3_t_audris123_4	no-oracle		106.0	6.5952	True	setup 0.8626 hold -2.5977 slew 0	ttsky25a__tt_um_librelane3_test	ttsky26d__tt_um_audris123_4_bit_binary_counter	20.0	20.0
+cx_priyaasuti_s_sclw_dual_lf	VALID	oracle_R4	99.8	4.6592	False	setup -8.1654 hold -4.5998 slew 0	ttsky26e__tt_um_priyaasuti_sea	ttsky26e__tt_um_sclw_dual_lfsr	20.0	20.0
+cx_rebeccargb_a_william_adc8	VALID	oracle_R4	70.1	4.5349	True	setup 2.2246 hold -0.5695 slew 0	ttsky25b__tt_um_rebeccargb_arrow_board	ttsky26b__tt_um_william_adc8	20.0	74.0
+cx_ross_systoli_save_buffer	no-oracle		76.3	6.1486	True	setup 0.517 hold -1.6242 slew 0	ttsky26b__tt_um_ross_systolic	ttcad25a__tt_um_save_buffer_hash_table	20.0	20.0
+cx_timba307_LED_mattvenn_rgb	no-oracle		100.6	None	False	setup None hold None slew None	ttsky25b__tt_um_timba307_LEDSpinner	ttcad25a__tt_um_mattvenn_rgb_mixer	20.0	20.0
