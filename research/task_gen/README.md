@@ -610,7 +610,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2 and v19 1 (36 of 36 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2, v19 1 and v20 2 (38 of 38 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -768,11 +768,16 @@ valid with an R4 oracle, no hold-only case); its tasks are validating.
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
-| v20b (local) | 19 | 19 | 12 | 2 (crissag53_cpu4 + rte_sine_synth and ieee_pwd + factory_test, hold-only with R4; of the other 5, R4 misses hold by 1.9-4.6 ns in 4, 1 of them setup too by 4.5 ns and 1 with 6 slew violations, and in 1 its flow stops with an error in post-GPL repair) | 12 validate; the 2 rescues are validating |
+| v20b (local) | 19 | 19 | 12 | 2 (crissag53_cpu4 + rte_sine_synth and ieee_pwd + factory_test, hold-only with R4; of the other 5, R4 misses hold by 1.9-4.6 ns in 4, 1 of them setup too by 4.5 ns and 1 with 6 slew violations, and in 1 its flow stops with an error in post-GPL repair) | 14, all validate |
 
 **Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
-had fallen to about 14), v21b on 0-3 after v19b; running.
+had fallen to about 14), v21b on 0-3 after v19b. v21a is done: 15 pairs, 13 valid with an R4 oracle (none
+dropped by `dedup.py`, no hold-only case). v21b is running.
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v21a (local) | 15 | 15 | 13 | 0 (of the other 2, R4 misses setup by 27.4 ns and hold by 2.1 ns in 1, and in 1 its flow stops with an error in post-GPL repair) | 13, all validate |
 
 **Twenty-third round (v22, 24 pairs)**: seed 20270109, offset 42, `pairs_v21.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v22.sh`, split 1-12, 13-24): v22a on floating cores 0-19 (the load
