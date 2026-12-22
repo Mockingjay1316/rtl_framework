@@ -766,11 +766,12 @@ rescue (lukasseirl + rte_sine_synth).
 `--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19
 (started as round 6's stage C wound down). v20b is done: 19 pairs, 12 valid with an R4 oracle (none dropped by
 `dedup.py`) and 2 R7 rescues (crissag53_cpu4 + rte_sine_synth, ieee_pwd + factory_test). v20a is done too (19 pairs, 12
-valid with an R4 oracle, no hold-only case); its tasks are validating.
+valid with an R4 oracle, none dropped, no hold-only case).
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v20b (local) | 19 | 19 | 12 | 2 (crissag53_cpu4 + rte_sine_synth and ieee_pwd + factory_test, hold-only with R4; of the other 5, R4 misses hold by 1.9-4.6 ns in 4, 1 of them setup too by 4.5 ns and 1 with 6 slew violations, and in 1 its flow stops with an error in post-GPL repair) | 14, all validate |
+| v20a (local) | 19 | 19 | 12 | 0 (of the other 7, R4 misses hold by 0.9-3.2 ns in 6, 5 of them setup too by 0.2-30.4 ns and with 2-12 slew violations, and in 1 its flow stops with an error in post-GPL repair) | 12, all validate |
 
 **Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
