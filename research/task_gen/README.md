@@ -317,6 +317,11 @@ the grader's gate-level check (rejunity_vga_logo, sandsim_Alden_G878, ultra_tiny
 `gl_screen.py` runs the grader's own check (`latency.check_gl`, L = 0, 4,000 cycles) on a finished flow's netlist
 with three seeds. On those three it fails with the mismatch counts validation saw (3,991, 1,983 and 3,189), and on
 two validated tasks it passes. It now runs on each oracle flow before its task is generated.
+Round 6's bmellor_lightsout passed the screen's 3 seeds but failed the grader's check with its task's hidden seed in
+validation (1 of 11 seeds fails): the miter changes the inputs on the falling clock edge, and this RTL samples them
+on that edge, so RTL and gate-level simulation can sample different values. From then on, a design with logic on
+the falling clock edge is screened with 11 seeds. Four committed closure tasks have such logic (bn_lif,
+chickenwhisperer_bb5, cfg_wdt, alu_secuencial); each validated with its own hidden seed.
 
 **Vacuous density perturbations (`classify/noise_check.py`, `data/classify/noise_eff/`).** Where a design fills
 more of the core than its configured placement density, global placement raises the target to fit (GPL-0302), and a
@@ -602,7 +607,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1 and v17 2 (32 of 32 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1 and v17 3 (33 of 33 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).

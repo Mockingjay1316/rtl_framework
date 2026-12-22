@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_factory_test_rte_sine_syn	VALID	oracle_R7	74.4	7.2032	True	setup 3.2889 hold -3.1703 slew 0	ttsky26b__tt_um_factory_test	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
