@@ -413,6 +413,25 @@ t_stochastic_addmultiply() { local PB=stageB3; g closure --design $P/ttsky25a__t
   --oracle-note "$FOUND SD4, R3, R4, R7, D4R1 and D4R4 pass. R5 leaves 3 slew violations, R6 20 and R1 54, and the density perturbations 81-112." \
   --oracle-flow-sec 72.0; }
 
+# morse_w_serial (ttsky25b, KerCrafter/morse_code_tto), 20 ns (stage-B twin cls6B3): TT's metrics mark it clean; LibreLane
+# 3.0.17's default flow leaves 10 slew violations
+t_morse_w_serial() { local PB=stageB3; g closure --design $P/ttsky25b__tt_um_morse_w_serial --name closure-kercrafter_morse_w_serial --oracle R4 --controls R5 D4R1 SD4 R6 R1 R3 \
+  --passing-recipes "R4, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 10 nets violate max transition (93 pins, by up to 0.26 ns; weak 1x repair buffers drive 6 of them, logic cells 4)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "R4, R7, D4R4")" \
+  --oracle-note "$FOUND R4, R7 and D4R4 pass. R5 leaves 8 slew violations, D4R1 34, SD4 41, R6 58, R1 72 and R3 (R7 plus heuristic diodes) 82, and the density perturbations 105-153." \
+  --oracle-flow-sec 70.0; }
+
+# pantelis300_nco (ttsky25b, pantelis300/tt_um_pantelis300_nco), 20 ns (stage-B twin cls6B3): TT's metrics mark it clean;
+# LibreLane 3.0.17's default flow misses setup and leaves 5 slew violations. Only D4R4 passes
+t_pantelis300_nco() { local PB=stageB3; g closure --design $P/ttsky25b__tt_um_pantelis300_nco --oracle D4R4 --controls R6 R1 R7 R3 R4 R5 SD4 \
+  --passing-recipes "D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but misses setup by 0.25 ns (3 register-to-register endpoints), and 5 nets violate max transition (55 pins, by up to 0.15 ns; weak 1x repair buffers drive all 5)" \
+  --origin-note 'This comes from the sixth classification round (`research/task_gen/README.md` §1, "Classification round 6"): the starting config misses setup by 0.25 ns and leaves slew violations, four density perturbations fail too, every repair recipe on AREA 0 synthesis fixes the slew but misses setup, and DELAY 4 synthesis with repair (D4R4) fixes both, so the' \
+  --provenance-note "$(prov "D4R4")" \
+  --oracle-note "$FOUND Only D4R4 passes. R6, R1, R7, R3 (R7 plus heuristic diodes), R4 and R5 fix every slew violation but miss setup by 0.17, 0.18, 0.26, 0.27, 0.67 and 1.30 ns; SD4 meets setup but leaves 33 slew violations, and the density perturbations leave 44-55 and miss setup by 0.19-0.72 ns. D4R1 stops at the 7 GiB memory cap in post-GPL repair, so it is not a control." \
+  --oracle-flow-sec 128.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag, mattvenn_rgb_mixer, zedulo_spitest1, b2nch_DreiMann_top,
 # classic_vga_clock.
@@ -444,5 +463,5 @@ t_stochastic_addmultiply() { local PB=stageB3; g closure --design $P/ttsky25a__t
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn crossyroad alu_4bit_wrapper dip_switch_game cache_controller chrishtet_lif four_bit_cpu dteal_awg snn_core stochastic_addmultiply"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn crossyroad alu_4bit_wrapper dip_switch_game cache_controller chrishtet_lif four_bit_cpu dteal_awg snn_core stochastic_addmultiply morse_w_serial pantelis300_nco"
 for t in ${@:-$TASKS}; do "t_$t"; done
