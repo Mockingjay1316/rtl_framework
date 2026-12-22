@@ -1,0 +1,17 @@
+{
+ "ttcad25a__tt_um_rebeccargb_styler": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "876.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.0158905115785717,
+  "stage_b_pass": [
+   "D4R4"
+  ]
+ }
+}

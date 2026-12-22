@@ -40,3 +40,20 @@ where a stage-B recipe passes; `round2.py stagec`), in turn, on CPUs 4-7 and 8-1
   rebeccargb_vga_timing_experiments.
 - 2 stop in detailed placement: rebeccargb_intercal_alu (in post-GPL repair) and toivoh_demo (in CTS).
 - 1 reaches the 60-minute cap: rebeccargb_tt09ball_screensaver.
+
+**Stage B (done, `stageB_flows.jsonl`).** rebeccargb_styler: D4R4 passes (R1 leaves 41 slew-violating pins, R4 misses
+setup by 0.85 ns). rejunity_lgn_mnist: R1 finishes with 3,271 slew-violating pins; R4 and D4R4 reach the 60-minute cap.
+rejunity_z80: R1 misses setup by 5.00 ns with 3,257 pins and D4R4 by 2.77 ns with 331; R4 reaches the cap. So only
+styler goes to stage C.
+
+**Stage C (done, `stageC_flows.jsonl`).** On styler only D4R4 passes: R4 and R7 fix every slew violation but miss
+setup by 0.85 and 0.50 ns, R3 and R5 miss setup and leave 14 and 15 violations, R6, D4R1, SD4 and R1 leave 11-41, and
+the density perturbations 128-199. `cls7_run.sh` wrote `CLS7_DONE` at 21:49 on 2026-12-21.
+
+## Tasks
+
+| task | TT metrics | clock | oracle | passing recipes | what the default leaves |
+|---|---|---|---|---|---|
+| closure-rebeccargb_styler | slew | 20 ns | D4R4 | D4R4 | slew (17 nets), setup met by only 1.02 ns; every AREA 0 recipe that fixes the slew misses setup |
+
+Round 7 gives 1 task (`adapter/build_batch11.sh`); no stage-C design is left out.

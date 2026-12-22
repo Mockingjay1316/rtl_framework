@@ -367,11 +367,13 @@ fail at the TT clock. One design per repo, none from a repo prepared before. Sta
 and 8-11 (60-minute cap) and the clean ones on 12-15 and 16-19 (30-minute cap). All three stages are done. Of the 97
 designs stage B ran, 74 had a passing recipe and went through stage C: 48 became tasks and 26 were not added.
 
-### Classification round 7 (running, `data/classify/cls7/`)
+### Classification round 7 (done, `data/classify/cls7/`)
 
 What rounds 3-6 left: designs whose repo was prepared before but has given no closure task, one per repo (105
 drawn, 104 prepared). 92 have the same RTL as a design prepared before from their repo, so only the 12 whose RTL
-differs are classified: stages A, B and C in turn on CPUs 4-7 and 8-11 (`cls7_run.sh`).
+differs are classified: stages A, B and C in turn on CPUs 4-7 and 8-11 (`cls7_run.sh`). All three are done: 3 of the 12
+designs reached stage B and 1 (rebeccargb_styler, D4R4 only) went through stage C and became a task
+(`adapter/build_batch11.sh`).
 
 ## 2. Composed tasks: two TT blocks and an async FIFO (`compose/`)
 
@@ -760,7 +762,13 @@ after v18b. v19a is done: 14 pairs, 9 valid with an R4 oracle (none dropped by `
 
 **Twenty-first round (v20, 38 pairs)**: seed 20270107, offset 40, `pairs_v19.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19
-(started as round 6's stage C wound down); running.
+(started as round 6's stage C wound down). v20b is done: 19 pairs, 12 valid with an R4 oracle (none dropped by
+`dedup.py`) and 2 R7 rescues (crissag53_cpu4 + rte_sine_synth, ieee_pwd + factory_test). v20a is done too (19 pairs, 12
+valid with an R4 oracle, no hold-only case); its tasks are validating.
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v20b (local) | 19 | 19 | 12 | 2 (crissag53_cpu4 + rte_sine_synth and ieee_pwd + factory_test, hold-only with R4; of the other 5, R4 misses hold by 1.9-4.6 ns in 4, 1 of them setup too by 4.5 ns and 1 with 6 slew violations, and in 1 its flow stops with an error in post-GPL repair) | 12 validate; the 2 rescues are validating |
 
 **Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
