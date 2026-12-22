@@ -85,3 +85,5 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 13, all validate |
 | v23_16 | 20 | 20 | 13 | 13 | 7 | 1 (rte_sine_synth + tmkong_rgb_mixer) | 8, all validate |
 | **v23** | 320 | 301 | 245 | 245 | 172 | 4 | 176, all validate |
+| v24_02 | 20 | 20 | 20 | 20 | 11 | 1 (spacelizard_apu + factory_test) | 12, all validate |
+| v24_03 | 20 | 19 | 19 | 19 | 12 | 1 (endecoder_workfefra + morse_converter) | 13, all validate |

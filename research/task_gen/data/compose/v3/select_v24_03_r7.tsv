@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_endecoder_wo_morse_conver	VALID	oracle_R7	88.9	7.7112	True	setup 0.1426 hold -3.1733 slew 0	ttsky25b__tt_um_endecoder_workfefra	ttsky26c__tt_um_morse_converter	20.0	20.0

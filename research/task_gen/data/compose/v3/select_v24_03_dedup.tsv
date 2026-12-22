@@ -1,0 +1,20 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_gitragi_rng	no-oracle		82.7	-0.7815	False	setup -0.9963 hold -0.9395 slew 0	ttsky25a__tt_um_8bitalu	ttsky26b__tt_um_gitragi_rng	20.0	20.0
+cx_alu8bit_baby_cpu	no-oracle		97.1	None	False	setup None hold None slew None	ttsky26b__tt_um_alu8bit	ttsky26b__tt_um_baby_cpu	20.0	10.0
+cx_bennett_mill_project_fpu	VALID	oracle_R4	93.1	4.2271	True	setup 1.9597 hold -0.4638 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	ttsky26e__tt_um_project_fpu	20.0	40.0
+cx_chiuhanhui_b_fc_pong_ai	no-oracle		104.5	None	False	setup None hold None slew None	ttsky26d__tt_um_chiuhanhui_bit_clock	ttsky26e__tt_um_fc_pong_ai	20.0	20.0
+cx_dpmunit_sishi888_tin	VALID	oracle_R4	52.3	3.5396	True	setup 3.5378 hold -1.9343 slew 0	ttcad25a__tt_um_dpmunit	ttsky26c__tt_um_sishi888_tinymind	20.0	20.0
+cx_duarte_diama_weighted_maj	VALID	oracle_R4	65.0	9.9452	True	setup 5.7658 hold -0.6651 slew 0	ttsky26e__tt_um_duarte_diamantino_lifi_tx	ttsky25a__tt_um_weighted_majority	20.0	20.0
+cx_endecoder_wo_morse_conver	no-oracle		79.0	7.7128	True	setup 0.1426 hold -3.1733 slew 0	ttsky25b__tt_um_endecoder_workfefra	ttsky26c__tt_um_morse_converter	20.0	20.0
+cx_enrico_glr_chrimenz_tin	VALID	oracle_R4	90.2	7.3677	True	setup -3.8567 hold -1.4391 slew 0	ttsky26b__tt_um_enrico_glr	ttsky25b__tt_um_chrimenz_tinyturing	20.0	20.0
+cx_fountaincode_cfib_demo	VALID	oracle_R4	91.7	5.4475	True	setup -0.6384 hold -3.2655 slew 0	ttsky26a__tt_um_fountaincoder_top_abc	ttcad25a__tt_um_cfib_demo	20.0	20.0
+cx_happy_birthd_histogrammin	no-oracle		108.9	6.69	False	setup 4.4165 hold -2.5329 slew 8	ttsky26b__tt_um_happy_birthday	tt09__tt_um_histogramming	20.0	40.0
+cx_kentrane_tin_SpiralBL0CK	VALID	oracle_R4	68.9	4.7525	True	setup 0.4505 hold -2.108 slew 0	ttcad25a__tt_um_kentrane_tinyspectrum	ttsky26d__tt_um_SpiralBL0CK_rot13_encoder	20.0	20.0
+cx_lukasdragost_jonathanbyte	no-oracle		81.4	0.0524	True	setup 0.0738 hold -2.0731 slew 0	ttsky25b__tt_um_lukasdragoste_vga_patterns	ttsky26b__tt_um_jonathanbytes_alu8_serial	20.0	20.0
+cx_main_fsm_anb_Xgamer1999_L	VALID	oracle_R4	58.1	11.6351	True	setup 8.3941 hold -0.5004 slew 0	ttsky26b__tt_um_main_fsm_anbui_uci	ttsky25a__tt_um_Xgamer1999_LIF	20.0	20.0
+cx_mattvenn_rgb_chrishtet_LI	VALID	oracle_R4	86.4	7.6661	True	setup 4.2997 hold -1.8991 slew 0	tt08__tt_um_mattvenn_rgb_mixer	ttsky25a__tt_um_chrishtet_LIF	20.0	20.0
+cx_pwmGen_sienahlee	VALID	oracle_R4	62.6	5.7583	True	setup 2.6589 hold -2.0575 slew 0	ttsky26d__tt_um_pwmGen	ttsky26b__tt_um_sienahlee	20.0	20.0
+cx_quadpulse_pw_ayush_hegde	VALID	oracle_R4	68.6	9.0361	True	setup 5.1728 hold -1.1183 slew 0	ttsky26b__tt_um_quadpulse_pwm	ttsky26e__tt_um_ayush_hegde_uart_tx	20.0	20.0
+cx_sqrt8_ieee_richad	VALID	oracle_R4	71.9	8.2548	True	setup 4.6531 hold -1.8529 slew 0	ttsky26b__tt_um_sqrt8_ieee	ttsky26a__tt_um_richad	20.0	20.0
+cx_tinymppt_charlieplex	no-oracle		105.4	6.9208	True	setup 0.2091 hold -3.3248 slew 0	ttsky26e__tt_um_tinymppt	ttsky26e__tt_um_charlieplex	20.0	20.0
+cx_z2a_rgb_mixe_murmann_grou	VALID	oracle_R4	84.8	7.4606	True	setup 3.4009 hold -1.7234 slew 0	ttsky25b__tt_um_z2a_rgb_mixer	tt09__tt_um_murmann_group	20.0	20.0

@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_spacelizard_factory_test	VALID	oracle_R7	112.5	3.2237	False	setup -0.8317 hold -1.5488 slew 0	ttsky26a__tt_um_spacelizard_apu	ttsky26b__tt_um_factory_test	20.0	20.0
