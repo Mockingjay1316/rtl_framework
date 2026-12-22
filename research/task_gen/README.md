@@ -607,7 +607,7 @@ chunks, 16 instances qualified (`data/compose/v2/r7_results.tsv`). R7 fixes all 
 the 10 slew-limited ones; their slew counts do not change. Each hold-only instance contains factory_test or
 rte_sine_synth, and R4 leaves a hold slack of −0.12 to −0.15 ns. `select.py` takes oracle_R7 before oracle_R5.
 The 6 become tasks (`select_*_r7.tsv`; their README says what R4 alone leaves) and all validate. From v4 on,
-`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3 and v19 1 (34 of 34 so far).
+`r7_cands.py` lists only hold-only cases (`--with-slew` for both); v4 adds 2 more rescues, v5 2, v6 2, v8 3, v9 3, v10 2, v11 2, v12 3, v13 2, v14 2, v16 1, v17 3, v18 2 and v19 1 (36 of 36 so far).
 
 **R5 rescues, third round (v2b, v2c)**: none. 8bitalu + tinymppt and bartu_kripto + 8bitalu are killed by the
 8 GB memory cap in post-placement design repair (OpenROAD reaches 7 GiB; the Harbor environment has 8 GB too).
@@ -740,11 +740,13 @@ R4 oracle (none dropped) and 1 R7 rescue (factory_test + rte_sine_synth).
 **Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,
 split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a. v18a is done (16 pairs, 9 valid with an R4
-oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is running.
+oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is done: 16 pairs, 8 valid with an R4 oracle
+(none dropped) and 2 R7 rescues (configurable_pwm + rte_sine_synth, crissag53_cpu4 + factory_test).
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v18a (local) | 16 | 16 | 9 | 0 (of the other 7, R4 misses hold by 0.6-3.2 ns and setup by 1.2-9.2 ns in 5, 1 of them with 3 slew violations, and in 2 its flow stops with an error in post-GPL repair) | 9, all validate |
+| v18b (local) | 16 | 16 | 8 | 2 (configurable_pwm + rte_sine_synth and crissag53_cpu4 + factory_test, hold-only with R4; of the other 6, R4 misses hold by 1.8-3.4 ns in all 6, 5 of them setup too by 0.6-16.2 ns) | 10, all validate |
 
 **Twentieth round (v19, 27 pairs)**: seed 20270106, offset 39, `pairs_v18.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v19.sh`, split 1-14, 15-27): v19a on 12-15 after v18a, v19b on 0-3

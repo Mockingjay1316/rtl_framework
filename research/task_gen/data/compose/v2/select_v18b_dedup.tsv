@@ -1,0 +1,17 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_8bitalu_willwhang	no-oracle		173.4	-0.467	False	setup -0.6045 hold -3.1536 slew 0	ttsky25a__tt_um_8bitalu	ttsky25b__tt_um_willwhang	20.0	20.0
+cx_Richard28277_tmkong_rgb_m	VALID	oracle_R4	303.4	7.2519	True	setup 3.7309 hold -3.2489 slew 0	tt08__tt_um_Richard28277	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_Sumedh350_do_z2a_rgb_mixe	no-oracle		154.8	-0.8187	False	setup -1.8528 hold -1.9306 slew 0	ttsky26e__tt_um_Sumedh350_dot4	ttsky25b__tt_um_z2a_rgb_mixer	20.0	20.0
+cx_chickenwhisp_rsa_simple	VALID	oracle_R4	117.5	2.1262	True	setup 0.1081 hold -3.1533 slew 0	ttsky26d__tt_um_chickenwhisperer_bb5	ttsky26c__tt_um_rsa_simple	20.0	20.0
+cx_configurable_rte_sine_syn	no-oracle		135.0	10.1664	True	setup 3.5084 hold -2.6557 slew 0	ttsky26e__tt_um_configurable_pwm	ttcad25a__tt_um_rte_sine_synth	100.0	20.0
+cx_crissag53_cp_factory_test	no-oracle		107.5	7.8113	True	setup 5.2804 hold -2.2321 slew 0	ttsky26d__tt_um_crissag53_cpu4	ttsky26b__tt_um_factory_test	20.0	20.0
+cx_digit_serial_javibajocero	VALID	oracle_R4	164.2	1.8563	True	setup -1.3844 hold -2.3973 slew 0	ttsky26b__tt_um_digit_serial_divider	ttsky25a__tt_um_javibajocero_top	20.0	20.0
+cx_ieee_pwd_so_reire_log	VALID	oracle_R4	88.4	10.3585	True	setup 6.4989 hold -0.775 slew 0	ttsky26b__tt_um_ieee_pwd	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_nityashah181_dpmu	VALID	oracle_R4	140.4	3.0578	True	setup -1.4254 hold -0.0214 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttcad25a__tt_um_dpmu	20.0	20.0
+cx_rongbin99_ha_jonathanbyte	VALID	oracle_R4	187.6	9.364	True	setup 5.3419 hold -0.5912 slew 0	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	ttsky26b__tt_um_jonathanbytes_alu8_serial	20.0	20.0
+cx_ross_systoli_lfsr_stevej	VALID	oracle_R4	172.7	5.8398	True	setup 0.0661 hold -0.4291 slew 0	ttsky26b__tt_um_ross_systolic	tt09__tt_um_lfsr_stevej	20.0	20.0
+cx_rtfce_d_monteiro	no-oracle		174.6	4.4429	True	setup 0.5974 hold -3.4268 slew 0	ttsky26c__tt_um_rtfce	ttsky26a__tt_um_d_monteiro	20.0	20.0
+cx_siameee_alu_cfib_demo	no-oracle		241.4	-0.996	False	setup -2.8894 hold -2.13 slew 0	ttsky26d__tt_um_siameee_alu	ttcad25a__tt_um_cfib_demo	20.0	20.0
+cx_smunigan_ipv_siameee_alu	no-oracle		175.9	-0.9061	False	setup -16.1767 hold -1.8426 slew 0	ttsky26c__tt_um_smunigan_ipv4_filter	ttsky26d__tt_um_siameee_alu	20.0	20.0
+cx_tinymppt_rebeccargb_s	no-oracle		164.4	-0.1955	True	setup -15.5113 hold -2.6223 slew 0	ttsky26e__tt_um_tinymppt	ttsky25a__tt_um_rebeccargb_styler	20.0	20.0
+cx_z2a_rgb_mixe_bartu_kripto	VALID	oracle_R4	169.7	3.9246	False	setup -0.4965 hold -4.1384 slew 0	ttsky25b__tt_um_z2a_rgb_mixer	ttsky26b__tt_um_bartu_kripto	20.0	20.0
