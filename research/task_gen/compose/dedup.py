@@ -44,7 +44,8 @@ def main():
     blocks = {}
     for l in open(a.stage1):
         r = json.loads(l)
-        blocks[r["name"]] = (r["a"], r["b"])
+        if "name" in r:  # a pair compose.py rejects has no instance name (and no select row)
+            blocks[r["name"]] = (r["a"], r["b"])
     seen = committed_pairs()
     rows = open(a.select).read().splitlines()
     keep, dropped = rows[:1], 0
