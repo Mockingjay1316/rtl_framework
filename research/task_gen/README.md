@@ -730,11 +730,12 @@ v15a on 0-3 after v14b, v15b on 16-19 after round 4's stage-B twin `cls4B6`.
 **Eighteenth round (v17, 42 pairs)**: seed 20270104, offset 37, `--dedup-by macro`; two local chunks
 (`queue_v17.sh`): v17a on 0-3 after v16b, v17b on 12-15 after round 6's stage-A half `cls6c`. v17b is done: 21
 pairs, 11 valid with an R4 oracle (all kept by `dedup.py`) and 2 R7 rescues. v17a is done: 21 pairs, 12 valid with an
-R4 oracle (none dropped) and 1 R7 rescue (factory_test + rte_sine_synth); its 13 tasks are validating.
+R4 oracle (none dropped) and 1 R7 rescue (factory_test + rte_sine_synth).
 
 | chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|
 | v17b (local) | 21 | 21 | 11 | 2 (digit_serial_divider + factory_test and rte_sine_synth + z2a_rgb_mixer, hold-only with R4; of the other 8, R4 misses hold by 1.6-4.0 ns in 6, 5 of them setup too and 1 with 6 slew violations, and in 2 its flow stops with an error) | 13, all validate |
+| v17a (local) | 21 | 21 | 12 | 1 (factory_test + rte_sine_synth, hold-only with R4; of the other 8, R4 misses hold by 1.8-4.7 ns in 7, 5 of them setup too by 1.3-32.6 ns and 2 with 14 and 32 slew violations, and in 1 its flow stops with an error) | 13, all validate |
 
 **Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,

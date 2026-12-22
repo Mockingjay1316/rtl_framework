@@ -86,6 +86,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-aniruddharanade_vga_cbtest | clean | 20 ns | R4 | R4, R5, R7 | slew (23 nets); D4R4 reaches the 7 GiB memory cap |
 | closure-axc1271_tinypong | clean | 20 ns | R1 | every recipe but SD4 and D4R1 | slew (9 nets) |
 | closure-amonsuzuki_snn | clean | 20 ns | R4 | R4, R7 | slew (10 nets); fills 62.3% of the core, t+1..t+4 for the noise test |
+| closure-mchen26_vga_crossyroad | clean | 40 ns | R4 | R4, R7 | slew (11 nets); fills 71.4% of the core, t+1..t+4 for the noise test |
 
 ## Not added
 
