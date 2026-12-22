@@ -89,6 +89,9 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-mchen26_vga_crossyroad | clean | 40 ns | R4 | R4, R7 | slew (11 nets); fills 71.4% of the core, t+1..t+4 for the noise test |
 | closure-emryscharcool_alu_4bit | clean | 20 ns | R1 | every recipe but SD4 | slew (6 nets); one control (SD4) |
 | closure-tobiaspfaffeneder_dip_switch_game | clean | 1 ms | R4 | R3, R4, R7, D4R1, D4R4 | slew (3 nets); its info.yaml asks for 1 kHz |
+| closure-stephen3011g_cache_controller | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
+| closure-chrishtet_lif | clean | 20 ns | R1 | every recipe but SD4 | slew (5 nets); one control (SD4) |
+| closure-maxzgit_four_bit_cpu | clean | 20 ns | R4 | R4, R5, R7 | slew (7 nets) |
 
 ## Not added
 
