@@ -1,0 +1,19 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_TT06_pwm_serdes	no-oracle		62.3	-2.3844	False	setup -2.6778 hold -1.6396 slew 0	ttsky25a__tt_um_TT06_pwm	ttsky25a__tt_um_serdes	20.0	20.0
+cx_amarjay_rvce_2ff_syn	VALID	oracle_R4	63.5	8.611	True	setup 6.9906 hold -1.5389 slew 0	ttsky26b__tt_um_amarjay	ttsky26e__tt_um_rvce_2ff_sync	20.0	20.0
+cx_cfar_nobuzze_KoushikCSN_R	no-oracle		98.8	-1.8253	False	setup -7.3546 hold -2.4627 slew 3	ttsky26a__tt_um_cfar_nobuzzer	tt09__tt_um_KoushikCSN_RISCV	100.0	20.0
+cx_configurable_BFD100_Logic	VALID	oracle_R4	83.3	7.1479	True	setup 5.0279 hold -1.8241 slew 0	ttsky26e__tt_um_configurable_pwm	ttsky26b__tt_um_BFD100_Logic	100.0	20.0
+cx_db_PWM_librelane3_t	no-oracle		42.4	7.7853	True	setup 5.3443 hold -0.3448 slew 0	ttsky26b__tt_um_db_PWM	ttsky25a__tt_um_librelane3_test	20.0	20.0
+cx_lcd_controll_kailinsley	VALID	oracle_R4	81.2	4.4675	True	setup 3.4285 hold -1.4876 slew 0	ttsky25a__tt_um_lcd_controller_Andres078	tt09__tt_um_kailinsley	20.0	20.0
+cx_lstm_wakewor_sirajmuhamma	no-oracle		100.5	None	False	setup None hold None slew None	ttsky26b__tt_um_lstm_wakeword	ttsky26c__tt_um_sirajmuhammad_bpsk_mod	20.0	20.0
+cx_marzmmp_adam_filthyfil_ha	no-oracle		87.2	-0.6268	False	setup -0.9804 hold -2.8849 slew 0	ttsky26e__tt_um_marzmmp_adama_plasticity	ttsky26d__tt_um_filthyfil_hack	20.0	40.0
+cx_minirisc_CFG_WDT	VALID	oracle_R4	63.8	6.8532	True	setup 4.4577 hold -1.6163 slew 0	ttsky25a__tt_um_minirisc	ttsky26b__tt_um_CFG_WDT	20.0	20.0
+cx_monishvr_fif_sparkypaz_vi	VALID	oracle_R4	85.7	11.5537	True	setup 11.0009 hold -1.8241 slew 0	ttcad25a__tt_um_monishvr_fifo	ttsky26d__tt_um_sparkypaz_viterbi	20.0	100.0
+cx_pwm_led_top_lpf_ieee	VALID	oracle_R4	52.8	8.8761	True	setup 4.1837 hold -2.9118 slew 0	ttsky25b__tt_um_pwm_led_top	ttsky26b__tt_um_lpf_ieee	20.0	20.0
+cx_pyamnihc_dum_ultrasage_da	no-oracle		61.0	-0.2913	False	setup -0.3548 hold -2.1727 slew 0	ttcad25a__tt_um_pyamnihc_dummy_counter	ttsky26b__tt_um_ultrasage_danz	20.0	20.0
+cx_rebeccargb_h_zhouzhouthez	no-oracle		139.7	1.9251	False	setup -1.3938 hold -0.2398 slew 43	ttsky26c__tt_um_rebeccargb_hardware_utf8	ttcad25a__tt_um_zhouzhouthezhou_adder	20.0	20.0
+cx_richardvaren_vaishnavipat	no-oracle		83.3	-1.478	True	setup -11.171 hold -1.9464 slew 0	ttsky26d__tt_um_richardvarens_maze	ttsky26e__tt_um_vaishnavipatil5_configurable_multiplier_mac	20.0	20.0
+cx_sap_alexande_daosvik_aesi	no-oracle		85.7	-0.5604	False	setup -8.4306 hold -4.4823 slew 0	ttsky26a__tt_um_sap_alexanderholden	tt08__tt_um_daosvik_aesinvsbox	20.0	8.0
+cx_sc_bipolar_q_rvce_uart_cr	VALID	oracle_R4	72.5	6.6802	True	setup 4.276 hold -2.7578 slew 0	ttsky25a__tt_um_sc_bipolar_qif_neuron	ttsky26e__tt_um_rvce_uart_crc_cmd	20.0	20.0
+cx_tmkong_rgb_m_dco	VALID	oracle_R4	76.8	8.5644	True	setup 5.0668 hold -0.526 slew 0	tt08__tt_um_tmkong_rgb_mixer	ttsky25a__tt_um_dco	20.0	20.0
+cx_vedam_dual_p_pranavhegdee	VALID	oracle_R4	87.1	2.8873	True	setup -10.1384 hold -4.4399 slew 0	ttsky26c__tt_um_vedam_dual_port_ram	ttsky26e__tt_um_pranavhegdee_sparse_lif	20.0	20.0

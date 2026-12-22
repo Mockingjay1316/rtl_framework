@@ -88,7 +88,7 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v24_01 | 20 | 19 | 19 | 19 | 14 | 1 (rte_sine_synth + nomuwill) | 15, all validate (the 14 after the restart, see below) |
 | v24_02 | 20 | 20 | 20 | 20 | 11 | 1 (spacelizard_apu + factory_test) | 12, all validate |
 | v24_03 | 20 | 19 | 19 | 19 | 12 | 1 (endecoder_workfefra + morse_converter) | 13, all validate |
-| **v24 (added)** | 60 | 58 | 58 | 58 | 37 | 3 | 40, all validate |
+| **v24 (added)** | 80 | 76 | 76 | 76 | 46 | 4 | 50, all validate |
 
 **v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
 (1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and
@@ -103,6 +103,7 @@ filled, and they back its rescue. Not added, with their generated task folders r
 |---|---|---|
 | v24_01 | stage 2 done; 14 pairs with an R4 oracle generated as tasks, validation cut off | not added |
 | v24_05 | stage 2 ended about 07:30, inside the window; 17 generated, validation cut off | not added |
+| v24_08 | 20 | 18 | 18 | 18 | 9 | 1 (db_pwm + librelane3_test) | 10, all validate |
 | v24_04, v24_06 .. v24_11 | in stage 1 or 2, flows failing on the full disk | discarded |
 | v24_12 .. v24_14 | not started | — |
 
