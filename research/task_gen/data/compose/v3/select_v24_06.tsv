@@ -1,0 +1,21 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Melody_Gener_configurable	VALID	oracle_R4	103.8	5.7341	True	setup 2.2111 hold -1.9486 slew 0	ttsky26a__tt_um_Melody_Generator_JLANordhal	ttsky26e__tt_um_configurable_pwm	20.0	100.0
+cx_MichaelBell_marzmmp_adam	no-oracle		106.7	None	False	setup -7.5235 hold -4.0727 slew 7	tt09__tt_um_MichaelBell_rle_vga	ttsky26e__tt_um_marzmmp_adama_plasticity	25.0	20.0
+cx_SpiralBL0CK_monishvr_fif	VALID	oracle_R4	98.7	8.2137	True	setup 1.5709 hold -1.6342 slew 0	ttsky26d__tt_um_SpiralBL0CK_rot13_encoder	ttcad25a__tt_um_monishvr_fifo	20.0	20.0
+cx_aialaqili_up_tmkong_rgb_m	VALID	oracle_R4	102.1	7.5687	True	setup 4.8942 hold -3.2042 slew 0	ttsky26c__tt_um_aialaqili_updown_counter	tt08__tt_um_tmkong_rgb_mixer	20.0	20.0
+cx_atomNPU_Max00Ker_Tra	VALID	oracle_R4	98.2	6.0385	True	setup 3.6535 hold -2.9926 slew 0	ttcad25a__tt_um_atomNPU	ttsky25b__tt_um_Max00Ker_Traffic_Light	20.0	20.0
+cx_bmellor_ligh_sap_alexande	VALID	oracle_R4	117.7	2.1505	True	setup 3.3362 hold -1.5442 slew 0	ttsky25b__tt_um_bmellor_lightsout	ttsky26a__tt_um_sap_alexanderholden	1000000.0	20.0
+cx_crypto_otp_ross_systoli	VALID	oracle_R4	120.1	7.3908	True	setup 0.1017 hold -2.962 slew 0	ttsky26e__tt_um_crypto_otp	ttsky26b__tt_um_ross_systolic	20.0	20.0
+cx_d_monteiro_richardvaren	VALID	oracle_R4	124.0	7.3183	False	setup -0.3112 hold -3.3891 slew 0	ttsky26a__tt_um_d_monteiro	ttsky26d__tt_um_richardvarens_maze	20.0	20.0
+cx_dip_switch_g_jeffadickson	VALID	oracle_R4	163.7	5.3861	True	setup 2.6009 hold -2.7478 slew 0	ttsky25b__tt_um_dip_switch_game_TobiasPfaffeneder	ttsky26d__tt_um_jeffadickson_tinytmr	1000000.0	25.0
+cx_histogrammin_TT06_pwm	no-oracle		150.3	-1.9284	True	setup -12.4163 hold -0.8655 slew 0	tt09__tt_um_histogramming	ttsky25a__tt_um_TT06_pwm	40.0	20.0
+cx_jonathan_thi_rebeccargb_h	no-oracle		289.9	3.7759	False	setup -6.1371 hold -2.0274 slew 30	ttsky25a__tt_um_jonathan_thing_vga	ttsky26c__tt_um_rebeccargb_hardware_utf8	20.0	20.0
+cx_multi_precis_pwm_led_top	VALID	oracle_R4	144.8	2.0974	True	setup 1.2895 hold -1.4413 slew 0	ttsky26c__tt_um_multi_precision_mult	ttsky25b__tt_um_pwm_led_top	20.0	20.0
+cx_nicholas_ls1_alif	VALID	oracle_R4	113.7	6.8115	True	setup 1.5264 hold -0.7644 slew 0	ttsky26a__tt_um_nicholas_ls194a	tt09__tt_um_alif	20.0	20.0
+cx_nityashah181_minirisc	VALID	oracle_R4	126.9	4.4964	False	setup -0.3237 hold -0.013 slew 0	ttsky26e__tt_um_nityashah1811_snn_mnist	ttsky25a__tt_um_minirisc	20.0	20.0
+cx_priority_arb_cfar_nobuzze	VALID	oracle_R4	69.6	11.381	True	setup 11.0644 hold -1.8632 slew 0	ttsky26e__tt_um_priority_arbiter_8bit	ttsky26a__tt_um_cfar_nobuzzer	20.0	100.0
+cx_save_buffer_sc_bipolar_q	VALID	oracle_R4	87.3	3.7449	True	setup 1.6067 hold -2.2919 slew 0	ttcad25a__tt_um_save_buffer_hash_table	ttsky25a__tt_um_sc_bipolar_qif_neuron	20.0	20.0
+cx_sishi888_tin_db_PWM	VALID	oracle_R4	62.7	10.7742	True	setup 7.0581 hold -0.8401 slew 0	ttsky26c__tt_um_sishi888_tinymind	ttsky26b__tt_um_db_PWM	20.0	20.0
+cx_snn_core_vedam_dual_p	VALID	oracle_R4	86.7	6.9305	True	setup 4.2406 hold -3.5108 slew 0	ttsky25a__tt_um_snn_core	ttsky26c__tt_um_vedam_dual_port_ram	20.0	20.0
+cx_systolicLif_amarjay	VALID	oracle_R4	88.6	7.0349	True	setup 4.1057 hold -1.6881 slew 0	tt09__tt_um_systolicLif	ttsky26b__tt_um_amarjay	20.0	20.0
+cx_tx_fsm_oreoluwa_wat	VALID	oracle_R4	78.6	10.3944	True	setup 8.8599 hold -0.8619 slew 0	ttsky25a__tt_um_tx_fsm	ttsky26b__tt_um_oreoluwa_water_level	20.0	20.0
