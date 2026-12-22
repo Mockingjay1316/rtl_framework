@@ -57,7 +57,7 @@ four of those seven v24 lanes, still waiting, were stopped: validation had becom
 trials take about 10-13 minutes each, so about 8 tasks validate per hour against about 25 generated), so v24 runs
 on three lanes (4-7, 8-11 and one floating) and validation may run five batches at once (the validation queue is a
 scratch helper, not part of the records). At 05:27, with validation caught up (three batches left, load about 15), two more
-v24 lanes started (12-15 and 16-19), five in all.
+v24 lanes started (12-15 and 16-19), five in all. At 05:48 (load about 12), two more (0-3 and one floating), seven in all.
 
 ## Results
 
@@ -81,3 +81,4 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_14 | 20 | 19 | 15 | 15 | 7 | 0 | 7, all validate |
 | v23_09 | 20 | 17 | 16 | 16 | 11 | 0 | 11, all validate |
 | v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 12, all validate; rescue validating |
+| v23_16 | 20 | 20 | 13 | 13 | 7 | 1 (rte_sine_synth + tmkong_rgb_mixer) | 8, all validate |
