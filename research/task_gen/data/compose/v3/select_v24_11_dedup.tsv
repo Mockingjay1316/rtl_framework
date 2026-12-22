@@ -1,0 +1,21 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_AriaMitraGam_youweiterryl	VALID	oracle_R4	109.2	7.3964	True	setup 3.2027 hold -2.1146 slew 0	ttsky25a__tt_um_AriaMitraGames	ttsky26b__tt_um_youweiterrylu	20.0	20.0
+cx_DelosReyesJo_katomata	no-oracle		177.7	8.6902	False	setup -0.4709 hold -3.1328 slew 3	ttsky25a__tt_um_DelosReyesJordan_HDL	ttsky26a__tt_um_katomata	20.0	20.0
+cx_Terdoo_Osu_rebeccargb_s	VALID	oracle_R4	96.5	0.3107	False	setup -6.9672 hold -1.2728 slew 6	ttsky26a__tt_um_Terdoo_Osu	tt09__tt_um_rebeccargb_styler	20.0	20.0
+cx_arfanghani_d_rvce_secded	VALID	oracle_R4	66.0	4.5282	True	setup 1.6147 hold -1.0346 slew 0	ttsky26b__tt_um_arfanghani_design2_top	ttsky26e__tt_um_rvce_secded_ecc	20.0	20.0
+cx_cache_contro_ag_priority	no-oracle		57.0	8.7014	False	setup 3.0859 hold -0.9952 slew 2	ttsky25a__tt_um_cache_controller	ttsky25a__tt_um_ag_priority_encoder_parity_checker	20.0	20.0
+cx_df_top_william_adc8	VALID	oracle_R4	76.7	3.9478	True	setup 1.3856 hold -0.8932 slew 0	ttsky25b__tt_um_df_top	ttsky26b__tt_um_william_adc8	20.0	74.0
+cx_gcd_stephan_cpu_fabianp1	no-oracle		71.4	2.2	False	setup -5.896 hold -1.6626 slew 0	ttcad25a__tt_um_gcd_stephan	ttsky25b__tt_um_cpu_fabianp1704	20.0	20.0
+cx_huffman_code_load_priorit	VALID	oracle_R4	50.3	11.2373	True	setup 5.5545 hold -1.6578 slew 0	ttcad25a__tt_um_huffman_coder	ttsky26b__tt_um_load_priority_controller	20.0	20.0
+cx_janane2802_m_Electom_cla	VALID	oracle_R4	68.1	3.0727	True	setup 1.6088 hold -0.3853 slew 0	ttsky26e__tt_um_janane2802_mac_unit	tt08__tt_um_Electom_cla_4bits	20.0	20.0
+cx_janiss94_chi_dpmunit	no-oracle		135.2	-1.5427	False	setup -2.3516 hold -1.6522 slew 23	ttsky26d__tt_um_janiss94_chipathon_logos	tt08__tt_um_dpmunit	20.0	20.0
+cx_lif_network_tarun135678	VALID	oracle_R4	60.0	10.4306	True	setup 4.6917 hold -1.6753 slew 0	tt09__tt_um_lif_network_MR	ttsky26e__tt_um_tarun135678_crc16	20.0	20.0
+cx_lpf_ieee_unclegravity	VALID	oracle_R4	55.5	9.4803	True	setup 7.5532 hold -0.431 slew 0	ttsky26b__tt_um_lpf_ieee	ttsky25b__tt_um_unclegravity_7seg_counter	20.0	20.0
+cx_lrc_stevej_wrapper	VALID	oracle_R4	55.9	8.9327	True	setup 3.3172 hold -1.9467 slew 0	tt09__tt_um_lrc_stevej	ttcad25a__tt_um_wrapper	20.0	20.0
+cx_mnist8_fsm_haz	VALID	oracle_R4	88.3	1.4472	False	setup -1.1183 hold -0.4873 slew 0	ttsky26e__tt_um_mnist8	ttsky25a__tt_um_fsm_haz	20.0	20.0
+cx_poket_animal_vaishnavipat	no-oracle		142.7	7.1317	True	setup 4.7636 hold -2.6409 slew 0	ttsky26c__tt_um_poket_animal	ttsky26c__tt_um_vaishnavipatil5_configurable_cam	20.0	20.0
+cx_rsa_simple_murmann_grou	VALID	oracle_R4	95.5	7.1119	True	setup 4.2248 hold -1.5423 slew 0	ttsky26c__tt_um_rsa_simple	ttsky25a__tt_um_murmann_group	20.0	20.0
+cx_rvce_uart_cr_daosvik_aesi	no-oracle		146.6	-0.7014	False	setup -8.2371 hold -4.1098 slew 0	ttsky26e__tt_um_rvce_uart_crc_cmd	ttcad25a__tt_um_daosvik_aesinvsbox	20.0	8.0
+cx_thunder_Lukasseirl	VALID	oracle_R4	60.7	9.8252	True	setup 9.8197 hold -2.1311 slew 0	ttsky26b__tt_um_thunder	ttsky25b__tt_um_Lukasseirl	20.0	1000000.0
+cx_ultrasage_da_alu_secuenci	VALID	oracle_R4	93.4	6.2522	True	setup 0.763 hold -4.6524 slew 0	ttsky26b__tt_um_ultrasage_danz	ttsky26d__tt_um_alu_secuencial	20.0	20.0
+cx_zhouzhouthez_fibonacci_Jo	VALID	oracle_R4	80.3	6.6287	True	setup 0.9698 hold -2.6815 slew 0	ttcad25a__tt_um_zhouzhouthezhou_adder	ttsky26a__tt_um_fibonacci_JoaoBortolace	20.0	20.0

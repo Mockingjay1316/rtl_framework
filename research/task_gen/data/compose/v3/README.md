@@ -94,7 +94,8 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v24_08 | 20 | 18 | 18 | 18 | 9 | 1 (db_pwm + librelane3_test) | 10, all validate |
 | v24_09 | 20 | 20 | 20 | 20 | 14 | 0 | 14, all validate |
 | v24_10 | 20 | 17 | 17 | 17 | 7 | 0 (1 tried: librelane3_test + obstacle_avoid meets timing with R7, but obstacle_avoid's own test fails at gate level) | 7, all validate |
-| **v24 (added)** | 180 | 172 | 172 | 172 | 116 | 4 | 120, all validate |
+| v24_11 | 20 | 20 | 20 | 20 | 14 | 0 | 14, all validate |
+| **v24 (added)** | 200 | 192 | 192 | 192 | 130 | 4 | 134, all validate |
 
 **v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
 (1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and
