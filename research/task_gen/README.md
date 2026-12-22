@@ -748,7 +748,12 @@ oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is running.
 
 **Twentieth round (v19, 27 pairs)**: seed 20270106, offset 39, `pairs_v18.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v19.sh`, split 1-14, 15-27): v19a on 12-15 after v18a, v19b on 0-3
-after v18b; running.
+after v18b. v19a is done: 14 pairs, 9 valid with an R4 oracle (none dropped by `dedup.py`) and 1 R7 rescue
+(rte_sine_synth + chickenwhisperer_bb5). v19b is running.
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v19a (local) | 14 | 14 | 9 | 1 (rte_sine_synth + chickenwhisperer_bb5, hold-only with R4; of the other 4, R4 misses hold by 0.8-3.0 ns in all 4, 3 of them setup too by 1.4-13.6 ns and with 3-28 slew violations) | 10, all validate |
 
 **Twenty-first round (v20, 38 pairs)**: seed 20270107, offset 40, `pairs_v19.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19
