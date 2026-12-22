@@ -56,7 +56,8 @@ v23's seven lanes. The v23 command above, rerun, reproduces `pairs_v23.tsv` byte
 four of those seven v24 lanes, still waiting, were stopped: validation had become the bottleneck (a v23 task's
 trials take about 10-13 minutes each, so about 8 tasks validate per hour against about 25 generated), so v24 runs
 on three lanes (4-7, 8-11 and one floating) and validation may run five batches at once (the validation queue is a
-scratch helper, not part of the records).
+scratch helper, not part of the records). At 05:27, with validation caught up (three batches left, load about 15), two more
+v24 lanes started (12-15 and 16-19), five in all.
 
 ## Results
 
@@ -78,3 +79,5 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_06 | 20 | 20 | 18 | 18 | 13 | 0 | 13, all validate |
 | v23_08 | 20 | 18 | 14 | 14 | 13 | 0 | 13, all validate |
 | v23_14 | 20 | 19 | 15 | 15 | 7 | 0 | 7, all validate |
+| v23_09 | 20 | 17 | 16 | 16 | 11 | 0 | 11, all validate |
+| v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 12, all validate; rescue validating |
