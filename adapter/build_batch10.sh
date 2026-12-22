@@ -450,6 +450,15 @@ t_yorimichi_kittscanner() { local PB=stageB3; g closure --design $P/ttsky25b__tt
   --oracle-note "$FOUND R3, R4, R5 and R7 pass. D4R4, R1 and R6 leave 10 slew violations each, SD4 43 and D4R1 54, and the density perturbations 84-106." \
   --oracle-flow-sec 100.0; }
 
+# richad (ttsky26a, OutrageousAd608/ECE298A), 20 ns (stage-B twin cls6B3): TT's metrics mark it clean; LibreLane 3.0.17's
+# default flow leaves 6 slew violations. DELAY 4 synthesis alone passes
+t_richad() { local PB=stageB3; g closure --design $P/ttsky26a__tt_um_richad --name closure-outrageousad608_richad --oracle SD4 --controls R6 R1 R3 D4R1 \
+  --passing-recipes "SD4, R4, R5, R7, D4R4" --cls tool-limited \
+  --fail-note "the flow finishes but 6 nets violate max transition (65 pins, by up to 0.18 ns; weak 1x repair buffers drive all 6)" \
+  --origin-note "$ORIGIN" --provenance-note "$(prov "SD4, R4, R5, R7, D4R4")" \
+  --oracle-note "$FOUND SD4, R4, R5, R7 and D4R4 pass. R6 leaves 6 slew violations, R1 12, R3 (R7 plus heuristic diodes) 14 and D4R1 14, and the density perturbations 55-66." \
+  --oracle-flow-sec 68.0; }
+
 # Not added (no clean control: every recipe passes, SD4 included): dpmunit, cellular_alchemist, lif1, lrc_stevej, senolgulgonul,
 # marxkar_jtag, mattvenn_rgb_mixer, zedulo_spitest1, b2nch_DreiMann_top,
 # classic_vga_clock.
@@ -483,5 +492,5 @@ t_yorimichi_kittscanner() { local PB=stageB3; g closure --design $P/ttsky25b__tt
 # reference simulation cannot elaborate it. kishorenetheti_tt16_mips (ttsky25a): the R7, D4R1 and D4R4 netlists all fail the
 # gate-level screen the same way (X on uo_out from cycle 14 where the reference has 0x36).
 
-TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn crossyroad alu_4bit_wrapper dip_switch_game cache_controller chrishtet_lif four_bit_cpu dteal_awg snn_core stochastic_addmultiply morse_w_serial pantelis300_nco rebeccargb_arrow_board yorimichi_kittscanner"
+TASKS="crispy_vga sea_battle adder_accumulator_sathworld alf19185_alu alif anislam cdc_test chip4lyfe delta_liafn idann kailinsley lif_tk murmann_group favoritohjs_scroller nomuwill jonathan_thing_vga systoliclif mac_spst_tiny tobimckellar_top minirisc two_lif_stdp flummer_ltc sc_bipolar_qif_neuron gcd_stephan huffman_coder kentrane_tinyspectrum mattvenn_spi_test traffic_light attention_top vga_cbtest tinypong snn crossyroad alu_4bit_wrapper dip_switch_game cache_controller chrishtet_lif four_bit_cpu dteal_awg snn_core stochastic_addmultiply morse_w_serial pantelis300_nco rebeccargb_arrow_board yorimichi_kittscanner richad"
 for t in ${@:-$TASKS}; do "t_$t"; done

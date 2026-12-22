@@ -96,6 +96,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-tapeoutcutm_lif_neuron_accelerator | clean | 20 ns | R1 | every recipe but SD4 | slew (2 nets); one control (SD4) |
 | closure-cl123abc_stochastic_addmultiply | clean | 20 ns | SD4 | SD4, R3, R4, R7, D4R1, D4R4 | slew (7 nets) |
 | closure-kercrafter_morse_w_serial | clean | 20 ns | R4 | R4, R7, D4R4 | slew (10 nets) |
+| closure-pantelis300_nco | clean | 20 ns | D4R4 | D4R4 | setup (-0.25 ns) and slew (5 nets); every AREA 0 recipe fixes the slew but misses setup; D4R1 reaches the 7 GiB memory cap |
+| closure-rebeccargb_arrow_board | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (3 nets) |
 
 ## Not added
 

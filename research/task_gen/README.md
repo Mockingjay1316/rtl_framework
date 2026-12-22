@@ -751,8 +751,8 @@ oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is running.
 after v18b; running.
 
 **Twenty-first round (v20, 38 pairs)**: seed 20270107, offset 40, `pairs_v19.tsv` added to `--exclude-pairs`,
-`--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 8-11
-once classification round 7 is done; queued.
+`--dedup-by macro`; two local chunks (`queue_v20.sh`, split 1-19, 20-38): v20a on 12-15 after v19a, v20b on 16-19
+(started as round 6's stage C wound down); running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

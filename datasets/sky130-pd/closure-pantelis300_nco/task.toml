@@ -1,0 +1,37 @@
+schema_version = "1.4"
+# Everything the verifier needs from the agent is under /work; flow run directories are not collected.
+artifacts = [{ source = "/work", destination = "work", exclude = ["runs", "sim_build", "*.vcd", "*.fst", "__pycache__"] }]
+
+[task]
+name = "rtlbench/closure-pantelis300_nco"
+description = "Make the Tiny Tapeout tile tt_um_pantelis300_nco pass SKY130 signoff by changing LibreLane flow-tuning settings only."
+keywords = ["sky130", "librelane", "signoff", "closure", "tinytapeout"]
+
+[metadata]
+family = "closure"
+difficulty = "medium"
+source_design = "tt_um_pantelis300_nco"
+source_repo = "https://github.com/pantelis300/tt_um_pantelis300_nco"
+source_commit = "48b76a8ac1c366060269728f77cc67bd0dc31e62"
+license = "Apache-2.0"
+oracle = "recipe D4R4"
+expected_rewards = { oracle = 1.0, nop = 0.0, r6 = 0.0, r1 = 0.0, r7 = 0.0, r3 = 0.0, r4 = 0.0, r5 = 0.0, sd4 = 0.0 }
+
+[agent]
+user = "agent"
+timeout_sec = 1200.0
+
+[environment]
+build_timeout_sec = 900.0
+network_mode = "no-network"
+workdir = "/work"
+cpus = 4
+memory_mb = 8192
+storage_mb = 20480
+
+[verifier]
+# Separate container built from tests/Dockerfile: the hidden files never enter the agent's container, and only
+# the declared artifact (/work) is copied in.
+environment_mode = "separate"
+user = "root"
+timeout_sec = 1800.0
