@@ -1,0 +1,16 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Alida_DutyCy_rongbin99_ha	no-oracle		122.0	-7.6968	False	setup -8.0879 hold -3.105 slew 0	ttsky25a__tt_um_Alida_DutyCycleMeter	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	20.0	20.0
+cx_I2C_mroblesh	VALID	oracle_R4	109.6	3.2136	True	setup 3.913 hold -2.9684 slew 0	tt09__tt_um_I2C	tt09__tt_um_mroblesh	20.0	20.0
+cx_Mitchell_s_A_enjimneering	no-oracle		107.1	-0.5075	False	setup -1.423 hold -3.3218 slew 9	ttsky26b__tt_um_Mitchell_s_Approximation_based_EML	ttsky26b__tt_um_enjimneering_bss_uart	20.0	20.0
+cx_Richard28277_samkho_two_c	VALID	oracle_R4	62.3	5.9421	True	setup 3.4728 hold -0.2976 slew 0	tt08__tt_um_Richard28277	tt09__tt_um_samkho_two_channel_square_wave_generator	20.0	20.0
+cx_TT06_pwm_configurable	no-oracle		94.7	-2.1855	False	setup -2.8959 hold -1.9487 slew 0	ttsky25a__tt_um_TT06_pwm	ttsky26e__tt_um_configurable_pwm	20.0	100.0
+cx_alex_ha_192_rte_sine_syn	no-oracle		73.3	-0.5443	False	setup -0.393 hold -3.5084 slew 0	ttsky26a__tt_um_alex_ha_192	ttcad25a__tt_um_rte_sine_synth	20.0	20.0
+cx_alu_secuenci_led_jellyant	VALID	oracle_R4	93.0	3.8954	False	setup -0.1792 hold -0.122 slew 0	ttsky26d__tt_um_alu_secuencial	ttcad25a__tt_um_led_jellyant	20.0	20.0
+cx_basic_na_murmann_grou	VALID	oracle_R4	87.1	7.7226	True	setup 2.4656 hold -2.0725 slew 0	ttsky26b__tt_um_basic_na	ttsky25a__tt_um_murmann_group	20.0	20.0
+cx_filthyfil_ha_BNN	no-oracle		102.4	None	False	setup None hold None slew None	ttsky26d__tt_um_filthyfil_hack	ttsky25a__tt_um_BNN	40.0	20.0
+cx_haydenevans_jacob_kebaso	VALID	oracle_R4	67.4	1.8749	False	setup -0.3854 hold -2.4686 slew 0	ttsky26c__tt_um_haydenevans_top	ttsky26b__tt_um_jacob_kebaso_4bit_cpu	20.0	20.0
+cx_minirisc_ChristmasTre	no-oracle		108.3	-3.2741	True	setup -22.2355 hold -2.6232 slew 0	ttsky25a__tt_um_minirisc	ttsky26a__tt_um_ChristmasTree_MaligayangPasko	20.0	20.0
+cx_psidethename_rebeccargb_h	no-oracle		209.3	0.8107	False	setup -8.0892 hold -3.2908 slew 19	ttsky26e__tt_um_psidethename_vltpe	ttsky26c__tt_um_rebeccargb_hardware_utf8	20.0	20.0
+cx_rowles_fedmo_lrc_stevej	VALID	oracle_R4	53.1	7.81	True	setup 5.655 hold -0.6719 slew 0	ttsky26c__tt_um_rowles_fedmodel	tt09__tt_um_lrc_stevej	20.0	20.0
+cx_shiho_space_nomuwill	VALID	oracle_R4	116.9	3.7875	True	setup -0.4571 hold -2.0085 slew 0	ttsky26a__tt_um_shiho_space_invaders	tt09__tt_um_nomuwill	20.0	20.0
+cx_tmr_secded_a_andyshor_dem	no-oracle		100.9	-0.7159	False	setup -1.29 hold -1.5887 slew 0	ttsky26e__tt_um_tmr_secded_alu	ttsky25a__tt_um_andyshor_demux	20.0	20.0

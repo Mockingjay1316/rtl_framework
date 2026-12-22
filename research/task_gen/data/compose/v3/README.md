@@ -75,3 +75,6 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_10 | 20 | 20 | 14 | 14 | 11 | 0 | 11, all validate |
 | v23_07 | 20 | 17 | 15 | 15 | 13 | 0 | 13, all validate |
 | v23_12 | 20 | 19 | 12 | 12 | 7 | 0 | 7, all validate |
+| v23_06 | 20 | 20 | 18 | 18 | 13 | 0 | 13, all validate |
+| v23_08 | 20 | 18 | 14 | 14 | 13 | 0 | 13, all validate |
+| v23_14 | 20 | 19 | 15 | 15 | 7 | 0 | 7, all validate |

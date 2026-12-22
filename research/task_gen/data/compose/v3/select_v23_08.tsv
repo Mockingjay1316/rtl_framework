@@ -1,0 +1,15 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_CFG_WDT_priority_arb	VALID	oracle_R4	60.1	5.8941	True	setup 3.6356 hold -0.1373 slew 0	ttsky26b__tt_um_CFG_WDT	ttsky26e__tt_um_priority_arbiter_8bit	20.0	20.0
+cx_axc1271_tiny_gurtej_randh	VALID	oracle_R4	70.6	5.0185	True	setup 0.6079 hold -0.9202 slew 0	ttsky25b__tt_um_axc1271_tinypong	ttsky26b__tt_um_gurtej_randhawa1_pulsemon8	20.0	20.0
+cx_cejmu_lif_network	VALID	oracle_R4	112.4	12.0254	True	setup 7.708 hold -2.9034 slew 0	tt08__tt_um_cejmu	tt09__tt_um_lif_network_MR	83.33	20.0
+cx_dosci_500hz_main_fsm_anb	VALID	oracle_R4	56.7	6.9398	True	setup 3.2997 hold -1.1651 slew 0	ttsky26c__tt_um_dosci_500hz	ttsky26b__tt_um_main_fsm_anbui_uci	20.0	20.0
+cx_duarte_diama_baby_cpu	VALID	oracle_R4	70.3	2.8005	True	setup 0.008 hold -2.0179 slew 0	ttsky26e__tt_um_duarte_diamantino_lifi_tx	ttsky26b__tt_um_baby_cpu	20.0	10.0
+cx_enrico_glr_systolicLif	VALID	oracle_R4	53.0	8.9917	True	setup 5.8371 hold -1.8946 slew 0	ttsky26b__tt_um_enrico_glr	tt09__tt_um_systolicLif	20.0	20.0
+cx_ev_motor_con_LFSR_Encrypt	VALID	oracle_R4	63.1	9.4824	True	setup 6.7495 hold -0.7726 slew 0	ttsky25a__tt_um_ev_motor_control	tt09__tt_um_LFSR_Encrypt	20.0	20.0
+cx_ieee_opensil_crissag53_cp	VALID	oracle_R4	90.3	8.5292	True	setup 3.5437 hold -2.7436 slew 0	ttsky26b__tt_um_ieee_opensilicon_bootcamp	ttsky26d__tt_um_crissag53_cpu4	20.0	20.0
+cx_lcd_controll_dpmunit	VALID	oracle_R4	67.0	3.5017	True	setup -0.9118 hold -1.3113 slew 0	ttsky25a__tt_um_lcd_controller_Andres078	ttcad25a__tt_um_dpmunit	20.0	20.0
+cx_load_priorit_dac12	VALID	oracle_R4	51.1	6.4347	True	setup 6.439 hold -1.1129 slew 0	ttsky26b__tt_um_load_priority_controller	ttsky25a__tt_um_dac12	20.0	20.0
+cx_mac_Asaadkhex_6x	VALID	oracle_R4	46.1	6.5949	True	setup 5.8413 hold -1.9857 slew 0	tt08__tt_um_mac	ttsky26c__tt_um_Asaadkhex_6x6u	20.0	20.0
+cx_samuelm_pwm_aes_sbox	no-oracle		214.7	-11.9783	False	setup -13.2628 hold -3.4523 slew 34	ttcad25a__tt_um_samuelm_pwm_generator	ttsky26a__tt_um_aes_sbox	20.0	20.0
+cx_tc503_countd_alu7b	VALID	oracle_R4	74.7	6.4637	True	setup 5.3528 hold -1.7077 slew 0	ttsky25a__tt_um_tc503_countdown_timer	ttsky26b__tt_um_alu7b	20.0	20.0
+cx_tinymppt_sidisnotacod	VALID	oracle_R4	75.7	4.8995	True	setup -0.6594 hold -1.7006 slew 0	ttsky26e__tt_um_tinymppt	ttsky26e__tt_um_sidisnotacoder_approx_mult	20.0	20.0

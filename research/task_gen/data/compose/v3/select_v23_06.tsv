@@ -1,0 +1,19 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Xgamer1999_L_dosci_500hz	VALID	oracle_R4	67.9	6.7345	True	setup 5.811 hold -1.2354 slew 0	ttsky25a__tt_um_Xgamer1999_LIF	ttsky26c__tt_um_dosci_500hz	20.0	20.0
+cx_alu_7bits_samuelm_pwm	no-oracle		111.9	-11.3407	True	setup -32.4932 hold -2.8457 slew 0	ttsky26b__tt_um_alu_7bits	ttcad25a__tt_um_samuelm_pwm_generator	20.0	20.0
+cx_cpu_fabianp1_duarte_diama	VALID	oracle_R4	89.3	2.4805	False	setup -0.8747 hold -2.5981 slew 0	ttsky25b__tt_um_cpu_fabianp1704	ttsky26e__tt_um_duarte_diamantino_lifi_tx	20.0	20.0
+cx_daosvik_aesi_Sumedh350_do	no-oracle		126.2	-0.8337	False	setup -9.4178 hold -1.9254 slew 6	tt08__tt_um_daosvik_aesinvsbox	ttsky26e__tt_um_Sumedh350_dot4	8.0	20.0
+cx_daosvik_aesi_jadonk_boris	no-oracle		139.9	-0.975	False	setup -0.9072 hold -0.5444 slew 0	ttcad25a__tt_um_daosvik_aesinvsbox	ttsky26d__tt_um_jadonk_boris_minsky	8.0	40.0
+cx_dco_ieee_opensil	VALID	oracle_R4	56.4	10.7383	True	setup 8.6302 hold -0.0666 slew 0	ttsky25a__tt_um_dco	ttsky26b__tt_um_ieee_opensilicon_bootcamp	20.0	20.0
+cx_df_top_load_priorit	VALID	oracle_R4	64.7	3.2719	True	setup 1.7367 hold -1.5541 slew 0	ttsky25b__tt_um_df_top	ttsky26b__tt_um_load_priority_controller	20.0	20.0
+cx_dip_switch_g_mac	VALID	oracle_R4	85.8	11.0783	True	setup 7.9173 hold -0.9683 slew 0	ttsky25b__tt_um_dip_switch_game_TobiasPfaffeneder	tt08__tt_um_mac	1000000.0	20.0
+cx_keszocze_ssm_fsm_haz	VALID	oracle_R4	55.4	10.6758	True	setup 5.1536 hold -0.8438 slew 0	ttcad25a__tt_um_keszocze_ssmcl	ttsky25a__tt_um_fsm_haz	20.0	20.0
+cx_lif_tk_tc503_countd	VALID	oracle_R4	87.7	6.0682	True	setup 2.9763 hold -3.164 slew 0	tt09__tt_um_lif_tk	ttsky25a__tt_um_tc503_countdown_timer	20.0	20.0
+cx_lifn_enrico_glr	VALID	oracle_R4	57.3	10.3069	True	setup 4.3069 hold -1.4965 slew 0	tt09__tt_um_lifn	ttsky26b__tt_um_enrico_glr	20.0	20.0
+cx_morse_conver_Lukasseirl	VALID	oracle_R4	88.7	7.2814	True	setup 3.9043 hold -2.0291 slew 0	ttsky26c__tt_um_morse_converter	ttsky25b__tt_um_Lukasseirl	20.0	1000000.0
+cx_olaf8_ultra_tiny_c	no-oracle		100.7	-1.3352	False	setup -0.9865 hold -2.4416 slew 10	ttsky26c__tt_um_olaf8	ttcad25a__tt_um_ultra_tiny_cpu	20.0	20.0
+cx_pwm_led_top_cejmu	VALID	oracle_R4	91.1	7.1813	False	setup 6.5079 hold -2.4636 slew 0	ttsky25b__tt_um_pwm_led_top	tt08__tt_um_cejmu	20.0	83.33
+cx_sap_alexande_z2a_rgb_mixe	VALID	oracle_R4	71.8	1.5808	True	setup 0.1174 hold -4.3793 slew 0	ttsky26a__tt_um_sap_alexanderholden	ttsky25b__tt_um_z2a_rgb_mixer	20.0	20.0
+cx_smunigan_ipv_tinymppt	VALID	oracle_R4	74.3	2.2843	False	setup -0.3894 hold -1.4508 slew 0	ttsky26c__tt_um_smunigan_ipv4_filter	ttsky26e__tt_um_tinymppt	20.0	20.0
+cx_vedam_dual_p_CFG_WDT	VALID	oracle_R4	127.4	5.764	True	setup 2.287 hold -2.7062 slew 0	ttsky26c__tt_um_vedam_dual_port_ram	ttsky26b__tt_um_CFG_WDT	20.0	20.0
+cx_weighted_maj_lcd_controll	no-oracle		98.6	None	False	setup None hold None slew None	ttsky25a__tt_um_weighted_majority	ttsky25a__tt_um_lcd_controller_Andres078	20.0	20.0
