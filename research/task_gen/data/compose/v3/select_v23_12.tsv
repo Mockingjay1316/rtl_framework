@@ -1,0 +1,13 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Max00Ker_Tra_Richard28277	VALID	oracle_R4	92.2	6.5174	True	setup 4.9575 hold -0.2498 slew 0	ttsky25b__tt_um_Max00Ker_Traffic_Light	tt08__tt_um_Richard28277	20.0	20.0
+cx_alu_4bit_wra_tmr_secded_a	no-oracle		90.6	-0.6684	True	setup -10.2159 hold -3.5987 slew 0	ttsky25a__tt_um_alu_4bit_wrapper	ttsky26e__tt_um_tmr_secded_alu	20.0	20.0
+cx_janane2802_m_perceptron_m	VALID	oracle_R4	57.0	3.0856	True	setup 1.3495 hold -0.6773 slew 0	ttsky26e__tt_um_janane2802_mac_unit	tt09__tt_um_perceptron_mtchun	20.0	20.0
+cx_mcap_rx_uart_alu_secuenci	VALID	oracle_R4	110.6	4.9368	True	setup 0.8841 hold -3.2548 slew 0	ttsky26e__tt_um_mcap_rx_uart	ttsky26d__tt_um_alu_secuencial	69.45	20.0
+cx_murmann_grou_TT06_pwm	no-oracle		101.8	None	False	setup None hold None slew None	tt09__tt_um_murmann_group	ttsky25a__tt_um_TT06_pwm	20.0	20.0
+cx_phaneeswar20_trinity_nano	no-oracle		104.0	None	False	setup None hold None slew None	ttsky26e__tt_um_phaneeswar2006_prog	ttsky26b__tt_um_trinity_nano	20.0	20.0
+cx_program_coun_haydenevans	VALID	oracle_R4	90.9	1.48	True	setup -2.3112 hold -1.7114 slew 0	ttsky25a__tt_um_program_counter_top_level	ttsky26c__tt_um_haydenevans_top	20.0	20.0
+cx_pyamnihc_dum_fc_pong_ai	no-oracle		136.1	-0.473	False	setup -3.4746 hold -4.4236 slew 0	ttcad25a__tt_um_pyamnihc_dummy_counter	ttsky26e__tt_um_fc_pong_ai	20.0	20.0
+cx_seeded_prng_basic_na	VALID	oracle_R4	64.2	8.3805	True	setup 3.1718 hold -1.8577 slew 0	ttsky26e__tt_um_seeded_prng	ttsky26b__tt_um_basic_na	20.0	20.0
+cx_snn_I2C	VALID	oracle_R4	89.3	7.2896	True	setup 0.0296 hold -3.3963 slew 0	ttsky25a__tt_um_snn	tt09__tt_um_I2C	20.0	20.0
+cx_unclegravity_rowles_fedmo	VALID	oracle_R4	57.6	9.1505	True	setup 5.4089 hold -0.9914 slew 0	ttsky25b__tt_um_unclegravity_7seg_counter	ttsky26c__tt_um_rowles_fedmodel	20.0	20.0
+cx_willwhang_alex_ha_192	no-oracle		69.8	-0.0476	False	setup -0.4798 hold -0.9613 slew 0	ttsky25b__tt_um_willwhang	ttsky26a__tt_um_alex_ha_192	20.0	20.0

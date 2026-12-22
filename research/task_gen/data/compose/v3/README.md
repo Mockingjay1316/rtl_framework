@@ -52,7 +52,11 @@ least once. `pool_v4.txt` has the other 295 (221 new ones passed at least once; 
 v24 draws 277 pairs from it (seed 20270111, offset 44, the same exclusions plus `pairs_v23.tsv`; 174 with two new
 blocks, 100 with one), in 14 chunks (`pairs_v24_01.tsv` .. `pairs_v24_14.tsv`, the last with 17). `lane.sh v24
 <cpus> <pid>` waits for the v23 lane on the same CPUs to exit, then works through v24's queue; one follows each of
-v23's seven lanes. The v23 command above, rerun, reproduces `pairs_v23.tsv` byte for byte.
+v23's seven lanes. The v23 command above, rerun, reproduces `pairs_v23.tsv` byte for byte. At 03:45 on 2026-12-22,
+four of those seven v24 lanes, still waiting, were stopped: validation had become the bottleneck (a v23 task's
+trials take about 10-13 minutes each, so about 8 tasks validate per hour against about 25 generated), so v24 runs
+on three lanes (4-7, 8-11 and one floating) and validation may run five batches at once (the validation queue is a
+scratch helper, not part of the records).
 
 ## Results
 
@@ -69,3 +73,5 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_04 | 20 | 20 | 19 | 19 | 13 | 0 | 13, all validate |
 | v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | 9, all validate |
 | v23_10 | 20 | 20 | 14 | 14 | 11 | 0 | 11, all validate |
+| v23_07 | 20 | 17 | 15 | 15 | 13 | 0 | 13, all validate |
+| v23_12 | 20 | 19 | 12 | 12 | 7 | 0 | 7, all validate |
