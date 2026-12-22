@@ -100,6 +100,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-rebeccargb_arrow_board | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (3 nets) |
 | closure-yorimichi_kittscanner | clean | 20 ns | R4 | R3, R4, R5, R7 | slew (8 nets) |
 | closure-outrageousad608_richad | clean | 20 ns | SD4 | SD4, R4, R5, R7, D4R4 | slew (6 nets) |
+| closure-amarjay_mini_cpu | clean | 20 ns | R6 | R6, R3, R4, R5, R7, D4R1, D4R4 | slew (2 nets); R1 (R6 plus diodes) fails |
 
 ## Not added
 
