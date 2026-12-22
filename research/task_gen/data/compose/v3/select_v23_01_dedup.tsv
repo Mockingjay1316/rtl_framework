@@ -1,0 +1,17 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_6502_chip_se_gitragi_rng	no-oracle		59.7	-0.2765	False	setup -0.2849 hold -2.8107 slew 0	ttsky25b__tt_um_6502_chip_select	ttsky26b__tt_um_gitragi_rng	20.0	20.0
+cx_BNN_umitanik_mat	no-oracle		88.2	4.2162	False	setup -0.1309 hold -3.1218 slew 3	ttsky25a__tt_um_BNN	ttsky26b__tt_um_umitanik_matmul3x3	20.0	20.0
+cx_amarjay_aialaqili_up	VALID	oracle_R4	65.1	8.874	True	setup 6.5119 hold -0.1824 slew 0	ttsky26b__tt_um_amarjay	ttsky26c__tt_um_aialaqili_updown_counter	20.0	20.0
+cx_endecoder_wo_vital_ap	no-oracle		78.9	-0.3353	False	setup -4.7778 hold -3.9598 slew 0	ttsky25b__tt_um_endecoder_workfefra	ttsky26c__tt_um_vital_ap	20.0	20.0
+cx_jacob_kebaso_rvce_secded	VALID	oracle_R4	59.7	9.1569	True	setup 7.5629 hold -0.9557 slew 0	ttsky26b__tt_um_jacob_kebaso_4bit_cpu	ttsky26e__tt_um_rvce_secded_ecc	20.0	20.0
+cx_krv8_ieee_jeffadickson	VALID	oracle_R4	110.5	5.6526	True	setup 3.0648 hold -1.8112 slew 0	ttsky26b__tt_um_krv8_ieee	ttsky26d__tt_um_jeffadickson_tinytmr	20.0	25.0
+cx_lfsr_stevej_vaishnavipat	VALID	oracle_R4	99.4	7.5408	True	setup 8.258 hold -1.0747 slew 0	tt09__tt_um_lfsr_stevej	ttsky26c__tt_um_vaishnavipatil5_configurable_cam	20.0	20.0
+cx_liaf_chrimenz_tin	VALID	oracle_R4	85.6	7.9406	True	setup -2.0193 hold -1.2556 slew 0	tt09__tt_um_liaf	ttsky25b__tt_um_chrimenz_tinyturing	20.0	20.0
+cx_lpf_ieee_anislam	VALID	oracle_R4	61.4	5.976	True	setup 5.7496 hold -0.6895 slew 0	ttsky26b__tt_um_lpf_ieee	tt09__tt_um_anislam	20.0	20.0
+cx_project_fpu_bn_lif_evan	VALID	oracle_R4	137.0	1.1962	True	setup -0.4111 hold -1.8368 slew 0	ttsky26e__tt_um_project_fpu	ttsky26b__tt_um_bn_lif_evan	40.0	20.0
+cx_puf_tt08_axis_fi	VALID	oracle_R4	105.9	9.1735	True	setup 3.3929 hold -2.3191 slew 0	ttsky26b__tt_um_puf	ttsky26b__tt_um_tt08_axis_fifo_fwft_bkenololo	20.0	20.0
+cx_pwmGen_kennanlau_be	VALID	oracle_R4	76.0	2.776	True	setup -1.7844 hold -2.649 slew 0	ttsky26d__tt_um_pwmGen	ttsky26e__tt_um_kennanlau_beam_steer	20.0	20.0
+cx_richad_TensorFlowE	VALID	oracle_R4	99.0	7.0556	True	setup 1.3291 hold -3.6462 slew 0	ttsky26a__tt_um_richad	ttsky25a__tt_um_TensorFlowE	20.0	100.0
+cx_rvce_uart_cr_stopwatchtop	VALID	oracle_R4	84.3	5.1765	True	setup -0.0382 hold -2.9575 slew 0	ttsky26e__tt_um_rvce_uart_crc_cmd	ttsky25a__tt_um_stopwatchtop	20.0	20.0
+cx_sirajmuhamma_Terdoo_Osu	VALID	oracle_R4	92.6	0.6176	False	setup -8.2668 hold -3.3749 slew 0	ttsky26c__tt_um_sirajmuhammad_bpsk_mod	ttsky26a__tt_um_Terdoo_Osu	20.0	20.0
+cx_zhouzhouthez_sar_fms	VALID	oracle_R4	56.0	9.7267	True	setup 7.2724 hold -0.745 slew 0	ttcad25a__tt_um_zhouzhouthezhou_adder	ttsky26a__tt_um_sar_fms	20.0	20.0

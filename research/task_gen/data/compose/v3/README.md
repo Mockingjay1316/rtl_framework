@@ -54,5 +54,8 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 
 | chunk | pairs | composed | RTL tests pass | reached stage 2 | valid (R4) | R7 rescues | tasks |
 |---|---|---|---|---|---|---|---|
+| v23_01 | 20 | 18 | 16 | 16 | 13 | 0 | 13, all validate |
+| v23_02 | 20 | 20 | 15 | 15 | 10 | 0 | 10, all validate |
+| v23_03 | 20 | 18 | 13 | 13 | 11 | 0 | 11, all validate |
 | v23_04 | 20 | 20 | 19 | 19 | 13 | 0 | 13, all validate |
-| v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | rescue validates; 8 validating |
+| v23_05 | 20 | 19 | 15 | 15 | 8 | 1 (librelane3_test + audris123_4_bit_binary_counter) | 9, all validate |

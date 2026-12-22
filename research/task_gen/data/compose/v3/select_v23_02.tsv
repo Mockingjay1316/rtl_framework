@@ -1,0 +1,16 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Electom_cla_rebeccargb_d	no-oracle		110.6	-2.5747	False	setup -3.0959 hold -1.1917 slew 7	tt08__tt_um_Electom_cla_4bits	ttsky25a__tt_um_rebeccargb_dipped	20.0	20.0
+cx_Logy_FMAC_gcd_stephan	no-oracle		93.7	0.1741	True	setup -3.293 hold -1.7344 slew 0	ttsky26c__tt_um_Logy_FMAC	ttcad25a__tt_um_gcd_stephan	20.0	20.0
+cx_alif_fwilson12_ma	VALID	oracle_R4	94.8	0.688	True	setup 0.7579 hold -2.6579 slew 0	tt09__tt_um_alif	ttsky26c__tt_um_fwilson12_mac	20.0	20.0
+cx_cellular_alc_snn_core	VALID	oracle_R4	103.6	7.4821	True	setup 3.8402 hold -0.8849 slew 0	tt09__tt_um_cellular_alchemist	ttsky25a__tt_um_snn_core	20.0	20.0
+cx_combo_haz_ronikant_jer	VALID	oracle_R4	56.2	7.8179	True	setup 6.0175 hold -0.5 slew 0	ttsky25a__tt_um_combo_haz	tt09__tt_um_ronikant_jeremykam_tinyregisters	20.0	20.0
+cx_gxrii_spi_se_multi_precis	VALID	oracle_R4	80.3	3.2003	True	setup 1.4523 hold -2.7609 slew 0	ttcad25a__tt_um_gxrii_spi_sevenseg	ttsky26c__tt_um_multi_precision_mult	20.0	20.0
+cx_ieee_pwd_tommythorn_w	VALID	oracle_R4	87.5	7.1628	True	setup 6.2113 hold -3.1798 slew 0	ttsky26b__tt_um_ieee_pwd	tt09__tt_um_tommythorn_workshop	20.0	20.0
+cx_jonathan_thi_thunder	VALID	oracle_R4	108.3	4.4223	True	setup 3.209 hold -0.0616 slew 0	ttsky25a__tt_um_jonathan_thing_vga	ttsky26b__tt_um_thunder	20.0	20.0
+cx_mattvenn_rgb_four_bit_nn	VALID	oracle_R4	88.5	6.3079	True	setup 4.9608 hold -0.4557 slew 0	tt08__tt_um_mattvenn_rgb_mixer	ttsky26c__tt_um_four_bit_nn_accel	20.0	20.0
+cx_nlanderso_mo_vga_cbtest	VALID	oracle_R4	131.8	8.2371	True	setup 2.849 hold -2.6262 slew 0	ttsky26b__tt_um_nlanderso_morse_code	ttcad25a__tt_um_vga_cbtest	20.0	20.0
+cx_obstacle_avo_sc_bipolar_q	no-oracle		57.4	11.027	True	setup 8.2127 hold -0.8872 slew 0	ttsky26c__tt_um_obstacle_avoider	ttsky25a__tt_um_sc_bipolar_qif_neuron	20.0	20.0
+cx_rebeccargb_s_Median_MAD	VALID	oracle_R4	143.8	2.3683	False	setup -3.48 hold -2.109 slew 0	tt09__tt_um_rebeccargb_styler	ttsky26c__tt_um_Median_MAD	20.0	20.0
+cx_siameee_alu_pqc_ntt_bfly	no-oracle		197.2	-0.6622	False	setup -1.2395 hold -2.0523 slew 4	ttsky26d__tt_um_siameee_alu	ttsky26c__tt_um_pqc_ntt_bfly	20.0	35.0
+cx_td4_fibonacci_Jo	no-oracle		150.0	-0.3201	False	setup -1.3688 hold -2.3399 slew 13	ttsky25a__tt_um_td4	ttsky26a__tt_um_fibonacci_JoaoBortolace	20.0	20.0
+cx_youweiterryl_dpmu	VALID	oracle_R4	141.9	3.5111	True	setup -1.1395 hold -0.8498 slew 0	ttsky26b__tt_um_youweiterrylu	ttcad25a__tt_um_dpmu	20.0	20.0

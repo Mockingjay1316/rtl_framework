@@ -1,0 +1,14 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_TensorFlowE_bartu_kripto	VALID	oracle_R4	125.5	1.3025	False	setup -1.2262 hold -3.0132 slew 3	ttsky25a__tt_um_TensorFlowE	ttsky26b__tt_um_bartu_kripto	100.0	20.0
+cx_aialaqili_up_ross_systoli	VALID	oracle_R4	101.7	5.7909	True	setup 1.141 hold -1.7994 slew 0	ttsky26c__tt_um_aialaqili_updown_counter	ttsky26b__tt_um_ross_systolic	20.0	20.0
+cx_anislam_kentrane_tin	VALID	oracle_R4	118.6	4.3715	True	setup 1.7673 hold -2.0852 slew 0	tt09__tt_um_anislam	ttcad25a__tt_um_kentrane_tinyspectrum	20.0	20.0
+cx_bn_lif_evan_chrishtet_LI	VALID	oracle_R4	82.6	0.848	False	setup -0.5102 hold -0.3188 slew 0	ttsky26b__tt_um_bn_lif_evan	ttsky25a__tt_um_chrishtet_LIF	20.0	20.0
+cx_chrimenz_tin_LFSR	VALID	oracle_R4	89.7	7.8832	True	setup 2.5561 hold -0.4763 slew 0	ttsky25b__tt_um_chrimenz_tinyturing	ttsky26a__tt_um_LFSR	20.0	20.0
+cx_gitragi_rng_lifn	no-oracle		65.7	-0.2085	True	setup 0.017 hold -0.026 slew 0	ttsky26b__tt_um_gitragi_rng	tt09__tt_um_lifn	20.0	20.0
+cx_jeffadickson_keszocze_ssm	VALID	oracle_R4	115.8	5.691	False	setup 2.0931 hold -1.9594 slew 3	ttsky26d__tt_um_jeffadickson_tinytmr	ttcad25a__tt_um_keszocze_ssmcl	25.0	20.0
+cx_rvce_secded_chickenwhisp	VALID	oracle_R4	72.2	1.8255	True	setup -2.1022 hold -0.5595 slew 0	ttsky26e__tt_um_rvce_secded_ecc	ttsky26d__tt_um_chickenwhisperer_bb5	20.0	20.0
+cx_tt08_axis_fi_gamepad_pmod	VALID	oracle_R4	107.6	3.1376	False	setup -7.6783 hold -3.1703 slew 10	ttsky26b__tt_um_tt08_axis_fifo_fwft_bkenololo	ttcad25a__tt_um_gamepad_pmod_demo	20.0	20.0
+cx_uart_temp_se_fountaincode	VALID	oracle_R4	107.6	7.4408	True	setup 3.3735 hold -0.2924 slew 0	ttsky25b__tt_um_uart_temp_sens	ttsky26a__tt_um_fountaincoder_top_abc	20.0	20.0
+cx_umitanik_mat_katomata	VALID	oracle_R4	134.8	6.4032	False	setup -1.6929 hold -2.2354 slew 7	ttsky26b__tt_um_umitanik_matmul3x3	ttsky26a__tt_um_katomata	20.0	20.0
+cx_vaishnavipat_rebeccargb_a	VALID	oracle_R4	143.0	5.5295	True	setup 4.0402 hold -0.5366 slew 0	ttsky26c__tt_um_vaishnavipatil5_configurable_cam	ttsky25b__tt_um_rebeccargb_arrow_board	20.0	20.0
+cx_vga_santhosh_sto	no-oracle		167.1	-0.3841	False	setup -5.6427 hold -2.2581 slew 6	ttsky26b__tt_um_vga	ttsky26a__tt_um_santhosh_stoch_neuron	20.0	20.0
