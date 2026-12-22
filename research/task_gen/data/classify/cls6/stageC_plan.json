@@ -702,5 +702,19 @@
    "D4R4",
    "R4"
   ]
+ },
+ "ttsky26b__tt_um_sienahlee": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [],
+  "tt_cells": "942.0",
+  "tiles": "1x2",
+  "default": "fail:slew",
+  "default_setup": 8.137131199166356,
+  "stage_b_pass": [
+   "D4R4",
+   "R4"
+  ]
  }
 }
