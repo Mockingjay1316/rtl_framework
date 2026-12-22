@@ -799,7 +799,8 @@ the same blocks kept coming back. The 1,071 TT designs prepared by closure round
 pool's rules: 150-1,300 cells, a testbench of their own (not TT's template) that passes at RTL, no latches, and every
 flip-flop clocked from `clk` (`compose/comp_static.py`, new). 261 of 503 candidates pass and join (`pool_v3.txt`, 331
 components). v23 draws 320 pairs from it (210 with two new blocks, 102 with one), run in 16 chunks of 20 by lane
-workers (`lane_v23.sh`), one per 4-CPU range.
+workers (`lane_v23.sh`), one per 4-CPU range. After v23's stage 1, components whose own test failed in every composite
+they were in, and those `compose.py` rejects, are dropped (`pool_v4.txt`, 295); v24 draws 277 pairs from it.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a

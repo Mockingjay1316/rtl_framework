@@ -45,6 +45,15 @@ maxeland07_tiny_tiny_tapeout_macro_edition_1x1 and ttsky26d sr_ga1_srb2149 (`MAC
 with that reason; later draws leave them out with `--exclude-comps`. `compose/dedup.py` now skips the stage-1 records
 of such pairs (they have no instance name).
 
+**pool_v4 and v24.** After v23's stage 1, a new component whose own test failed in every composite it was in (30), and
+the six components `compose.py` rejects (the five with RTL-affecting config keys and ttsky26c joram200, which has no
+`test/tb.v`), are dropped (`pool_v4_dropped.txt`), as the first pool kept only components that had passed stage 1 at
+least once. `pool_v4.txt` has the other 295 (221 new ones passed at least once; 4 were in no composed pair and stay).
+v24 draws 277 pairs from it (seed 20270111, offset 44, the same exclusions plus `pairs_v23.tsv`; 174 with two new
+blocks, 100 with one), in 14 chunks (`pairs_v24_01.tsv` .. `pairs_v24_14.tsv`, the last with 17). `lane.sh v24
+<cpus> <pid>` waits for the v23 lane on the same CPUs to exit, then works through v24's queue; one follows each of
+v23's seven lanes. The v23 command above, rerun, reproduces `pairs_v23.tsv` byte for byte.
+
 ## Results
 
 Per chunk: pairs drawn; pairs `compose.py` builds; pairs whose three RTL test suites pass in the composite (only those
