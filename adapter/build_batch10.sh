@@ -450,6 +450,8 @@ t_rebeccargb_arrow_board() { local PB=stageB3; g closure --design $P/ttsky25b__t
 # Not added (noise: n-1 and n-2 pass): A_6_array_multiplier.
 # Not added (noise: n+2 and n-1 pass): flyingfish800.
 # Not added: uart_mvm_sys (tt09, SkillSurf/tt09-matmul-system) is a copy of closure-uart_mvm (all 7 RTL files).
+# Not added: strasti (ttsky25b, StrasTi/8-Bit-ALU) is a copy of closure-strasti (all 12 RTL files; that task's design came from
+# another repo, Arshiasana/arsc12).
 # Not added: myprocessor (ttsky25a): the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output
 # bit-cycles X where the reference is 0 or 1).
 # Not added: monishvr_fifo (ttcad25a): its reset is active while rst_n is high, so after the harness's reset the FIFO stays

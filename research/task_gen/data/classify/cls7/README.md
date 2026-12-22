@@ -26,3 +26,17 @@ where a stage-B recipe passes; `round2.py stagec`), in turn, on CPUs 4-7 and 8-1
 `cls7_snapshot.sh` copies the flow records and plans here (`stage*_flows.jsonl`, `stage*_plan.json`).
 
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
+
+**Stage A (done).** Of the 12 default flows (`stageA_flows.jsonl`):
+- 3 finish and fail signoff, and go to stage B: rebeccargb_styler (172 slew-violating pins), rejunity_lgn_mnist (100 ns;
+  2,672 pins, 3 antenna nets) and rejunity_z80 (setup -4.95 ns, 2,361 pins).
+- 1 finishes but has unclocked registers, so it is left out as in earlier rounds: rebeccargb_colorbars.
+- 3 place hard macros, and the flow stops when it loads the config: their configs name the macro files relative to
+  `src/` (`dir::../art/...`, `dir::../regfile_macro/...`), which the prep does not rewrite when it moves the config up a
+  level, and tt09ball_gdsart's GDS is not in its repo at all (TT's build makes it with `art/make_gds.py`):
+  rebeccargb_tt09ball_gdsart, krisjdev_artwork, kianv_rv32_regfile. They are left out: the task format has no hard
+  macros (its gate-level check would need a model of each).
+- 2 overfill the core at global placement (utilization 103% and 105%): rejunity_vga_test01,
+  rebeccargb_vga_timing_experiments.
+- 2 stop in detailed placement: rebeccargb_intercal_alu (in post-GPL repair) and toivoh_demo (in CTS).
+- 1 reaches the 60-minute cap: rebeccargb_tt09ball_screensaver.

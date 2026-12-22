@@ -92,6 +92,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-stephen3011g_cache_controller | clean | 20 ns | SD4 | SD4, R3, R4, R5, R7, D4R1, D4R4 | slew (8 nets) |
 | closure-chrishtet_lif | clean | 20 ns | R1 | every recipe but SD4 | slew (5 nets); one control (SD4) |
 | closure-maxzgit_four_bit_cpu | clean | 20 ns | R4 | R4, R5, R7 | slew (7 nets) |
+| closure-dteal_awg | clean | 20 ns | R7 | R7, D4R4 | slew (13 nets); R4 leaves 6 |
+| closure-tapeoutcutm_lif_neuron_accelerator | clean | 20 ns | R1 | every recipe but SD4 | slew (2 nets); one control (SD4) |
 
 ## Not added
 
@@ -104,6 +106,7 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | ttcad25a atomNPU | every recipe and n-1..n+2 pass |
 | ttsky25a murmann_group (andreamurillomtz/tt09-decimation_filter) | a copy of tt09's (closure-bmurmann_decimation_filter) but for its copyright comment; `dup_check.py` now ignores comments |
 | tt09 uart_mvm_sys (SkillSurf/tt09-matmul-system) | a copy of closure-uart_mvm (all 7 RTL files) |
+| ttsky25b strasti (StrasTi/8-Bit-ALU) | a copy of closure-strasti (all 12 RTL files), whose design came from another repo (Arshiasana/arsc12) |
 | ttsky25a myprocessor | the R1, R4 and D4R1 netlists all fail the gate-level screen the same way (3,991 output bit-cycles X where the reference is 0 or 1) |
 | ttcad25a monishvr_fifo | its reset is active while `rst_n` is high, so after the harness's reset the FIFO stays in reset and its 4 data outputs (`uo_out[5:2]`) are X in every cycle (16.7% of the output bit-cycles); `uo_out` cannot be checked at gate level |
 | ttsky25b chrimenz_tinyturing | the R4 netlist fails the gate-level screen (about 2,900 mismatches); the RTL leaves about 28,000 output bit-cycles X (29%) |

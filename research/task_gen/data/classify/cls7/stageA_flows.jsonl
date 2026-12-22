@@ -9,3 +9,4 @@
 {"job": "ttsky26a__tt_um_toivoh_demo__orig__P19.84__def", "exit": 2, "wall_s": 40.5, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls7a/flows/work/ttsky26a__tt_um_toivoh"}
 {"job": "ttsky26c__tt_um_krisjdev_artwork__orig__P20__def", "exit": 1, "wall_s": 0.7, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls7a/flows/work/ttsky26c__tt_um_krisjd"}
 {"job": "ttsky26e__tt_um_kianv_rv32_regfile__orig__P25__def", "exit": 1, "wall_s": 0.7, "pass": false, "error": "[Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls7a/flows/work/ttsky26e__tt_um_kianv_"}
+{"job": "ttcad25a__tt_um_rejunity_z80__orig__P20__def", "exit": 0, "wall_s": 1338.0, "setup": -4.945842986260213, "hold": 0.11444484572840014, "setup_vio": 494, "hold_vio": 0, "slew": 2361, "cap": 25, "rdrc": 0, "mdrc": 0, "lvs": 0, "ant": 0, "pass": false}

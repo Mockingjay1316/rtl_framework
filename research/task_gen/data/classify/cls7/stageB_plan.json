@@ -1,0 +1,43 @@
+{
+ "ttcad25a__tt_um_rebeccargb_styler": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew"
+  ],
+  "tt_cells": "876.0",
+  "tiles": "1x1",
+  "default": "fail:slew",
+  "default_setup": 1.0158905115785717
+ },
+ "ttcad25a__tt_um_rejunity_lgn_mnist": {
+  "period": 100,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "10389.0",
+  "tiles": "8x2",
+  "default": "fail:slew,cap,ant",
+  "default_setup": 27.868417695667656
+ },
+ "ttcad25a__tt_um_rejunity_z80": {
+  "period": 20,
+  "oracle_variant": "orig",
+  "L": 0,
+  "tt_flags": [
+   "setup",
+   "slew",
+   "cap",
+   "ant"
+  ],
+  "tt_cells": "5372.0",
+  "tiles": "2x2",
+  "default": "fail:setup_vio,slew,cap",
+  "default_setup": -4.945842986260213
+ }
+}
