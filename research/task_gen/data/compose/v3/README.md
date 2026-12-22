@@ -1,0 +1,38 @@
+# Composite rounds from v23 on: a wider component pool (`pool_v3.txt`)
+
+Every composite round up to v22 drew from `../v2/pool_v2.txt`: 70 components from the first scan of 300 TT projects
+(`../cands.txt`, 87 candidates). By v22 that pool gave only 24 new pairs under 40,000 µm², and the same blocks kept
+coming back. Rounds 3-7 of closure classification prepared 1,071 more TT designs (`tt_prep_r3` .. `tt_prep_r7`), so
+the pool is widened with those that meet the first pool's rules.
+
+**Candidates (`comp3_cands.txt`, 503).** Prepared designs with 150-1,300 cells (TT's metrics), a `test/Makefile` and
+`test/test.py`, a test that is not TT's template test (which asserts `uo_out == 50`), and a `LICENSE` file.
+
+**Checks (`comp3_checks.jsonl`, one line per candidate).** `comp3_one.sh` copies each candidate and, in the test
+image (`eda-test/sky130-librelane-tb:3.0.17`):
+- runs its own cocotb test at RTL with `compose/check_component.sh` (cocotb 2.0.1 when its Makefile names
+  `COCOTB_TEST_MODULES`, 1.9.2 otherwise, as `pilot.py` does), which also records the TT pins it uses;
+- reads its RTL with yosys (`proc; flatten; opt_clean`) and counts latches and the signals that clock flip-flops
+  with `compose/comp_static.py`.
+
+A candidate joins the pool when its test passes (n/n, n > 0), it has no latches, it has flip-flops and every one is
+clocked from `clk`, and its macro is not in `pool_v2.txt` already (on another shuttle). Of 502 checked (one test
+was still running when the pool was cut): 110 fail or cannot run their test, 71 have no flip-flops, 26 clock
+flip-flops from other signals, 4 do not elaborate, 2 have latches and 28 are already in the pool; **261 join**
+(253 distinct macros). `pool_v3.txt` is `pool_v2.txt` plus those 261 (331 components; `pairs.py` keeps 322 of
+them, after the exclusions below and the ones missing from TT's area table).
+
+**v23 (320 pairs, `pairs_v23.tsv`).** Seed 20270110, offset 43, `--dedup-by macro`, every earlier draw in
+`--exclude-pairs`, and the v4 exclusions:
+
+```
+X="--exclude-comps customalu,mcs4_cpu,seven_segment_games,jjy_spi_watchdog,preethi8a_adaptive_lfsr_prng,approximate_mac,gmejiamtz,arminkardovic_montenegro_securekey,harshilkundety_ro_trng"
+E="../pairs_v0.tsv ../v1/pairs_v1.tsv ../v2/pairs_smoke.tsv ../v2/pairs_v2.tsv ... ../v2/pairs_v22.tsv"
+python3 ../../../compose/pairs.py --pool pool_v3.txt --seed 20270110 --offset 43 --exclude-pairs $E $X \
+  --dedup-by macro --out pairs_v23.tsv
+```
+
+210 of the 320 pairs have two new components, 102 one and 8 none. The pairs are split into 16 chunks of 20
+(`pairs_v23_01.tsv` .. `pairs_v23_16.tsv`), run by lane workers (`lane_v23.sh <cpus> [<pipeline to wait for>]`),
+each taking the next chunk from a queue and running `local_compose.sh` on its 4 CPUs: lanes 4-7, 8-11 and 12-15 from
+22:07 on 2026-12-21, and 0-3 and 16-19 once v21b and v22b are done there.

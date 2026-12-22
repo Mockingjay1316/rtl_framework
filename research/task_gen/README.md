@@ -770,6 +770,13 @@ had fallen to about 14), v21b on 0-3 after v19b; running.
 `--dedup-by macro`; two local chunks (`queue_v22.sh`, split 1-12, 13-24): v22a on floating cores 0-19 (the load
 had fallen to about 11), v22b on 16-19 after v20b; running.
 
+**A wider component pool (v23 on, `data/compose/v3/`).** By v22 the 70-component pool gave only 24 new pairs, and
+the same blocks kept coming back. The 1,071 TT designs prepared by closure rounds 3-7 were checked against the first
+pool's rules: 150-1,300 cells, a testbench of their own (not TT's template) that passes at RTL, no latches, and every
+flip-flop clocked from `clk` (`compose/comp_static.py`, new). 261 of 503 candidates pass and join (`pool_v3.txt`, 331
+components). v23 draws 320 pairs from it (210 with two new blocks, 102 with one), run in 16 chunks of 20 by lane
+workers (`lane_v23.sh`), one per 4-CPU range.
+
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a
 pair could be drawn again with the other copy of a block, and a block paired with its own copy. Four committed
