@@ -1,0 +1,48 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*] Sat Nov  8 18:27:38 2025
+[*]
+[dumpfile] "/foss/designs/jku-sky-LEDSpinner2/test/prescaler_tb.vcd"
+[dumpfile_mtime] "Sat Nov  8 18:27:32 2025"
+[dumpfile_size] 768
+[savefile] "/foss/designs/jku-sky-LEDSpinner2/test/prescaler_tb.gtkw"
+[timestart] 0
+[size] 1427 600
+[pos] -1 -1
+*-26.509428 -1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[sst_width] 297
+[signals_width] 126
+[sst_expanded] 1
+[sst_vpaned_height] 149
+@22
+prescaler_tb.speed_i[3:0]
+@29
+prescaler_tb.tick_o
+[pattern_trace] 1
+[pattern_trace] 0

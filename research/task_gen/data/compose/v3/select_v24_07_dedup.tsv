@@ -1,0 +1,20 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_I2C_cejmu	VALID	oracle_R4	155.4	8.0888	False	setup 6.1026 hold -2.5165 slew 0	tt09__tt_um_I2C	tt08__tt_um_cejmu	20.0	83.33
+cx_Richard28277_seeded_prng	VALID	oracle_R4	64.8	5.2349	True	setup 1.5789 hold -0.7183 slew 0	tt08__tt_um_Richard28277	ttsky26e__tt_um_seeded_prng	20.0	20.0
+cx_TensorFlowE_demoscenetts	no-oracle		137.1	-0.9442	True	setup -13.7575 hold -4.3365 slew 0	ttsky25a__tt_um_TensorFlowE	ttsky26a__tt_um_demoscenettsky	100.0	20.0
+cx_brayanc24_ti_bn_lif_evan	VALID	oracle_R4	73.1	2.5534	True	setup -2.0433 hold -2.166 slew 0	ttsky26d__tt_um_brayanc24_tinyplc8	ttsky26b__tt_um_bn_lif_evan	40.0	20.0
+cx_dac12_sclw_dual_lf	VALID	oracle_R4	85.1	5.0868	True	setup -9.3333 hold -3.2199 slew 0	ttsky25a__tt_um_dac12	ttsky26e__tt_um_sclw_dual_lfsr	20.0	20.0
+cx_digit_serial_lif_clarence	no-oracle		87.5	7.5793	True	setup 6.7602 hold -0.8708 slew 0	ttsky26b__tt_um_digit_serial_divider	tt09__tt_um_lif_clarencechan28	20.0	20.0
+cx_dma_trip_acceler	VALID	oracle_R4	82.4	3.9756	True	setup -6.3891 hold -2.7542 slew 0	ttsky25a__tt_um_dma	ttsky26d__tt_um_trip_accelerator	20.0	20.0
+cx_ew_iqmag_LFSR	VALID	oracle_R4	113.3	5.8798	True	setup 2.227 hold -1.3909 slew 0	ttsky26e__tt_um_ew_iqmag	ttsky26a__tt_um_LFSR	20.0	20.0
+cx_gxrii_spi_se_Richard28277	VALID	oracle_R4	73.4	4.9534	True	setup 6.7558 hold -0.9161 slew 0	ttcad25a__tt_um_gxrii_spi_sevenseg	ttsky25a__tt_um_Richard28277	20.0	20.0
+cx_haydenevans_signal_detec	VALID	oracle_R4	112.3	2.0866	True	setup 0.3524 hold -2.2537 slew 0	ttsky26c__tt_um_haydenevans_top	ttsky26a__tt_um_signal_detector	20.0	20.0
+cx_joeycastillo_cellular_alc	VALID	oracle_R4	96.6	3.4077	True	setup 1.5498 hold -1.5983 slew 0	ttsky26e__tt_um_joeycastillo_lcd	tt09__tt_um_cellular_alchemist	20.0	20.0
+cx_liaf_priyaasuti_s	no-oracle		102.8	-0.7978	True	setup 0.2192 hold -1.9066 slew 0	tt09__tt_um_liaf	ttsky26e__tt_um_priyaasuti_sea	20.0	20.0
+cx_mac_LFSR_Encrypt	VALID	oracle_R4	54.2	9.7366	True	setup 8.7684 hold -0.0222 slew 0	tt08__tt_um_mac	tt09__tt_um_LFSR_Encrypt	20.0	20.0
+cx_puf_enjimneering	VALID	oracle_R4	107.3	5.1103	True	setup 1.4924 hold -4.7671 slew 0	ttsky26b__tt_um_puf	ttsky26b__tt_um_enjimneering_bss_uart	20.0	20.0
+cx_td4_dheeeraaj_si	VALID	oracle_R4	204.4	3.5428	False	setup -0.8896 hold -2.2938 slew 7	ttsky25a__tt_um_td4	ttsky26a__tt_um_dheeeraaj_sine_chirp_beacon	20.0	20.0
+cx_timba307_LED_Median_MAD	VALID	oracle_R4	89.3	2.1455	True	setup -4.884 hold -1.5472 slew 0	ttsky25b__tt_um_timba307_LEDSpinner	ttsky26c__tt_um_Median_MAD	20.0	20.0
+cx_tmr_secded_a_alu_7bits	no-oracle		108.3	-0.8345	False	setup -1.3245 hold -0.943 slew 7	ttsky26e__tt_um_tmr_secded_alu	ttsky26b__tt_um_alu_7bits	20.0	20.0
+cx_tt08_axis_fi_pwrgovx	VALID	oracle_R4	98.0	7.7961	True	setup 2.782 hold -0.0797 slew 0	ttsky26b__tt_um_tt08_axis_fifo_fwft_bkenololo	ttsky26d__tt_um_pwrgovx	20.0	20.0
+cx_willwhang_rowles_fedmo	VALID	oracle_R4	88.6	7.081	True	setup 4.178 hold -1.2842 slew 0	ttsky25b__tt_um_willwhang	ttsky26c__tt_um_rowles_fedmodel	20.0	20.0

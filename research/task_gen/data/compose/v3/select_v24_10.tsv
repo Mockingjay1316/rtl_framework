@@ -1,0 +1,18 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_BFD100_Logic_siameee_alu	no-oracle		105.5	-0.5551	True	setup -18.0523 hold -3.2255 slew 0	ttsky26b__tt_um_BFD100_Logic	ttsky26d__tt_um_siameee_alu	20.0	20.0
+cx_CFG_WDT_sar_fms	VALID	oracle_R4	98.1	5.2462	False	setup 1.7433 hold -0.8387 slew 6	ttsky26b__tt_um_CFG_WDT	ttsky26a__tt_um_sar_fms	20.0	20.0
+cx_KoushikCSN_R_rebeccargb_a	no-oracle		76.1	-0.6355	False	setup -0.9271 hold -0.0635 slew 4	tt09__tt_um_KoushikCSN_RISCV	ttsky25b__tt_um_rebeccargb_arrow_board	20.0	20.0
+cx_daosvik_aesi_umitanik_mat	no-oracle		133.8	-0.7305	False	setup -0.9123 hold -3.4228 slew 6	tt08__tt_um_daosvik_aesinvsbox	ttsky26b__tt_um_umitanik_matmul3x3	8.0	20.0
+cx_dco_Mitchell_s_A	no-oracle		93.2	-0.2545	True	setup -9.8546 hold -2.3266 slew 0	ttsky25a__tt_um_dco	ttsky26b__tt_um_Mitchell_s_Approximation_based_EML	20.0	20.0
+cx_dheeeraaj_si_jadonk_boris	no-oracle		91.4	4.172	True	setup 1.1221 hold -2.5091 slew 0	ttsky26a__tt_um_dheeeraaj_sine_chirp_beacon	ttsky26d__tt_um_jadonk_boris_minsky	20.0	40.0
+cx_filthyfil_ha_morse_code	no-oracle		86.2	9.1071	False	setup 4.7951 hold -2.8735 slew 4	ttsky26d__tt_um_filthyfil_hack	ttsky26b__tt_um_morse_code	40.0	20.0
+cx_kailinsley_rtfce	VALID	oracle_R4	80.4	6.2767	True	setup 2.1314 hold -4.418 slew 0	tt09__tt_um_kailinsley	ttsky26c__tt_um_rtfce	20.0	20.0
+cx_librelane3_t_obstacle_avo	no-oracle		39.5	7.1944	True	setup 4.7257 hold -0.0782 slew 0	ttsky25a__tt_um_librelane3_test	ttsky26c__tt_um_obstacle_avoider	20.0	20.0
+cx_pranavhegdee_rohan_j_r_ad	VALID	oracle_R4	80.4	2.4297	False	setup -1.8191 hold -2.3295 slew 0	ttsky26e__tt_um_pranavhegdee_sparse_lif	ttsky26e__tt_um_rohan_j_r_adaptive_adder	20.0	20.0
+cx_rvce_2ff_syn_olaf8	no-oracle		69.7	-1.0963	True	setup -14.3955 hold -2.46 slew 0	ttsky26e__tt_um_rvce_2ff_sync	ttsky26c__tt_um_olaf8	20.0	20.0
+cx_serdes_krv8_ieee	VALID	oracle_R4	64.9	7.2332	True	setup 5.7553 hold -1.627 slew 0	ttsky25a__tt_um_serdes	ttsky26b__tt_um_krv8_ieee	20.0	20.0
+cx_sirajmuhamma_vital_ap	no-oracle		100.0	-1.6449	False	setup -11.6836 hold -4.9308 slew 0	ttsky26c__tt_um_sirajmuhammad_bpsk_mod	ttsky26c__tt_um_vital_ap	20.0	20.0
+cx_sparkypaz_vi_alu7b	VALID	oracle_R4	90.4	8.0277	True	setup 6.5221 hold -1.1626 slew 0	ttsky26d__tt_um_sparkypaz_viterbi	ttsky26b__tt_um_alu7b	100.0	20.0
+cx_strasti_jacob_kebaso	VALID	oracle_R4	58.0	6.3709	True	setup 5.3516 hold -1.7838 slew 0	ttsky26a__tt_um_strasti	ttsky26b__tt_um_jacob_kebaso_4bit_cpu	20.0	20.0
+cx_tc503_countd_rowles_regim	VALID	oracle_R4	131.8	2.0067	False	setup -0.1674 hold -2.1563 slew 0	ttsky25a__tt_um_tc503_countdown_timer	ttsky26c__tt_um_rowles_regime	20.0	20.0
+cx_vaishnavipat_led_jellyant	no-oracle		96.0	-0.999	False	setup -2.3582 hold -1.3956 slew 0	ttsky26e__tt_um_vaishnavipatil5_configurable_multiplier_mac	ttcad25a__tt_um_led_jellyant	20.0	20.0

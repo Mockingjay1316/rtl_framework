@@ -1,0 +1,51 @@
+[*]
+[*] GTKWave Analyzer v3.4.0 (w)1999-2022 BSI
+[*] Sat Nov  8 18:01:00 2025
+[*]
+[dumpfile] "/foss/designs/jku-sky-LEDSpinner2/test/guess_eval_tb.vcd"
+[dumpfile_mtime] "Sat Nov  8 18:00:55 2025"
+[dumpfile_size] 765
+[savefile] "/foss/designs/jku-sky-LEDSpinner2/test/guess_eval_tb.gtkw"
+[timestart] 0
+[size] 1706 600
+[pos] -1 -1
+*-7.000000 38 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+[markername] AA
+[markername] BB
+[markername] CC
+[markername] DD
+[markername] EE
+[markername] FF
+[markername] GG
+[markername] HH
+[markername] II
+[markername] JJ
+[markername] KK
+[markername] LL
+[markername] MM
+[markername] NN
+[markername] OO
+[markername] PP
+[markername] QQ
+[markername] RR
+[markername] SS
+[markername] TT
+[markername] UU
+[markername] VV
+[markername] WW
+[markername] XX
+[markername] YY
+[markername] ZZ
+[treeopen] guess_eval_tb.
+[sst_width] 297
+[signals_width] 202
+[sst_expanded] 1
+[sst_vpaned_height] 149
+@24
+guess_eval_tb.dut.pos_i[2:0]
+@28
+guess_eval_tb.dut.running_i
+guess_eval_tb.dut.guess_i[5:0]
+guess_eval_tb.dut.dp_o
+[pattern_trace] 1
+[pattern_trace] 0
