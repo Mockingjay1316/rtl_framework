@@ -740,7 +740,11 @@ R4 oracle (none dropped) and 1 R7 rescue (factory_test + rte_sine_synth).
 **Nineteenth round (v18, 32 pairs)**: seed 20270105, offset 38, `pairs_v17.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`. Under 40,000 um2 the pool now gives 32 new pairs (v17 42). Two local chunks (`queue_v18.sh`,
 split 1-16, 17-32): v18a on 12-15 after v17b, v18b on 0-3 after v17a. v18a is done (16 pairs, 9 valid with an R4
-oracle, none dropped by `dedup.py`, no hold-only case for R7); its 9 tasks are validating. v18b is running.
+oracle, none dropped by `dedup.py`, no hold-only case for R7). v18b is running.
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v18a (local) | 16 | 16 | 9 | 0 (of the other 7, R4 misses hold by 0.6-3.2 ns and setup by 1.2-9.2 ns in 5, 1 of them with 3 slew violations, and in 2 its flow stops with an error in post-GPL repair) | 9, all validate |
 
 **Twentieth round (v19, 27 pairs)**: seed 20270106, offset 39, `pairs_v18.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v19.sh`, split 1-14, 15-27): v19a on 12-15 after v18a, v19b on 0-3

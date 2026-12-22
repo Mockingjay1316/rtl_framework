@@ -94,6 +94,8 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | closure-maxzgit_four_bit_cpu | clean | 20 ns | R4 | R4, R5, R7 | slew (7 nets) |
 | closure-dteal_awg | clean | 20 ns | R7 | R7, D4R4 | slew (13 nets); R4 leaves 6 |
 | closure-tapeoutcutm_lif_neuron_accelerator | clean | 20 ns | R1 | every recipe but SD4 | slew (2 nets); one control (SD4) |
+| closure-cl123abc_stochastic_addmultiply | clean | 20 ns | SD4 | SD4, R3, R4, R7, D4R1, D4R4 | slew (7 nets) |
+| closure-kercrafter_morse_w_serial | clean | 20 ns | R4 | R4, R7, D4R4 | slew (10 nets) |
 
 ## Not added
 
