@@ -1,0 +1,83 @@
+08:57:37 0 stage-B designs read, 0 with a passing recipe added, 0 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+Traceback (most recent call last):
+  File "/home/mockingjay/research/rtl_framework/research/task_gen/pipeline/pipe_search.py", line 365, in <module>
+    main()
+  File "/home/mockingjay/research/rtl_framework/research/task_gen/pipeline/pipe_search.py", line 360, in main
+    {"prep": step_prep, "bound": step_bound, "pick": step_pick, "equiv": step_equiv, "flows": step_flows,
+  File "/home/mockingjay/research/rtl_framework/research/task_gen/pipeline/pipe_search.py", line 238, in step_flows
+    collect(work)
+  File "/home/mockingjay/research/rtl_framework/research/task_gen/pipeline/pipe_search.py", line 303, in collect
+    for l in list(open(os.path.join(out, "results.tsv")))[1:]:
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/s/593711279443/scratchpad/cls6C/flows/results.tsv'
+09:02:37 1 stage-B designs read, 1 with a passing recipe added, 1 in stage C (0 skipped: unclocked registers)
+10 flow jobs
+09:21:22 6 stage-B designs read, 5 with a passing recipe added, 6 in stage C (0 skipped: unclocked registers)
+50 flow jobs
+10:14:15 9 stage-B designs read, 2 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+20 flow jobs
+10:45:04 9 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+10:50:04 9 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+10:55:04 9 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+11:00:04 9 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+11:05:04 9 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+11:10:04 10 stage-B designs read, 0 with a passing recipe added, 8 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+11:15:05 12 stage-B designs read, 2 with a passing recipe added, 10 in stage C (0 skipped: unclocked registers)
+20 flow jobs
+11:52:02 43 stage-B designs read, 30 with a passing recipe added, 40 in stage C (0 skipped: unclocked registers)
+300 flow jobs
+15:06:48 77 stage-B designs read, 26 with a passing recipe added, 53 in stage C (0 skipped: unclocked registers)
+260 flow jobs
+18:05:44 swapped to cls6C_loop2.sh
+18:05:44 92 stage-B designs read, 7 with a passing recipe added, 50 in stage C (0 skipped: unclocked registers)
+70 flow jobs
+19:27:58 94 stage-B designs read, 1 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+10 flow jobs
+19:43:00 94 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+19:48:00 94 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+19:53:01 94 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+19:58:01 94 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:03:01 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:08:01 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:13:01 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:18:02 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:23:02 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:28:02 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:33:02 95 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:38:02 96 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:43:03 96 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:48:03 96 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:53:03 96 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+20:58:03 96 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+21:03:03 97 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+21:08:03 97 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+21:13:03 97 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+21:18:04 97 stage-B designs read, 0 with a passing recipe added, 51 in stage C (0 skipped: unclocked registers)
+0 flow jobs
+CLS6C_DONE

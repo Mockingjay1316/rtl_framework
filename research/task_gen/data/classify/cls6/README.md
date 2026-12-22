@@ -45,6 +45,11 @@ were only 2 then, and when they were done half of the designs then unstarted (10
 test also matches files such as `cls6B2.log`, so it would never stop; `swapC6.sh` replaces it, between two of its
 iterations, with `cls6C_loop2.sh`, whose test skips them.
 
+**Done.** All three stages finished at about 21:18 on 2026-12-21 (`CLS6B_DONE` in `cls6B_loop.log`, `CLS6C_DONE` in
+`cls6C_loop.log`, both written by the loops themselves). Stage A ran 344 default flows (46 large, 298 clean),
+stage B ran 97 designs, and the 74 with a passing stage-B recipe went through stage C (in `cls6C`, `cls6C2`, `cls6C3`
+and `cls6C4`). Every one of the 74 is a task (48, `adapter/build_batch10.sh`) or is listed under "Not added" (26).
+
 **Checks before a task is made** are round 4's (`../cls4/README.md`).
 
 ## Tasks
@@ -133,5 +138,6 @@ LibreLane 3.0.17's default flow at the TT clock does not pass.
 | `prep.log` | `prep_tt_projects.py`'s output |
 | `stageA_plan_g.json`, `stageA_plan_c.json` | stage A's plans (large, clean) |
 | `cls6A.sh`, `cls6A_c.sh`, `cls6B_loop.sh`, `cls6C_loop.sh`, `cls6C_loop2.sh`, `swapC6.sh`, `cls6B2_split.sh`, `cls6B3_run.sh`, `cls6B2_pin.sh`, `r6_more.sh`, `r6_c3.sh`, `overflow60.sh` | the drivers |
+| `cls6B_loop.log`, `cls6C_loop.log` | the stage-B and stage-C loops' logs: one line per pass (designs read and added), ending `CLS6B_DONE` / `CLS6C_DONE` |
 | `cls6_snapshot.sh` | copies the flow records and plans here before each commit |
 | `stage*_flows.jsonl`, `stage*_plan.json` | the flow records and plans of stages A, B and C |

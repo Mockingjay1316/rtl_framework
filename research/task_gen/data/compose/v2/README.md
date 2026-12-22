@@ -114,6 +114,11 @@ macro`; split 1-15, 16-29): v21a on floating cores 0-19 from about 20:00 on 2026
 v21b on 0-3 after v19b (`queue_v21.sh`). The same command with v20's seed, offset and exclusions reproduces
 `pairs_v20.tsv` byte for byte.
 
+v22 (24 pairs, `pairs_v22.tsv`, seed 20270109, offset 42, `pairs_v21.tsv` added to `--exclude-pairs`, `--dedup-by
+macro`; split 1-12, 13-24): v22a on floating cores 0-19 from about 21:20 on 2026-12-21 (the load had fallen to about
+11), v22b on 16-19 after v20b (`queue_v22.sh`). The same command with v21's seed, offset and exclusions reproduces
+`pairs_v21.tsv` byte for byte.
+
 v9b ran on the amd64 host, which stopped answering at about 12:20 on 2026-12-20 before its results could be collected;
 it reran locally on floating cores (`local_compose.sh pairs_v9b.tsv cx_v9b 0-19 0-19`): `stage1_v9b.jsonl`, `stage2_v9b.jsonl`,
 `select_v9b.tsv`, `select_v9b_r7.tsv`.

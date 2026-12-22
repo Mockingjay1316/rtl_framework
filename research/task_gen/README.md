@@ -359,12 +359,13 @@ The last 137 designs of the same order (the distinct-repo designs round 4 left),
 the 85 designs stage B ran, 37 had a passing recipe and went through stage C: 29 became tasks and 8 were not
 added. Both are listed in `data/classify/cls5/README.md` and `adapter/build_batch9.sh`.
 
-### Classification round 6 (running, `data/classify/cls6/`)
+### Classification round 6 (done, `data/classify/cls6/`)
 
 The two parts of the pool rounds 3-5 left out: designs over 8,000 cells that TT's metrics mark as failing (46
 prepared) and designs of at most 8,000 cells that TT's metrics mark clean (298), which LibreLane 3.0.17 can still
 fail at the TT clock. One design per repo, none from a repo prepared before. Stage A runs the large ones on CPUs 4-7
-and 8-11 (60-minute cap) and the clean ones on 12-15 and 16-19 (30-minute cap).
+and 8-11 (60-minute cap) and the clean ones on 12-15 and 16-19 (30-minute cap). All three stages are done. Of the 97
+designs stage B ran, 74 had a passing recipe and went through stage C: 48 became tasks and 26 were not added.
 
 ### Classification round 7 (running, `data/classify/cls7/`)
 
@@ -764,6 +765,10 @@ after v18b. v19a is done: 14 pairs, 9 valid with an R4 oracle (none dropped by `
 **Twenty-second round (v21, 29 pairs)**: seed 20270108, offset 41, `pairs_v20.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v21.sh`, split 1-15, 16-29): v21a on floating cores 0-19 (the load
 had fallen to about 14), v21b on 0-3 after v19b; running.
+
+**Twenty-third round (v22, 24 pairs)**: seed 20270109, offset 42, `pairs_v21.tsv` added to `--exclude-pairs`,
+`--dedup-by macro`; two local chunks (`queue_v22.sh`, split 1-12, 13-24): v22a on floating cores 0-19 (the load
+had fallen to about 11), v22b on 16-19 after v20b; running.
 
 **Duplicate pairs.** Two components of the composite pool were taped out on two shuttles each (Richard28277 on
 tt08 and ttsky25a, rebeccargb_styler on tt09 and ttsky25a), and `pairs.py` compared `shuttle__macro` names, so a
