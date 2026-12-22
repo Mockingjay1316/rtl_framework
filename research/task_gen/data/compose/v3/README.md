@@ -85,5 +85,25 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 13, all validate |
 | v23_16 | 20 | 20 | 13 | 13 | 7 | 1 (rte_sine_synth + tmkong_rgb_mixer) | 8, all validate |
 | **v23** | 320 | 301 | 245 | 245 | 172 | 4 | 176, all validate |
+| v24_01 | 20 | 19 | 19 | 19 | 14 | 1 (rte_sine_synth + nomuwill) | 1 (the rescue; the 14 with an R4 oracle not added, see below) |
 | v24_02 | 20 | 20 | 20 | 20 | 11 | 1 (spacelizard_apu + factory_test) | 12, all validate |
 | v24_03 | 20 | 19 | 19 | 19 | 12 | 1 (endecoder_workfefra + morse_converter) | 13, all validate |
+| **v24 (added)** | 60 | 58 | 58 | 58 | 37 | 3 | 26, all validate |
+
+**v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
+(1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and
+validations running then failed with "No space left on device", and task generation stopped there, as the dataset
+(1,096 tasks) was large enough. What is kept from v24 is what finished before the disk filled: v24_02 and v24_03, and
+the R7 rescues of v24_01, v24_02 and v24_03, 26 tasks in all. Their validations ended by 07:34; none of their trial
+logs has a disk error, and each control trial in that last stretch failed on hold or setup violations in the
+reference STA, not on a write. v24_01's records are here because its stage 1 and 2 ended at 06:12, before the disk
+filled, and they back its rescue. Not added, with their generated task folders removed:
+
+| chunk | state when the disk filled | |
+|---|---|---|
+| v24_01 | stage 2 done; 14 pairs with an R4 oracle generated as tasks, validation cut off | not added |
+| v24_05 | stage 2 ended about 07:30, inside the window; 17 generated, validation cut off | not added |
+| v24_04, v24_06 .. v24_11 | in stage 1 or 2, flows failing on the full disk | discarded |
+| v24_12 .. v24_14 | not started | — |
+
+The run folders were deleted afterwards (about 1.24 TB).
