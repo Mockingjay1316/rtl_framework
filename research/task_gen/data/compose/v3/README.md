@@ -85,10 +85,10 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v23_15 | 20 | 19 | 17 | 17 | 12 | 1 (factory_test + lfsr_stevej) | 13, all validate |
 | v23_16 | 20 | 20 | 13 | 13 | 7 | 1 (rte_sine_synth + tmkong_rgb_mixer) | 8, all validate |
 | **v23** | 320 | 301 | 245 | 245 | 172 | 4 | 176, all validate |
-| v24_01 | 20 | 19 | 19 | 19 | 14 | 1 (rte_sine_synth + nomuwill) | 1 (the rescue; the 14 with an R4 oracle not added, see below) |
+| v24_01 | 20 | 19 | 19 | 19 | 14 | 1 (rte_sine_synth + nomuwill) | 15, all validate (the 14 after the restart, see below) |
 | v24_02 | 20 | 20 | 20 | 20 | 11 | 1 (spacelizard_apu + factory_test) | 12, all validate |
 | v24_03 | 20 | 19 | 19 | 19 | 12 | 1 (endecoder_workfefra + morse_converter) | 13, all validate |
-| **v24 (added)** | 60 | 58 | 58 | 58 | 37 | 3 | 26, all validate |
+| **v24 (added)** | 60 | 58 | 58 | 58 | 37 | 3 | 40, all validate |
 
 **v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
 (1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and
@@ -107,3 +107,12 @@ filled, and they back its rescue. Not added, with their generated task folders r
 | v24_12 .. v24_14 | not started | — |
 
 The run folders were deleted afterwards (about 1.24 TB).
+
+**v24 resumed (2026-12-22, 12:29).** After the cleanup, the unfinished part of v24 runs again. v24_01's stage 1 and 2
+records are unchanged (they ended at 06:12), so its 14 tasks are generated again from `select_v24_01_dedup.tsv`
+(added here); all 14 validate (13:08). v24_04 .. v24_14 run again from the start in fresh pilot folders (the partial
+ones from before are not used), on five lanes at 12:29 and seven from 13:08 (`lane.sh`, which now takes no new chunk
+while the root disk has under 400 GB free). `post_chunk.sh <chunk>` waits for a chunk's pipeline, then runs
+`select.py`, `dedup.py` and `r7_cands.py`, generates the tasks, runs R7 on the candidates and generates the rescues,
+one chunk at a time; validation and these records are done as before. Each chunk's run folders are deleted once its
+tasks are committed.

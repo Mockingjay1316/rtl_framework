@@ -125,8 +125,8 @@
 #   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v24_03/select_v24_03_r7.tsv  # chunk v24_03's R7 rescue: 1 task
 #   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v24_02/select_v24_02_dedup.tsv  # chunk v24_02: 11 tasks
 #   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v24_02/select_v24_02_r7.tsv  # chunk v24_02's R7 rescue: 1 task
-# Not added: v24_01's 14 pairs with an R4 oracle and v24_05's 17 (generated, but their validation was cut off when
-# the disk filled on 2026-12-22, and generation stopped there; see data/compose/v3/README.md).
+# v24 resumed on 2026-12-22 at 12:29, after the disk cleanup (v24_01 from its records; v24_04 .. v24_14 rerun):
+#   DATA=v3 adapter/build_batch3.sh $SRC/compose/cx_v24_01/select_v24_01_dedup.tsv  # chunk v24_01: 14 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b.tsv  # chunk v8b: 11 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8b/select_v8b_r7.tsv  # v8b R7 pass: 2 tasks
 #   DATA=v2 adapter/build_batch3.sh $SRC/compose/cx_v8c/select_v8c.tsv  # chunk v8c (run on amd64): 10 tasks

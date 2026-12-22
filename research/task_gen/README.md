@@ -801,8 +801,10 @@ flip-flop clocked from `clk` (`compose/comp_static.py`, new). 261 of 503 candida
 components). v23 draws 320 pairs from it (210 with two new blocks, 102 with one), run in 16 chunks of 20 by lane
 workers (`lane_v23.sh`), one per 4-CPU range. After v23's stage 1, components whose own test failed in every composite
 they were in, and those `compose.py` rejects, are dropped (`pool_v4.txt`, 295); v24 draws 277 pairs from it.
-v24 stopped on 2026-12-22, when the disk filled with old run folders: 26 of its tasks finished and validated before
-then and are added; the rest are not (see `data/compose/v3/README.md`). Task generation ends there, at 1,096 tasks.
+v24 stopped on 2026-12-22, when the disk filled with old run folders: 26 of its tasks had finished and validated before
+then and were added. It resumed the same day at 12:29, after the cleanup: v24_01's 14 tasks are generated again from
+its records, which ended before the disk filled, and v24_04 .. v24_14 run again from the start (see
+`data/compose/v3/README.md`). Task generation ends with v24.
 v23 is done: of 320 pairs, 301 compose, 245 pass their blocks' RTL tests in the composite (the composite renames
 modules and wraps pins, so testbenches that read internal signals by name, use a top other than `tb` or need cell
 models fail there), 172 have an R4 oracle and R7 rescues the 4 hold-only pairs: 176 tasks, all validate (table
