@@ -784,7 +784,13 @@ dropped by `dedup.py`, no hold-only case). v21b is running.
 
 **Twenty-third round (v22, 24 pairs)**: seed 20270109, offset 42, `pairs_v21.tsv` added to `--exclude-pairs`,
 `--dedup-by macro`; two local chunks (`queue_v22.sh`, split 1-12, 13-24): v22a on floating cores 0-19 (the load
-had fallen to about 11), v22b on 16-19 after v20b; running.
+had fallen to about 11), v22b on 16-19 after v20b. Both are done: v22a 12 pairs, 9 valid with an R4 oracle and 1 R7
+rescue (keszocze_ssmcl + factory_test); v22b 12 pairs, 4 valid (none dropped by `dedup.py` in either).
+
+| chunk | pairs | reached stage 2 | valid (R4) | R7 rescues | tasks |
+|---|---|---|---|---|---|
+| v22a (local, floating) | 12 | 12 | 9 | 1 (keszocze_ssmcl + factory_test, hold-only with R4; of the other 2, R4 misses setup by 1.0 and 2.7 ns and hold by 0.01 and 1.1 ns) | 10, all validate |
+| v22b (local) | 12 | 12 | 4 | 0 (of the other 8, R4 misses hold by 1.3-3.9 ns in 5, 3 of them setup too by 1.0-4.4 ns and 1 with 4 slew violations, and in 3 its flow stops with an error in post-GPL repair) | 4, all validate |
 
 **A wider component pool (v23 on, `data/compose/v3/`).** By v22 the 70-component pool gave only 24 new pairs, and
 the same blocks kept coming back. The 1,071 TT designs prepared by closure rounds 3-7 were checked against the first

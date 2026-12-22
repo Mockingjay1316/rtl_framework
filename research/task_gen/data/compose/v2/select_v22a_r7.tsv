@@ -1,0 +1,2 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_keszocze_ssm_factory_test	VALID	oracle_R7	74.2	7.7112	True	setup 5.3536 hold -1.6704 slew 0	ttcad25a__tt_um_keszocze_ssmcl	ttsky26b__tt_um_factory_test	20.0	20.0

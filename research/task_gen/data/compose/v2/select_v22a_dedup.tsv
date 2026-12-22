@@ -1,0 +1,13 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_MichaelBell_lif_sfiguerr	VALID	oracle_R4	72.7	4.0659	True	setup 4.0197 hold -0.8815 slew 0	tt09__tt_um_MichaelBell_rle_vga	tt09__tt_um_lif_sfiguerr	25.0	20.0
+cx_Richard28277_pyamnihc_dum	no-oracle		72.7	-0.2942	False	setup -2.696 hold -1.0983 slew 0	ttsky25a__tt_um_Richard28277	ttcad25a__tt_um_pyamnihc_dummy_counter	20.0	20.0
+cx_Sumedh350_do_configurable	VALID	oracle_R4	74.2	0.7739	False	setup -0.7727 hold -2.5579 slew 0	ttsky26e__tt_um_Sumedh350_dot4	ttsky26e__tt_um_configurable_pwm	20.0	100.0
+cx_bartu_kripto_poket_animal	VALID	oracle_R4	80.0	2.5138	True	setup 0.0462 hold -4.6253 slew 0	ttsky26b__tt_um_bartu_kripto	ttsky26c__tt_um_poket_animal	20.0	20.0
+cx_bennett_mill_htfab_checke	VALID	oracle_R4	68.9	2.0735	False	setup -2.4542 hold -1.2117 slew 0	ttsky26e__tt_um_bennett_miller_4_bit_arc_angel_alu	ttcad25a__tt_um_htfab_checkers	20.0	20.0
+cx_keszocze_ssm_factory_test	no-oracle		65.5	7.7297	True	setup 5.3536 hold -1.6704 slew 0	ttcad25a__tt_um_keszocze_ssmcl	ttsky26b__tt_um_factory_test	20.0	20.0
+cx_lif_sfiguerr_rongbin99_ha	VALID	oracle_R4	66.3	9.5539	True	setup 3.5536 hold -2.2891 slew 0	tt09__tt_um_lif_sfiguerr	ttsky26a__tt_um_rongbin99_happyredmapleleaf_audio_chip	20.0	20.0
+cx_mcap_rx_uart_rohan_j_r_ad	VALID	oracle_R4	74.0	8.6241	True	setup 3.7607 hold -3.6227 slew 0	ttsky26e__tt_um_mcap_rx_uart	ttsky26e__tt_um_rohan_j_r_adaptive_adder	69.45	20.0
+cx_pyamnihc_dum_ieee_pwd	no-oracle		64.8	-0.2295	False	setup -1.0182 hold -0.0133 slew 0	ttcad25a__tt_um_pyamnihc_dummy_counter	ttsky26b__tt_um_ieee_pwd	20.0	20.0
+cx_rsa_simple_chiuhanhui_b	VALID	oracle_R4	86.7	8.2129	True	setup -0.32 hold -1.9998 slew 0	ttsky26c__tt_um_rsa_simple	ttsky26d__tt_um_chiuhanhui_bit_clock	20.0	20.0
+cx_sar_fms_so_reire_log	VALID	oracle_R4	51.5	9.3081	True	setup 4.7912 hold -2.5651 slew 0	ttsky26a__tt_um_sar_fms	ttsky26d__tt_um_so_reire_logic_lock	20.0	20.0
+cx_ultrasage_da_smunigan_ipv	VALID	oracle_R4	76.1	1.3434	True	setup 0.3251 hold -2.7639 slew 0	ttsky26b__tt_um_ultrasage_danz	ttsky26c__tt_um_smunigan_ipv4_filter	20.0	20.0
