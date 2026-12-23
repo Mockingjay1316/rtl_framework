@@ -97,8 +97,9 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v24_10 | 20 | 17 | 17 | 17 | 7 | 0 (1 tried: librelane3_test + obstacle_avoid meets timing with R7, but obstacle_avoid's own test fails at gate level) | 7, all validate |
 | v24_11 | 20 | 20 | 20 | 20 | 14 | 0 | 14, all validate |
 | v24_12 | 20 | 20 | 20 | 20 | 12 | 0 | 12, all validate |
+| v24_13 | 20 | 20 | 20 | 20 | 15 | 1 (fsm_haz + rte_sine_synth) | 16, all validate |
 | v24_14 | 17 | 17 | 17 | 17 | 6 | 0 | 6, all validate |
-| **v24 (added)** | 257 | 249 | 249 | 249 | 163 | 5 | 168, all validate |
+| **v24 (added)** | 277 | 269 | 269 | 269 | 178 | 6 | 184, all validate |
 
 **v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
 (1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and
@@ -126,3 +127,8 @@ while the root disk has under 400 GB free). `post_chunk.sh <chunk>` waits for a 
 `select.py`, `dedup.py` and `r7_cands.py`, generates the tasks, runs R7 on the candidates and generates the rescues,
 one chunk at a time; validation and these records are done as before. Each chunk's run folders are deleted once its
 tasks are committed.
+
+**v24 done (18:42).** The last flows ended at 18:02 (v24_13) and the last validations at 18:42. Of v24's 277 pairs, 269
+compose and pass their blocks' RTL tests in the composite, 178 have an R4 oracle, and R7 rescues 6 of the 7 hold-only
+pairs (the miss, in v24_10, meets timing with R7 but one block's own test fails at gate level): 184 tasks, all
+validate. Task generation ends here, at 1,254 tasks.
