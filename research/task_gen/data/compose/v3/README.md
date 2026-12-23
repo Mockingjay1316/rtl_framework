@@ -88,6 +88,7 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v24_01 | 20 | 19 | 19 | 19 | 14 | 1 (rte_sine_synth + nomuwill) | 15, all validate (the 14 after the restart, see below) |
 | v24_02 | 20 | 20 | 20 | 20 | 11 | 1 (spacelizard_apu + factory_test) | 12, all validate |
 | v24_03 | 20 | 19 | 19 | 19 | 12 | 1 (endecoder_workfefra + morse_converter) | 13, all validate |
+| v24_04 | 20 | 20 | 20 | 20 | 15 | 1 (factory_test + aialaqili_updown_counter) | 16, all validate |
 | v24_05 | 20 | 20 | 20 | 20 | 17 | 0 | 17, all validate |
 | v24_06 | 20 | 20 | 20 | 20 | 17 | 0 | 17, all validate |
 | v24_07 | 20 | 19 | 19 | 19 | 15 | 0 | 15, all validate |
@@ -95,7 +96,9 @@ that read internal signals by name, a top module other than `tb`, tests that nee
 | v24_09 | 20 | 20 | 20 | 20 | 14 | 0 | 14, all validate |
 | v24_10 | 20 | 17 | 17 | 17 | 7 | 0 (1 tried: librelane3_test + obstacle_avoid meets timing with R7, but obstacle_avoid's own test fails at gate level) | 7, all validate |
 | v24_11 | 20 | 20 | 20 | 20 | 14 | 0 | 14, all validate |
-| **v24 (added)** | 200 | 192 | 192 | 192 | 130 | 4 | 134, all validate |
+| v24_12 | 20 | 20 | 20 | 20 | 12 | 0 | 12, all validate |
+| v24_14 | 17 | 17 | 17 | 17 | 6 | 0 | 6, all validate |
+| **v24 (added)** | 257 | 249 | 249 | 249 | 163 | 5 | 168, all validate |
 
 **v24 stopped (2026-12-22).** At about 07:26 the machine's root disk filled: LibreLane run folders from every round
 (1.35 TB in the session scratch) had never been deleted after their results were recorded here. Flows and

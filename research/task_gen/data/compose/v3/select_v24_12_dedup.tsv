@@ -1,0 +1,21 @@
+name	status	oracle	oracle_wall_s	oracle_ref_setup	trap	base_R4_ref	a	b	pa	pb
+cx_Mitchell_s_A_alu_4bit_wra	VALID	oracle_R4	90.5	0.0053	False	setup -0.4572 hold -0.0588 slew 3	ttsky26b__tt_um_Mitchell_s_Approximation_based_EML	ttsky25a__tt_um_alu_4bit_wrapper	20.0	20.0
+cx_alu7b_kennanlau_be	no-oracle		87.6	1.9425	False	setup -7.3931 hold -2.066 slew 3	ttsky26b__tt_um_alu7b	ttsky26e__tt_um_kennanlau_beam_steer	20.0	20.0
+cx_armohamed_td_rebeccargb_s	VALID	oracle_R4	154.3	0.6017	True	setup -10.5008 hold -2.5624 slew 0	ttsky26e__tt_um_armohamed_tdc12	ttsky25a__tt_um_rebeccargb_styler	1000.0	20.0
+cx_jacob_kebaso_6502_chip_se	VALID	oracle_R4	60.2	10.6673	True	setup 8.2975 hold -0.0113 slew 0	ttsky26b__tt_um_jacob_kebaso_4bit_cpu	ttsky25b__tt_um_6502_chip_select	20.0	20.0
+cx_keszocze_ssm_ultra_tiny_c	no-oracle		119.9	4.8862	True	setup 4.9663 hold -3.6488 slew 0	ttcad25a__tt_um_keszocze_ssmcl	ttcad25a__tt_um_ultra_tiny_cpu	20.0	20.0
+cx_krv8_ieee_combo_haz	VALID	oracle_R4	103.6	6.8041	True	setup 5.4569 hold -1.7047 slew 0	ttsky26b__tt_um_krv8_ieee	ttsky25a__tt_um_combo_haz	20.0	20.0
+cx_led_jellyant_santhosh_sto	VALID	oracle_R4	104.6	6.8495	False	setup -6.7363 hold -3.9119 slew 12	ttcad25a__tt_um_led_jellyant	ttsky26a__tt_um_santhosh_stoch_neuron	20.0	20.0
+cx_morse_code_fwilson12_ma	no-oracle		97.2	-0.1721	True	setup -4.9133 hold -0.3365 slew 0	ttsky26b__tt_um_morse_code	ttsky26c__tt_um_fwilson12_mac	20.0	20.0
+cx_mroblesh_senolgulgonu	VALID	oracle_R4	77.9	3.8103	False	setup -0.4818 hold -1.9141 slew 0	tt09__tt_um_mroblesh	tt09__tt_um_senolgulgonul	20.0	20.0
+cx_obstacle_avo_aes_sbox	no-oracle		201.8	-0.2638	False	setup -0.3823 hold -2.3392 slew 31	ttsky26c__tt_um_obstacle_avoider	ttsky26a__tt_um_aes_sbox	20.0	20.0
+cx_olaf8_alex_ha_192	no-oracle		124.4	-0.5008	False	setup -1.3572 hold -0.0144 slew 0	ttsky26c__tt_um_olaf8	ttsky26a__tt_um_alex_ha_192	20.0	20.0
+cx_program_coun_gamepad_pmod	VALID	oracle_R4	97.0	4.6299	True	setup -5.568 hold -2.9748 slew 0	ttsky25a__tt_um_program_counter_top_level	ttcad25a__tt_um_gamepad_pmod_demo	20.0	20.0
+cx_pwen_four_bit_nn	VALID	oracle_R4	79.6	6.4307	True	setup 6.5963 hold -1.4161 slew 0	ttsky25a__tt_um_pwen	ttsky26c__tt_um_four_bit_nn_accel	20.0	20.0
+cx_rebeccargb_a_SimpleCounte	VALID	oracle_R4	63.8	5.442	True	setup 2.3159 hold -0.88 slew 0	ttsky25b__tt_um_rebeccargb_arrow_board	ttsky26a__tt_um_SimpleCounter	20.0	20.0
+cx_rohan_j_r_ad_axc1271_tiny	VALID	oracle_R4	117.9	4.7675	True	setup -2.0472 hold -1.7992 slew 0	ttsky26e__tt_um_rohan_j_r_adaptive_adder	ttsky25b__tt_um_axc1271_tinypong	20.0	20.0
+cx_rowles_regim_manasvibhat	VALID	oracle_R4	92.1	2.5312	True	setup 0.0354 hold -1.683 slew 0	ttsky26c__tt_um_rowles_regime	ttsky26c__tt_um_manasvibhat_bloom_filter	20.0	20.0
+cx_rtfce_Alida_DutyCy	no-oracle		103.8	None	False	setup None hold None slew None	ttsky26c__tt_um_rtfce	ttsky25a__tt_um_Alida_DutyCycleMeter	20.0	20.0
+cx_synapticrw_l_bubble_sort	no-oracle		104.9	None	False	setup None hold None slew None	ttsky26c__tt_um_synapticrw_lif_neuron	ttsky26a__tt_um_bubble_sort	20.0	20.0
+cx_trinity_nano_terihear_tin	VALID	oracle_R4	134.4	3.2007	False	setup 0.2066 hold -4.3136 slew 5	ttsky26b__tt_um_trinity_nano	ttsky26c__tt_um_terihear_tinytearout	20.0	20.0
+cx_vital_ap_rebeccargb_d	no-oracle		163.8	-2.4437	False	setup -2.6917 hold -0.2764 slew 0	ttsky26c__tt_um_vital_ap	ttsky25a__tt_um_rebeccargb_dipped	20.0	20.0
