@@ -7,6 +7,8 @@ For every task: the oracle twice (reproducibility), Harbor's nop agent, and ever
 
 usage: adapter/validate.py <task dir> [<task dir> ...] [--jobs-dir jobs/validate] [--parallel 4] [--only oracle,nop]
        [--record-as amd64]   (second-machine record, compared with adapter/cross_arch.py)
+       [--publish]           (release copies made by adapter/publish.py: README wording without repository paths;
+                              tasks outside the repository also need HARBOR_MOUNTS, see adapter/harbor.sh)
 """
 import argparse, concurrent.futures as cf, datetime, glob, json, os, platform, re, subprocess, sys, time
 
@@ -14,6 +16,8 @@ ADAPTER = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(ADAPTER)
 sys.path.insert(0, ADAPTER)
 from families.common import BASE_IMAGE, VALIDATION_BEGIN, VALIDATION_END  # noqa: E402
+
+VALIDATION_BEGIN_PUB = "<!-- validation:begin -->"  # release copies (adapter/publish.py)
 
 VOLATILE = ("wall_s", "grade_wall_s", "flow_wall_s")
 
@@ -27,7 +31,9 @@ def expected(task):
 def run_one(task, label, agent, solution, jobs_dir):
     name = os.path.basename(task.rstrip("/"))
     job = f"{name}__{label}__{datetime.datetime.now().strftime('%Y%m%d-%H%M%S')}"
-    cmd = [os.path.join(ADAPTER, "harbor.sh"), "run", "-p", os.path.relpath(task, REPO), "-a", agent, "-e", "docker",
+    inside = os.path.abspath(task).startswith(REPO + os.sep)
+    cmd = [os.path.join(ADAPTER, "harbor.sh"), "run", "-p", os.path.relpath(task, REPO) if inside else task, "-a", agent,
+           "-e", "docker",
            "--jobs-dir", jobs_dir, "--job-name", job, "-n", "1"]
     if solution:
         cmd += ["--ae", f"SOLUTION={solution}"]
@@ -52,6 +58,18 @@ def run_one(task, label, agent, solution, jobs_dir):
     return rec
 
 
+TOOLCHAIN = {}
+
+
+def toolchain_id(task):
+    """Image id of a release task's toolchain stage (environment/Dockerfile --target toolchain; cached after the first)."""
+    if "id" not in TOOLCHAIN:
+        p = subprocess.run(["docker", "build", "-q", "--target", "toolchain", "-f", os.path.join(task, "environment", "Dockerfile"),
+                            task], capture_output=True, text=True, check=True)
+        TOOLCHAIN["id"] = p.stdout.strip()
+    return TOOLCHAIN["id"]
+
+
 def image_id(tag):
     p = subprocess.run(["docker", "image", "inspect", "-f", "{{.Id}}", tag], capture_output=True, text=True)
     return p.stdout.strip()
@@ -63,7 +81,7 @@ def fmt(v):
     return str(v)
 
 
-def record(task, runs, record_as=None):
+def record(task, runs, record_as=None, publish=False):
     exp = expected(task)
     oracles = [r for r in runs if r["label"].startswith("oracle")]
     same = None
@@ -71,8 +89,12 @@ def record(task, runs, record_as=None):
         a, b = oracles[0]["result"], oracles[1]["result"]
         diff = sorted(k for k in set(a) | set(b) if not k.endswith(VOLATILE) and a.get(k) != b.get(k))
         same = {"identical": not diff, "differing_keys": diff}
+    if publish:  # Harbor job folders are not part of a release
+        runs = [{k: v for k, v in r.items() if k != "job"} for r in runs]
+    base = (f"toolchain stage of environment/Dockerfile {toolchain_id(task)}" if publish
+            else f"{BASE_IMAGE} {image_id(BASE_IMAGE)}")
     v = {"date": datetime.datetime.now().isoformat(timespec="seconds"), "machine": f"{platform.machine()} {platform.node()}",
-         "harbor": "0.29.0 (rtlbench/harbor-runner:0.29.0)", "base_image": f"{BASE_IMAGE} {image_id(BASE_IMAGE)}",
+         "harbor": "0.29.0 (rtlbench/harbor-runner:0.29.0)", "base_image": base,
          "expected": exp, "runs": runs, "oracle_reproducible": same}
     v["all_as_expected"] = all(r.get("reward") is not None and float(r["reward"]) == exp.get(r["label"].split("#")[0], -1)
                                for r in runs)
@@ -81,9 +103,15 @@ def record(task, runs, record_as=None):
         return v
     json.dump(v, open(os.path.join(task, "validation.json"), "w"), indent=1)
     keys = ["setup", "hold", "slew_cap", "clocks_covered", "route_drc", "magic_drc", "lvs", "antenna", "gl_tests"]
-    lines = [f"Validated {v['date']} on {v['machine']} with Harbor 0.29.0 (`adapter/validate.py`); base image",
-             f"`{BASE_IMAGE}` = `{image_id(BASE_IMAGE)[:19]}`. Raw records: `validation.json`; Harbor jobs under `jobs/validate/`",
-             "(not committed).", "",
+    if publish:
+        head = [f"Validated {v['date']} on {v['machine']} with Harbor 0.29.0, in this layout: the oracle twice, Harbor's",
+                f"nop agent and every control, each a separate Harbor trial, with toolchain image `{toolchain_id(task)[:19]}`",
+                "(the toolchain stage of the Dockerfiles). Raw records: `validation.json`."]
+    else:
+        head = [f"Validated {v['date']} on {v['machine']} with Harbor 0.29.0 (`adapter/validate.py`); base image",
+                f"`{BASE_IMAGE}` = `{image_id(BASE_IMAGE)[:19]}`. Raw records: `validation.json`; Harbor jobs under `jobs/validate/`",
+                "(not committed)."]
+    lines = head + ["",
              "| run | expected | reward | failing items | ref setup WS (ns) | ref hold WS (ns) | ref slew/cap vio | flow (s) | verifier (s) |",
              "|---|---|---|---|---|---|---|---|---|"]
     for r in runs:
@@ -106,7 +134,10 @@ def record(task, runs, record_as=None):
     lines += ["", "All runs as expected: **" + ("yes" if v["all_as_expected"] else "NO") + "**."]
     rd = os.path.join(task, "README.md")
     txt = open(rd).read()
-    i, j = txt.index(VALIDATION_BEGIN) + len(VALIDATION_BEGIN), txt.index(VALIDATION_END)
+    begin = VALIDATION_BEGIN_PUB if publish else VALIDATION_BEGIN
+    i, j = txt.index(begin) + len(begin), txt.index(VALIDATION_END)
+    if publish:  # keep the earlier cross-machine line (its raw record, validation_amd64.json, stays)
+        lines += sum((["", x] for x in txt[i:j].split("\n") if x.startswith("Cross-machine check")), [])
     open(rd, "w").write(txt[:i] + "\n" + "\n".join(lines) + "\n" + txt[j:])
     return v
 
@@ -118,6 +149,7 @@ def main():
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--only", default="")
     ap.add_argument("--record-as", help="write <task>/validation_<NAME>.json instead of validation.json + README")
+    ap.add_argument("--publish", action="store_true", help="README wording for release copies (adapter/publish.py)")
     a = ap.parse_args()
     plan = []
     for t in a.tasks:
@@ -138,7 +170,7 @@ def main():
             print(f"{os.path.basename(t)} {lab}: reward {r.get('reward')} ({r['wall_s']} s)", flush=True)
     order = lambda r: (0 if r["label"].startswith("oracle") else 1 if r["label"] == "nop" else 2, r["label"])
     for t, runs in results.items():
-        v = record(t, sorted(runs, key=order), a.record_as)
+        v = record(t, sorted(runs, key=order), a.record_as, a.publish)
         print(os.path.basename(t), "all as expected:", v["all_as_expected"], "reproducible:", v["oracle_reproducible"])
 
 

@@ -72,6 +72,24 @@ run a model: adapter/harbor.sh run -p datasets/sky130-pd-pilot -a terminus-2 -m 
 A task ships only when `validate.py` reports every run as expected: oracle = 1 (twice, with identical reward
 values apart from wall times), nop = 0, every control = 0.
 
+## Release copies (`adapter/publish.py`)
+```
+publish:  python3 adapter/publish.py --out ~/research/rtl_publish datasets/sky130-pd/*
+check:    HARBOR_MOUNTS=$HOME/research/rtl_publish python3 adapter/validate.py --publish --jobs-dir jobs/validate_publish <tasks>
+```
+`publish.py` copies finished tasks into the release layout; the tasks here are not changed. The release layout:
+- `starter/` (the agent's `/work`): `config.json`, `rtl/` (was `src/`), `tb/` (was `test/`), `constraints/` (compose:
+  an empty `constraints.sdc` placeholder), `floorplan/` (was `tt_def/`), `docs/info.yaml`, `licenses/`;
+- `environment/libs/` (was `environment/tools/`, still `/opt/task` in the container), `environment/docker-compose.yaml`
+  (build context = the task folder), `environment/Dockerfile.dockerignore`;
+- both Dockerfiles start with the toolchain recipe of `images/sky130-eda/Dockerfile` (instructions unchanged, final
+  stage named `toolchain`), so a release task needs no prebuilt image; on a machine that built the image, the stage
+  comes from Docker's cache with the same image id;
+- every path naming a design file is rewritten; READMEs keep upstream project links but no paths into this
+  repository (recipes are defined in each README); `validation*.json` are kept, without Harbor job paths, as records
+  of the same files in the earlier layout, and the README says so. `validate.py --publish` re-validates a release
+  task in its own layout.
+
 ## Design decisions
 
 - **Reward:** binary, 1 only when every rubric item passes. Items and raw numbers are extra keys in
