@@ -638,7 +638,8 @@ def release_note(readme, check, in_sample):
     fams = ", ".join(f"{n} {f}" for f, n in check["by_family"].items())
     note = (f"{RELEASE_CHECK}{check['date']}): {check['n']} tasks drawn at random from the release (seed {check['seed']}: {fams}) "
             "were validated again in this layout; every run of every one gave exactly its pre-release values (all reward "
-            "keys except wall times). This task was " + ("one of them." if in_sample else "not among them."))
+            "keys except wall times). This task was " + ("one of them." if in_sample else "not among them.") +
+            (f" {check['cold_build']}" if check.get("cold_build") else ""))
     open(readme, "w").write(txt[:i] + sec + "\n\n" + note + "\n" + txt[j:])
 
 
@@ -648,7 +649,7 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--release-check", metavar="JSON", help="only add the release re-validation note to the given "
-                    "release tasks: JSON = {date, seed, n, by_family, sample: [task names]}")
+                    "release tasks: JSON = {date, seed, n, by_family, sample: [task names], cold_build: optional sentence}")
     a = ap.parse_args()
     out = os.path.abspath(os.path.expanduser(a.out))
     if a.release_check:
